@@ -298,6 +298,9 @@ function customsolent_preprocess_node(array &$variables): void {
       }
     }
     $variables['organisation_links_cache'] = ['#cache' => ['tags' => $relations->parentOrganisationsCacheTags()]];
+    // "See also": the events (and anything else carrying the Related
+    // field) that have related themselves to this organisation.
+    _customsolent_preprocess_related_content($node, $variables);
   }
 
   // Event page: the organiser's other upcoming events at the foot — the
@@ -356,7 +359,50 @@ function customsolent_preprocess_node(array &$variables): void {
       if ($next_change !== NULL) {
         $variables['organiser_events_cache']['#cache']['max-age'] = max(60, min($variables['organiser_events_cache']['#cache']['max-age'], $next_change - $now + 1));
       }
+      // The way back to the guide, at the station on the day of the next
+      // broadcast (the broadcast on air now, or the last one when none
+      // is to come): the guide's day runs 6am to 6am, so a 1am show sits
+      // in the day before (private #98).
+      $variables['programme_guide_url'] = '';
+      $station_nid = 0;
+      foreach ($node->get('field_organisers')->referencedEntities() as $organiser) {
+        if ($organiser instanceof \Drupal\node\NodeInterface && epg_is_station($organiser)) {
+          $station_nid = (int) $organiser->id();
+          break;
+        }
+      }
+      if ($station_nid) {
+        $pick = NULL;
+        $last = NULL;
+        foreach ($node->get('field_when') as $item) {
+          $start = (int) $item->value;
+          $end = (int) $item->end_value;
+          if ($start <= $now && $now < $end) {
+            $pick = $start;
+            break;
+          }
+          if ($start > $now && ($pick === NULL || $start < $pick)) {
+            $pick = $start;
+          }
+          if ($start <= $now && ($last === NULL || $start > $last)) {
+            $last = $start;
+          }
+        }
+        $pick ??= $last ?? $now;
+        $tz = new \DateTimeZone(\Drupal::config('system.date')->get('timezone.default') ?: 'Europe/London');
+        $guide_day = (new \DateTimeImmutable('@' . ($pick - EPG_WINDOW_START_HOUR * 3600)))->setTimezone($tz);
+        $query = [];
+        if ($guide_day->format('Y-m-d') !== epg_today($tz)->format('Y-m-d')) {
+          $query['day'] = $guide_day->format('Y-m-d');
+        }
+        $variables['programme_guide_url'] = \Drupal\Core\Url::fromRoute('epg.guide', [], ['query' => $query, 'fragment' => 'epg-station-' . $station_nid])->toString();
+        $variables['programme_guide_day'] = $guide_day->format('l j F');
+      }
     }
+
+    // "See also": what the editor has related to this event, and whatever
+    // has related itself to it (private #98), as compact cards.
+    _customsolent_preprocess_related_content($node, $variables);
 
     // The venue(s) on a map beside the details (desktop) or under them
     // (phone): every venue in field_where whose Location term, or an
@@ -4435,4 +4481,51 @@ function customsolent_preprocess_paragraph__location_map(array &$variables): voi
   }
   // The set of busy places changes as event dates pass.
   $variables['#cache']['max-age'] = 3600;
+}
+
+/**
+ * "See also" for a page (private #98): the nodes named in its Related
+ * field (field_related_content) and the nodes whose Related field names
+ * it, each once, as compact cards; published and readable only. One
+ * field, read both ways, so a link made from either side shows on both:
+ * a repeat of a show named from its first broadcast, a club named from
+ * the show about it.
+ *
+ * Sets related_items (render arrays) and related_items_cache (the list
+ * tags, so a page refreshes when another node relates itself to it).
+ */
+function _customsolent_preprocess_related_content(\Drupal\node\NodeInterface $node, array &$variables): void {
+  $variables['related_items'] = [];
+  $tags = ['node_list'];
+  $variables['related_items_cache'] = ['#cache' => ['tags' => $tags]];
+  if (!\Drupal::database()->schema()->tableExists('node__field_related_content')) {
+    return;
+  }
+  $seen = [(int) $node->id() => TRUE];
+  $nodes = [];
+  if ($node->hasField('field_related_content')) {
+    foreach ($node->get('field_related_content')->referencedEntities() as $other) {
+      if ($other instanceof \Drupal\node\NodeInterface && !isset($seen[(int) $other->id()])) {
+        $seen[(int) $other->id()] = TRUE;
+        $nodes[] = $other;
+      }
+    }
+  }
+  $reverse = \Drupal::database()->query('SELECT r.entity_id FROM {node__field_related_content} r JOIN {node_field_data} n ON n.nid = r.entity_id AND n.default_langcode = 1 WHERE r.field_related_content_target_id = :nid ORDER BY n.title', [':nid' => $node->id()])->fetchCol();
+  if ($reverse) {
+    foreach (\Drupal::entityTypeManager()->getStorage('node')->loadMultiple(array_map('intval', $reverse)) as $other) {
+      if (!isset($seen[(int) $other->id()])) {
+        $seen[(int) $other->id()] = TRUE;
+        $nodes[] = $other;
+      }
+    }
+  }
+  $view_builder = \Drupal::entityTypeManager()->getViewBuilder('node');
+  foreach ($nodes as $other) {
+    if ($other->isPublished() && $other->access('view')) {
+      $variables['related_items'][] = $view_builder->view($other, 'compact');
+      $tags = \Drupal\Core\Cache\Cache::mergeTags($tags, $other->getCacheTags());
+    }
+  }
+  $variables['related_items_cache'] = ['#cache' => ['tags' => $tags]];
 }

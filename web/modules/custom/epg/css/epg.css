@@ -74,15 +74,19 @@
   color: var(--explore, #e07a00);
 }
 
-/* The chevrons that page the timeline sideways (the script shows them,
-   and only in the timeline). */
+/* The chevrons that page the grid sideways, with Now between them to
+   bring the line for now back into view (the script shows them, in the
+   timeline and the columns). At the edge of the day a chevron names the
+   day beyond and leads there. */
 .epg__scroll-buttons {
   display: none;
   justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
   margin: 0 0 0.35rem;
 }
 
-.epg[data-view="timeline"].has-script .epg__scroll-buttons {
+.epg.has-script:not([data-view="list"]) .epg__scroll-buttons {
   display: flex;
 }
 
@@ -90,13 +94,17 @@
   font: inherit;
   font-size: 1.4rem;
   line-height: 1;
-  width: 2.4rem;
+  min-width: 2.4rem;
   height: 2rem;
+  padding: 0 0.5rem;
   border: 1px solid var(--warm-grey, #e9e5df);
   border-radius: 0.35rem;
   background: #fff;
   color: var(--solent-blue, #2c4f6e);
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 .epg__scroll:hover,
@@ -104,11 +112,45 @@
   background: var(--warm-grey, #f5f3f0);
 }
 
-.epg[data-view="timeline"] .epg__scroller.is-draggable {
+.epg__scroll-day {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.epg__scroll-day:empty {
+  display: none;
+}
+
+.epg__scroll--now {
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0 0.9rem;
+}
+
+.epg__scroll--now::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--epg-line);
+}
+
+.epg__scroll--now:disabled {
+  color: var(--text-mid, #888);
+  cursor: default;
+  background: #fff;
+}
+
+.epg__scroll--now:disabled::before {
+  background: var(--warm-grey, #e9e5df);
+}
+
+/* The grid drags with the pointer in the timeline and the columns. */
+.epg:not([data-view="list"]) .epg__scroller.is-draggable {
   cursor: grab;
 }
 
-.epg[data-view="timeline"] .epg__scroller.is-dragging {
+.epg:not([data-view="list"]) .epg__scroller.is-dragging {
   cursor: grabbing;
   user-select: none;
 }
@@ -292,7 +334,7 @@
   scrollbar-color: var(--solent-blue, #2c4f6e) var(--warm-grey, #e9e5df);
 }
 
-.epg[data-view="vertical"].has-script .epg__scrollbar {
+.epg.has-script:not([data-view="list"]) .epg__scrollbar {
   display: block;
 }
 
@@ -314,17 +356,19 @@
   height: 1px;
 }
 
-.epg[data-view="vertical"].has-script .epg__scroller {
+.epg.has-script:not([data-view="list"]) .epg__scroller {
   scrollbar-width: none;
 }
 
-.epg[data-view="vertical"].has-script .epg__scroller::-webkit-scrollbar {
+.epg.has-script:not([data-view="list"]) .epg__scroller::-webkit-scrollbar {
   display: none;
 }
 
-/* The shaded edges of the columns view: a grey fade on the side there is
-   more beyond, as the mobile menu does above and below. Overlays on the
-   frame, so they stay put while the grid scrolls under them. */
+/* The shaded edges of the timeline and the columns: a grey fade on the
+   side there is more beyond, as the mobile menu does above and below.
+   Overlays on the frame, so they stay put while the grid scrolls under
+   them; the left one starts past what stays put (the station names in
+   the timeline, the ruler in the columns). */
 .epg__frame {
   position: relative;
 }
@@ -335,7 +379,7 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 3rem;
+  width: 1.5rem;
   pointer-events: none;
   opacity: 0;
   transition: opacity 150ms;
@@ -343,8 +387,7 @@
 }
 
 .epg__frame::before {
-  /* Past the ruler column, which stays put while the stations scroll. */
-  left: 4rem;
+  left: var(--epg-side);
   background: linear-gradient(to right, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0) 100%);
 }
 
@@ -354,8 +397,12 @@
   background: linear-gradient(to left, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0) 100%);
 }
 
-.epg[data-view="vertical"] .epg__frame.can-scroll-left::before,
-.epg[data-view="vertical"] .epg__frame.can-scroll-right::after {
+.epg[data-view="vertical"] .epg__frame::before {
+  left: 4rem;
+}
+
+.epg:not([data-view="list"]) .epg__frame.can-scroll-left::before,
+.epg:not([data-view="list"]) .epg__frame.can-scroll-right::after {
   opacity: 1;
 }
 
@@ -401,7 +448,8 @@
   grid-column: 1;
   position: sticky;
   left: 0;
-  z-index: 1;
+  /* Above the line for now (3): the line passes under the names. */
+  z-index: 4;
   background: #fff;
   border-right: 1px solid var(--warm-grey, #e9e5df);
 }
@@ -551,6 +599,7 @@
    focusing it pops the whole block out over its neighbours. */
 .epg[data-view="vertical"] .epg__programme--short {
   padding: 0.1rem 0.5rem;
+  position: relative;
 }
 
 .epg[data-view="vertical"] .epg__programme--short .epg__programme-link {
@@ -596,14 +645,19 @@
 
 .epg[data-view="vertical"] .epg__programme--short:hover .epg__programme-link,
 .epg[data-view="vertical"] .epg__programme--short:focus-within .epg__programme-link {
+  /* Over the cell it belongs to: anchored at the cell's own top left
+     corner, as wide as the cell, growing downwards over the neighbours. */
   display: block;
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
   font-size: inherit;
-  margin: -0.1rem -0.5rem;
   padding: 0.35rem 0.5rem;
   background: var(--solent-blue-pale, #e8eef3);
   border-radius: 0.35rem;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
 }
 
 .epg[data-view="vertical"] .epg__programme--short:hover .epg__title,

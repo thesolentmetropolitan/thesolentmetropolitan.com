@@ -1,0 +1,38 @@
+uuid: 9afc15ec-61d7-49b8-a8ac-d52d8bb65798
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_related_content
+    - node.type.article
+    - node.type.event
+    - node.type.link
+    - node.type.organisation
+    - node.type.person
+    - node.type.series
+id: node.event.field_related_content
+field_name: field_related_content
+entity_type: node
+bundle: event
+label: Related
+description: 'Other things on the site this event goes with: a repeat broadcast of the same show, the club or group it is about, a series, an article, a person, a link. Shown under "See also" on this page and on the page of whatever is named here, so a link need only be made from one side.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      article: article
+      event: event
+      link: link
+      organisation: organisation
+      person: person
+      series: series
+    sort:
+      field: title
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

@@ -528,6 +528,23 @@
   margin-top: 1.6rem;
 }
 
+/* The way back to the guide under a programme's dates: a small line, the
+   link then the day it opens on. */
+.slnt-event-full--programme .slnt-node-full__guide-link {
+  font-size: 0.9rem;
+  margin-top: 0.35rem;
+}
+
+.slnt-event-full--programme .slnt-node-full__guide-day {
+  color: var(--text-mid, #555);
+  margin-left: 0.35em;
+}
+
+.slnt-event-full--programme .slnt-node-full__guide-day::before {
+  content: "·";
+  margin-right: 0.35em;
+}
+
 /* "On now" in front of a programme's date while it is on air: the past
    pill's shape in the on-air magenta. */
 .slnt-on-now-pill {
@@ -550,6 +567,12 @@
   background: #9a3c06;
   border-color: #9a3c06;
   color: #fff;
+}
+
+/* "See also" (the Related field, both ways): a section of its own,
+   clear of the topics list above it. */
+.slnt-node-full .slnt-see-also {
+  margin-top: 2.4rem;
 }
 
 /* Event page: "Related events" is the last section; keep clear of what

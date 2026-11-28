@@ -8125,6 +8125,19 @@ taxonomies:
           value: 'Museums, historical sites and the stories that shaped the Solent region.'
     -
       vid: topic
+      tid: '440'
+      langcode: en
+      name: 'Culture / Heritage & History / Nostalgia'
+      description__value: '<p>Nostalgia: radio shows and events that look back on how we lived (the shops, the trips, the telly, the school days), memory cafés and reminiscence sessions, old photograph nights, "do you remember" features. Music chosen by era is Culture / Music / Retro &amp; Decades (add Nostalgia as related when the show is as much the memories as the records); the history of a place or a people, studied, is Heritage &amp; History itself or Local History.</p>'
+      description__format: basic_html
+      weight: '0'
+      parent: '41'
+      uuid: c73f964f-904c-4723-978d-6367a2628282
+      field_reader_summary:
+        -
+          value: 'Looking back: nostalgia shows, memory cafés, old photographs and the way we lived around the Solent.'
+    -
+      vid: topic
       tid: '121'
       langcode: en
       name: 'Culture / Identity & Belonging'
@@ -8206,7 +8219,7 @@ taxonomies:
       tid: '349'
       langcode: en
       name: 'Culture / Music / Ambient & Experimental'
-      description__value: '<p>Music made to be listened to rather than danced to: ambient, drone, noise, sound art, modular and live-coding sets, improvised electronics. Dance-floor styles take their own term.</p>'
+      description__value: '<p>Ambient, drone, experimental and sound-art music: concerts, installations, improvised and electroacoustic nights, modular and noise sessions. Downtempo, lounge and the wind-down shows are Chillout; electronic dance music is Electronic and its styles.</p>'
       description__format: basic_html
       weight: '0'
       parent: '44'
@@ -8240,6 +8253,19 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Blues gigs, jam nights and clubs around the Solent.'
+    -
+      vid: topic
+      tid: '439'
+      langcode: en
+      name: 'Culture / Music / Chillout'
+      description__value: '<p>Chillout: downtempo, trip hop, lounge and balearic electronica, and the wind-down radio shows, mindful music hours and sunset sessions built on them. Art-music ambient and experimental sound are Ambient &amp; Experimental; crooners and the songbook are Easy Listening; a meditation class is Living / Wellbeing, not Music.</p>'
+      description__format: basic_html
+      weight: '0'
+      parent: '44'
+      uuid: a396802e-3126-4e64-917d-565eceb1e24e
+      field_reader_summary:
+        -
+          value: 'Chillout, downtempo and lounge electronica: the late-night and wind-down shows and sessions around the Solent.'
     -
       vid: topic
       tid: '352'
@@ -8344,6 +8370,19 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Dubstep, 140 and bass-music nights and producers around the Solent.'
+    -
+      vid: topic
+      tid: '437'
+      langcode: en
+      name: 'Culture / Music / Easy Listening'
+      description__value: '<p>Easy listening: crooners and the American songbook, lounge and cocktail-hour music, light orchestral pop, the gentler end of the charts, and the radio shows and tea dances built on them. Downtempo and lounge electronica are Chillout; show songs are Musicals; swing played as jazz is Jazz.</p>'
+      description__format: basic_html
+      weight: '0'
+      parent: '44'
+      uuid: 4bd6ca9f-51a4-42be-838e-f98b608b66c8
+      field_reader_summary:
+        -
+          value: 'Easy listening, lounge, crooners and the great American songbook around the Solent, on air and on stage.'
     -
       vid: topic
       tid: '357'
@@ -8515,6 +8554,19 @@ taxonomies:
           value: 'Motown nights, tribute shows and the Detroit sound around the Solent.'
     -
       vid: topic
+      tid: '438'
+      langcode: en
+      name: 'Culture / Music / Musicals'
+      description__value: '<p>Musicals as music: show songs and cast recordings, radio shows and concerts of songs from the shows, singalong screenings, musical theatre choirs. A staged musical is Culture / Stage (add Musicals as related when the songs are the point); film scores without songs are Soundtrack &amp; Film Score.</p>'
+      description__format: basic_html
+      weight: '0'
+      parent: '44'
+      uuid: 520644d2-49f5-469e-a48e-787a2b326c2d
+      field_reader_summary:
+        -
+          value: 'Show songs and cast recordings: musicals on the radio, in concert and in singalongs around the Solent.'
+    -
+      vid: topic
       tid: '367'
       langcode: en
       name: 'Culture / Music / Pop'
@@ -8583,7 +8635,7 @@ taxonomies:
       tid: '434'
       langcode: en
       name: 'Culture / Music / Retro & Decades'
-      description__value: '<p>Nights and parties built on an era rather than a genre: 80s nights, 90s and 00s parties, Swinging Sixties and Seventies sets, retro and nostalgia discos, a themed decade ball. Add the genre as related when the night has one (Disco, Pop, Indie). One term for every decade (Rob, 28 Nov 2026): a term per decade would crowd the list for little gain.</p>'
+      description__value: "<p>Music chosen by era: the 50s to the 00s, retro nights, decade parties, the shows that play a decade's hits. A show that is as much the memories as the records takes Culture / Heritage &amp; History / Nostalgia as related; a tribute act takes the genre it plays.</p>"
       description__format: basic_html
       weight: '0'
       parent: '44'

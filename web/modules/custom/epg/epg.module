@@ -173,6 +173,9 @@ function epg_theme(): array {
         // A render array printed above the guide (a site's banner for the
         // page); a preprocess hook can set it. Nothing by default.
         'banner' => NULL,
+        // Likewise below it (the site lists the stations the guide does
+        // not carry).
+        'after' => NULL,
         'day' => '',
         'day_label' => '',
         'is_today' => FALSE,
@@ -347,7 +350,7 @@ function epg_schedule(\DateTimeImmutable $day): array {
       'is_now' => $instance['start'] <= $now && $now < $end,
       'note' => $note,
       'link' => $link,
-      'topics' => epg_programme_topics($node),
+      'topics' => array_merge(epg_programme_topics($node), epg_programme_formats($node)),
       'tz' => $item_tz,
     ];
     $boundaries[] = $instance['start'];
@@ -452,14 +455,41 @@ function epg_programme_topics(NodeInterface $node): array {
       continue;
     }
     foreach ($node->get($field)->referencedEntities() as $term) {
-      if (!isset($skip[(int) $term->id()]) && !isset($names[(int) $term->id()])) {
-        // Topic names carry their path ("Culture / Music"): the leaf will do.
-        $parts = preg_split('# / #', $term->label());
-        $names[(int) $term->id()] = end($parts);
+      if (isset($skip[(int) $term->id()])) {
+        continue;
       }
+      // Topic names carry their path ("Culture / Music"): the leaf will
+      // do, and once (Culture / Technology and Sectors / Technology both
+      // say Technology in a cell).
+      $parts = preg_split('# / #', $term->label());
+      $leaf = end($parts);
+      $names[mb_strtolower($leaf)] ??= $leaf;
     }
   }
   return array_values($names);
+}
+
+/**
+ * A programme's formats other than Broadcast, for the guide cell: every
+ * programme is a broadcast, so that says nothing, but Unsigned & Emerging
+ * does. In vocabulary order, as the cards print them.
+ *
+ * @return string[]
+ */
+function epg_programme_formats(NodeInterface $node): array {
+  $broadcast = epg_programme_format_tid();
+  if (!$node->hasField('field_format') || $node->get('field_format')->isEmpty()) {
+    return [];
+  }
+  $terms = $node->get('field_format')->referencedEntities();
+  usort($terms, static fn($a, $b) => [(int) $a->getWeight(), $a->label()] <=> [(int) $b->getWeight(), $b->label()]);
+  $labels = [];
+  foreach ($terms as $term) {
+    if ((int) $term->id() !== $broadcast) {
+      $labels[] = $term->label();
+    }
+  }
+  return $labels;
 }
 
 /**

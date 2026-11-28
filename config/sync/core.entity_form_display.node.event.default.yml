@@ -11,6 +11,7 @@ dependencies:
     - field.field.node.event.field_image
     - field.field.node.event.field_organisers
     - field.field.node.event.field_primary_topic
+    - field.field.node.event.field_related_content
     - field.field.node.event.field_related_topics
     - field.field.node.event.field_season_from
     - field.field.node.event.field_season_to
@@ -120,6 +121,16 @@ content:
   field_primary_topic:
     type: entity_reference_autocomplete
     weight: 121
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_related_content:
+    type: entity_reference_autocomplete
+    weight: 123
     region: content
     settings:
       match_operator: CONTAINS

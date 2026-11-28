@@ -126,6 +126,15 @@
         </div>
       {% endif %}
 
+      {# A programme: the way back to the guide, at its station on the day
+         of its next broadcast (programme_guide_url). #}
+      {% if programme_guide_url %}
+        <div class="slnt-node-full__guide-link">
+          <a href="{{ programme_guide_url }}">{{ 'Find it in the Local radio guide'|t }}</a>
+          <span class="slnt-node-full__guide-day">{{ programme_guide_day }}</span>
+        </div>
+      {% endif %}
+
       {# The series this date belongs to — directly under the date, as the
          cards do, so that on a regular event it reads as applying to the
          date shown and not to every week of the event. series_cache is
@@ -233,7 +242,7 @@
   {% endif %}
 
   {{ content|without('field_when', 'field_where', 'field_standfirst', 'field_urls', 'field_image',
-     'field_primary_topic', 'field_related_topics', 'field_organisers', 'field_arrival', 'links') }}
+     'field_primary_topic', 'field_related_topics', 'field_related_content', 'field_organisers', 'field_arrival', 'links') }}
 
   {# Series that have ended which this event was part of (the Halloween
      week of a weekly night, last year's Black History Month): at the foot,
@@ -253,6 +262,12 @@
   {# Every topic, primary first, each as its full chain: why the item
      appears where it does. #}
   {% include '@customsolent/components/topics-list.html.twig' with { related_topic_chains: related_topic_chains|default([]) } only %}
+
+  {# What this event is related to, both ways (the Related field). #}
+  {% include '@customsolent/components/see-also-block.html.twig' with {
+    related_items: related_items|default([]),
+    related_items_cache: related_items_cache|default([]),
+  } only %}
 
   {# Collaborations this event is part of (reverse lookup). #}
   {% include '@customsolent/components/collaborations-block.html.twig' with {

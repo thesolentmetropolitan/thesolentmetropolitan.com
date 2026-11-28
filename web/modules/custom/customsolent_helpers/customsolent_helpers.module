@@ -2329,4 +2329,18 @@ function customsolent_helpers_preprocess_epg_guide(array &$variables): void {
   if ($explore) {
     $variables['banner']['#cache']['tags'] = \Drupal\Core\Cache\Cache::mergeTags($variables['banner']['#cache']['tags'] ?? [], $explore->getCacheTags());
   }
+  // Under the guide: the organisations under Culture / Radio & Podcast
+  // the guide does not show (podcasts, producers, stations with no
+  // schedule yet), as the directory's compact cards (private #98). The
+  // stations shown go to the view as the nids to leave out.
+  $shown = array_map(static fn(array $station): int => (int) $station['nid'], $variables['stations'] ?? []);
+  $view = views_embed_view('organisations_listing', 'radio_podcast_unlisted', $shown ? implode('+', $shown) : 'all');
+  if ($view) {
+    $variables['after'] = [
+      '#type' => 'container',
+      '#attributes' => ['class' => ['epg-more', 'slnt-series-items']],
+      'heading' => ['#markup' => '<h2 class="slnt-series-items__heading">' . t('More radio and podcasts') . '</h2><p class="epg-more__intro">' . t('Local stations, podcasts and producers whose programmes are not in the guide.') . '</p>'],
+      'view' => $view,
+    ];
+  }
 }

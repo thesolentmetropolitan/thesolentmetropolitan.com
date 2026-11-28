@@ -1,9 +1,11 @@
 /**
  * @file
  * The programme guide: the view switch in page, the line for now, the
- * "on now" marks kept up to the minute, the scroll bar above the grid
- * and the shaded edges. Without this script the links still switch the
- * view and the day by a full page, and the grid scrolls with its own bar.
+ * "on now" marks kept up to the minute, the scroll bar above the grid,
+ * the shaded edges, the chevrons that page the day and lead on to the
+ * next at its edge, and Now, which brings the line back into view.
+ * Without this script the links still switch the view and the day by a
+ * full page, and the grid scrolls with its own bar.
  */
 (function (Drupal, once) {
   'use strict';
@@ -18,6 +20,22 @@
         var frame = root.querySelector('.epg__frame');
         var bar = root.querySelector('.epg__scrollbar');
         var barInner = root.querySelector('.epg__scrollbar-inner');
+        var nowButton = root.querySelector('.epg__scroll--now');
+
+        // The days either side of the one shown, from the day links: a
+        // chevron at the edge of the day names the next one and leads there.
+        var days = Array.prototype.slice.call(root.querySelectorAll('.epg__day'));
+        var dayIndex = days.findIndex(function (d) { return d.hasAttribute('aria-current'); });
+        function dayBeyond(dir) {
+          return dayIndex < 0 ? null : (days[dayIndex + dir] || null);
+        }
+        function atEdge(dir) {
+          if (!scroller) {
+            return false;
+          }
+          var more = scroller.scrollWidth - scroller.clientWidth;
+          return dir > 0 ? scroller.scrollLeft >= more - 2 : scroller.scrollLeft <= 2;
+        }
 
         // The scroll bar above the grid mirrors the grid's own, and the
         // frame's edges are shaded on the side there is more.
@@ -32,6 +50,20 @@
           if (barInner) {
             barInner.style.width = scroller.scrollWidth + 'px';
           }
+          root.querySelectorAll('.epg__scroll[data-scroll]').forEach(function (b) {
+            var dir = parseInt(b.getAttribute('data-scroll'), 10) || 1;
+            var beyond = atEdge(dir) ? dayBeyond(dir) : null;
+            var label = b.querySelector('.epg__scroll-day');
+            if (label) {
+              label.textContent = beyond ? beyond.textContent : '';
+            }
+            if (beyond) {
+              b.setAttribute('title', Drupal.t('Go to @day', { '@day': beyond.textContent }));
+            }
+            else {
+              b.removeAttribute('title');
+            }
+          });
         }
         if (scroller && bar) {
           scroller.addEventListener('scroll', function () {
@@ -102,7 +134,13 @@
           }
           if (now < windowStart || now >= windowEnd || view === 'list') {
             nowLine.hidden = true;
+            if (nowButton) {
+              nowButton.disabled = true;
+            }
             return;
+          }
+          if (nowButton) {
+            nowButton.disabled = false;
           }
           var minutes = Math.floor((now - windowStart) / 60);
           root.style.setProperty('--now', String(minutes));
@@ -125,27 +163,43 @@
             }
           }
         }
-        update(true);
+        var fromBeyond = window.location.hash === '#late';
+        update(!fromBeyond);
+        if (fromBeyond && scroller) {
+          scroller.scrollLeft = scroller.scrollWidth;
+        }
         setInterval(function () { update(false); }, 60000);
 
-        // The timeline pages sideways by chevron (a mouse on a narrow
-        // window) and drags with the pointer; a finger swipes it anyway.
+        // The grid pages sideways by chevron (a mouse on a narrow window)
+        // and drags with the pointer; a finger swipes it anyway. At the
+        // edge of the day the chevron leads to the day beyond: forward to
+        // its start, back to its end (#late).
         root.classList.add('has-script');
         measure();
-        root.querySelectorAll('.epg__scroll').forEach(function (b) {
+        root.querySelectorAll('.epg__scroll[data-scroll]').forEach(function (b) {
           b.addEventListener('click', function () {
             if (!scroller) {
               return;
             }
             var dir = parseInt(b.getAttribute('data-scroll'), 10) || 1;
+            var beyond = atEdge(dir) ? dayBeyond(dir) : null;
+            if (beyond) {
+              window.location.href = beyond.getAttribute('href') + (dir < 0 ? '#late' : '');
+              return;
+            }
             scroller.scrollBy({ left: dir * scroller.clientWidth * 0.8, behavior: 'smooth' });
           });
         });
+        if (nowButton) {
+          nowButton.addEventListener('click', function () {
+            update(true);
+          });
+        }
         if (scroller && window.PointerEvent) {
           scroller.classList.add('is-draggable');
           var drag = null;
           scroller.addEventListener('pointerdown', function (e) {
-            if (e.pointerType !== 'mouse' || e.button !== 0 || root.getAttribute('data-view') !== 'timeline') {
+            if (e.pointerType !== 'mouse' || e.button !== 0 || root.getAttribute('data-view') === 'list') {
               return;
             }
             drag = { x: e.clientX, left: scroller.scrollLeft, moved: false };

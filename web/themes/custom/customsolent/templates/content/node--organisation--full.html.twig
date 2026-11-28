@@ -194,6 +194,13 @@
   {% endif %}
   {{ organiser_events_cache }}
 
+  {# What has related itself to this organisation (an event's Related
+     field naming it), both ways. #}
+  {% include '@customsolent/components/see-also-block.html.twig' with {
+    related_items: related_items|default([]),
+    related_items_cache: related_items_cache|default([]),
+  } only %}
+
   {# Every topic, primary first, each as its full chain: why the item
      appears where it does. #}
   {% include '@customsolent/components/topics-list.html.twig' with { related_topic_chains: related_topic_chains|default([]) } only %}

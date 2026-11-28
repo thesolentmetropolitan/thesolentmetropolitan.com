@@ -1,0 +1,23 @@
+{#
+/**
+ * @file
+ * "See also": the things a page is related to, both ways (private #98),
+ * as compact cards. related_items_cache is printed in every case so the
+ * page refreshes when something relates itself to it later.
+ *
+ * Variables:
+ *   - related_items: render arrays (compact cards)
+ *   - related_items_cache: a render array carrying the cache metadata
+ */
+#}
+{% if related_items is not empty %}
+  <section class="slnt-series-items slnt-see-also" aria-labelledby="see-also-heading">
+    <h2 id="see-also-heading" class="slnt-series-items__heading">{{ 'See also'|t }}</h2>
+    <div class="slnt-series-items__grid slnt-series-items__grid--events">
+      {% for item in related_items %}
+        <div class="slnt-series-items__cell">{{ item }}</div>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+{{ related_items_cache }}

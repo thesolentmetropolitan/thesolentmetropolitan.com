@@ -11,6 +11,7 @@ dependencies:
     - field.field.node.event.field_image
     - field.field.node.event.field_organisers
     - field.field.node.event.field_primary_topic
+    - field.field.node.event.field_related_content
     - field.field.node.event.field_related_topics
     - field.field.node.event.field_season_from
     - field.field.node.event.field_season_to
@@ -128,6 +129,7 @@ hidden:
   field_cost: true
   field_exceptions: true
   field_format: true
+  field_related_content: true
   field_season_from: true
   field_season_to: true
   field_setting: true

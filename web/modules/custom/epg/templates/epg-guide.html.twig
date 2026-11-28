@@ -16,7 +16,8 @@
  * frame can-scroll-left / can-scroll-right for the shaded edges.
  *
  * Variables (EpgController, epg_schedule()):
- *   banner (a site's render array above the guide, or empty), day, day_label, is_today, days [{label, url, current}],
+ *   banner, after (a site's render arrays above and below the guide, or
+ *   empty), day, day_label, is_today, days [{label, url, current}],
  *   views [{key, label, url, current}], view, window_start, window_end,
  *   hours [{minute, label, half, day}], day_note, stations [{nid, label, url, kind, frequency, stream,
  *   catchup, programmes: [{nid, title, url, start, end, start_min,
@@ -41,9 +42,13 @@
   {% if empty %}
     <p class="epg__empty">{{ 'No stations are in the guide yet.'|t }}</p>
   {% else %}
-        <div class="epg__scroll-buttons" aria-hidden="true">
-      <button type="button" class="epg__scroll epg__scroll--back" data-scroll="-1" tabindex="-1">&#8249;</button>
-      <button type="button" class="epg__scroll epg__scroll--forward" data-scroll="1" tabindex="-1">&#8250;</button>
+    {# The chevrons page the day sideways and, at its edge, lead on to the
+       day beyond (the script fills the day's name); Now brings the line
+       for now back into view. The script shows the row. #}
+    <div class="epg__scroll-buttons">
+      <button type="button" class="epg__scroll epg__scroll--back" data-scroll="-1" aria-label="{{ 'Earlier'|t }}"><span class="epg__scroll-day"></span>&#8249;</button>
+      <button type="button" class="epg__scroll epg__scroll--now" disabled>{{ 'Now'|t }}</button>
+      <button type="button" class="epg__scroll epg__scroll--forward" data-scroll="1" aria-label="{{ 'Later'|t }}">&#8250;<span class="epg__scroll-day"></span></button>
     </div>
     {# The grid scrolls sideways. Its scroll bar sits ABOVE it (a proxy
        the script keeps in step), where a reader sees it before a column
@@ -91,3 +96,4 @@
     </div>
   {% endif %}
 </div>
+{{ after }}
