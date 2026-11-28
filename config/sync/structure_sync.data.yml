@@ -2104,6 +2104,38 @@ taxonomies:
           value: 'Networking events, business breakfasts and meet-the-scene nights.'
     -
       vid: format
+      tid: '443'
+      langcode: en
+      name: 'New Releases'
+      description__value: "<p>A modifier: the show or event is about what is new, releases out now and work just made, whoever made it. A new-music radio show that plays this week's releases; an exhibition of an artist's new work; a reading of new writing. Says what the material is, not who made it: a showcase for unsigned bands or first-time artists is Unsigned &amp; Emerging (add both when a new-music show leans to unsigned acts). Not for a new series, a new venue or a new night: those are Launch.</p>"
+      description__format: basic_html
+      weight: '20'
+      parent: '0'
+      uuid: 94221fbd-452e-4e94-bb6e-9d1b8fd62f23
+      field_plural_label:
+        -
+          value: 'New Releases'
+      field_reader_summary:
+        -
+          value: 'New material out now: new releases, new work, new writing, from anyone, new names and old hands alike.'
+    -
+      vid: format
+      tid: '444'
+      langcode: en
+      name: 'On location'
+      description__value: '<p>A modifier: the thing happens away from its usual home, at a place that is part of the point. A radio show broadcast live from a Christmas market or a football ground; a podcast recorded at a festival; a class held on the beach. Sits beside the shape of the thing (Broadcast + On location; Workshop + On location) and the place in Where. Not for a touring act playing a venue, nor for a walk or a tour, which are Guided Tour.</p>'
+      description__format: basic_html
+      weight: '21'
+      parent: '0'
+      uuid: 8d446fb0-567f-4f04-84a3-bb8a360c9784
+      field_plural_label:
+        -
+          value: 'On location'
+      field_reader_summary:
+        -
+          value: 'Done from somewhere else: an outside broadcast from a market, a show live from a festival, a talk given on the spot.'
+    -
+      vid: format
       tid: '403'
       langcode: en
       name: 'Open Mic & Jam'
@@ -8112,6 +8144,19 @@ taxonomies:
           value: "Board games, tabletop clubs, video gaming and the Solent's wider gaming community."
     -
       vid: topic
+      tid: '442'
+      langcode: en
+      name: 'Culture / Games / Quiz'
+      description__value: '<p>Quizzes of every kind: pub and club quiz nights, music quizzes, charity quizzes, the quiz feature in a radio show (a mystery year, a mystery link). A subject, not a format: add the shape of the night in Format (Social &amp; Meet-up, Fundraiser, Broadcast) and the subject the questions are about (Music, Sport) as related. Board games, bingo and escape rooms are Games itself.</p>'
+      description__format: basic_html
+      weight: '0'
+      parent: '40'
+      uuid: fd56d015-e636-4fec-9a1f-080c3dcb265b
+      field_reader_summary:
+        -
+          value: 'Quizzes: pub quiz nights, music quizzes, radio quizzes and mystery-year features around the Solent.'
+    -
+      vid: topic
       tid: '41'
       langcode: en
       name: 'Culture / Heritage & History'
@@ -8565,6 +8610,19 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Show songs and cast recordings: musicals on the radio, in concert and in singalongs around the Solent.'
+    -
+      vid: topic
+      tid: '441'
+      langcode: en
+      name: 'Culture / Music / New Wave'
+      description__value: '<p>New wave: the pop-leaning side of punk and what came after it (post-punk, synth-pop, the Undertones to the Human League), radio shows built on it and bands playing in that vein now. Add Punk when the show or night runs both, and Retro &amp; Decades when the era is the point. Guitar bands of a later vintage are Indie or Alternative.</p>'
+      description__format: basic_html
+      weight: '0'
+      parent: '44'
+      uuid: c271069e-9ff7-41ae-959d-907fbb8f99c4
+      field_reader_summary:
+        -
+          value: 'New wave and post-punk: the late-70s and 80s sound, on the radio and on stage around the Solent.'
     -
       vid: topic
       tid: '367'
