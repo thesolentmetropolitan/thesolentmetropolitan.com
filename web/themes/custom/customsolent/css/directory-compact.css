@@ -200,3 +200,21 @@
   }
 }
 
+
+/* ── Under the local radio guide: "More radio and podcasts", the
+   directory's cards for the Radio & Podcast organisations the guide does
+   not carry. The block takes the guide's own width and side padding (see
+   .epg in the epg module) so its heading lines up with the grid above. ── */
+/* Two classes: .slnt-series-items (series.css, loaded later) sets the
+   margin too. */
+.slnt-series-items.epg-more {
+  max-width: var(--container-max, 1200px);
+  margin: 0 auto 2.5rem;
+  padding: 0 var(--align-floor, 1em);
+  box-sizing: border-box;
+}
+
+.epg-more__intro {
+  margin: -0.4rem 0 1rem;
+  color: var(--text-mid, #555);
+}

@@ -395,7 +395,10 @@ function customsolent_preprocess_node(array &$variables): void {
         if ($guide_day->format('Y-m-d') !== epg_today($tz)->format('Y-m-d')) {
           $query['day'] = $guide_day->format('Y-m-d');
         }
-        $variables['programme_guide_url'] = \Drupal\Core\Url::fromRoute('epg.guide', [], ['query' => $query, 'fragment' => 'epg-station-' . $station_nid])->toString();
+        // The fragment names the cell (station, programme, start): the
+        // guide's script scrolls to it and rings it, or falls back to the
+        // station when the cell is not on the page.
+        $variables['programme_guide_url'] = \Drupal\Core\Url::fromRoute('epg.guide', [], ['query' => $query, 'fragment' => 'epg-p-' . $station_nid . '-' . $node->id() . '-' . $pick])->toString();
         $variables['programme_guide_day'] = $guide_day->format('l j F');
       }
     }

@@ -3,9 +3,10 @@
  * The programme guide: the view switch in page, the line for now, the
  * "on now" marks kept up to the minute, the scroll bar above the grid,
  * the shaded edges, the chevrons that page the day and lead on to the
- * next at its edge, and Now, which brings the line back into view.
- * Without this script the links still switch the view and the day by a
- * full page, and the grid scrolls with its own bar.
+ * next at its edge, Go to now, which brings the line back into view,
+ * and the ringed cell a programme page led to (#epg-p-…). Without this
+ * script the links still switch the view and the day by a full page, and
+ * the grid scrolls with its own bar.
  */
 (function (Drupal, once) {
   'use strict';
@@ -163,8 +164,68 @@
             }
           }
         }
+        // A programme page leads here with #epg-p-<station>-<programme>-
+        // <start>: the cell of that programme nearest that start is ringed
+        // and scrolled into view (the station's heading when the cell is
+        // not on the page). A click anywhere else drops the ring and the
+        // hash, so the ring is not there for good.
+        var target = null;
+        var targetStation = null;
+        var m = /^#epg-p-(\d+)-(\d+)-(\d+)$/.exec(window.location.hash);
+        if (m) {
+          var at = parseInt(m[3], 10);
+          var nearest = null;
+          root.querySelectorAll('.epg__programme[data-nid="' + m[2] + '"]').forEach(function (li) {
+            var gap = Math.abs((parseInt(li.getAttribute('data-start'), 10) || 0) - at);
+            if (nearest === null || gap < nearest) {
+              nearest = gap;
+              target = li;
+            }
+          });
+          targetStation = document.getElementById('epg-station-' + m[1]);
+          if (target) {
+            target.classList.add('is-target');
+          }
+        }
+        function dropTarget() {
+          if (!target) {
+            return;
+          }
+          target.classList.remove('is-target');
+          target = null;
+          if (window.history && window.history.replaceState && /^#epg-p-/.test(window.location.hash)) {
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
+        }
+        function showTarget() {
+          var el = target || targetStation;
+          if (!el || !grid) {
+            return;
+          }
+          var view = root.getAttribute('data-view');
+          if (view === 'list') {
+            el.scrollIntoView({ block: 'center' });
+            return;
+          }
+          if (target && scroller) {
+            // Past what stays put on the left: the station names in the
+            // timeline, the ruler in the columns.
+            var side = root.querySelector(view === 'timeline' ? '.epg__corner' : '.epg__hours');
+            scroller.scrollLeft = Math.max(0, el.offsetLeft - (side ? side.offsetWidth : 0) - 16);
+          }
+          var top = grid.getBoundingClientRect().top + window.scrollY + el.offsetTop - 160;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+        }
+        if (target) {
+          document.addEventListener('click', function (e) {
+            if (target && !target.contains(e.target)) {
+              dropTarget();
+            }
+          });
+        }
+
         var fromBeyond = window.location.hash === '#late';
-        update(!fromBeyond);
+        update(!fromBeyond && !target && !targetStation);
         if (fromBeyond && scroller) {
           scroller.scrollLeft = scroller.scrollWidth;
         }
@@ -176,6 +237,7 @@
         // its start, back to its end (#late).
         root.classList.add('has-script');
         measure();
+        showTarget();
         root.querySelectorAll('.epg__scroll[data-scroll]').forEach(function (b) {
           b.addEventListener('click', function () {
             if (!scroller) {

@@ -2331,16 +2331,32 @@ function customsolent_helpers_preprocess_epg_guide(array &$variables): void {
   }
   // Under the guide: the organisations under Culture / Radio & Podcast
   // the guide does not show (podcasts, producers, stations with no
-  // schedule yet), as the directory's compact cards (private #98). The
-  // stations shown go to the view as the nids to leave out.
+  // schedule yet), as the directory's cards (private #98). The stations
+  // shown go to the view as the nids to leave out, and with them the
+  // organisations that are part of a station shown (a show on Voice FM
+  // that has its own page is already in the guide under Voice FM).
   $shown = array_map(static fn(array $station): int => (int) $station['nid'], $variables['stations'] ?? []);
-  $view = views_embed_view('organisations_listing', 'radio_podcast_unlisted', $shown ? implode('+', $shown) : 'all');
+  $leave_out = $shown;
+  if ($shown && \Drupal::database()->schema()->tableExists('node__field_subsidiary_organisations')) {
+    $parts = \Drupal::database()->select('node__field_subsidiary_organisations', 's')
+      ->fields('s', ['field_subsidiary_organisations_target_id'])
+      ->condition('s.entity_id', $shown, 'IN')
+      ->condition('s.deleted', 0)
+      ->execute()->fetchCol();
+    $leave_out = array_values(array_unique(array_merge($shown, array_map('intval', $parts))));
+  }
+  $view = views_embed_view('organisations_listing', 'radio_podcast_unlisted', $leave_out ? implode('+', $leave_out) : 'all');
   if ($view) {
     $variables['after'] = [
       '#type' => 'container',
-      '#attributes' => ['class' => ['epg-more', 'slnt-series-items']],
-      'heading' => ['#markup' => '<h2 class="slnt-series-items__heading">' . t('More radio and podcasts') . '</h2><p class="epg-more__intro">' . t('Local stations, podcasts and producers whose programmes are not in the guide.') . '</p>'],
+      // slnt-directory-compact-grid: the directory's card grid, as on the
+      // Radio & Podcast page.
+      '#attributes' => ['class' => ['epg-more', 'slnt-series-items', 'slnt-directory-compact-grid']],
+      'heading' => ['#markup' => '<h2 class="slnt-series-items__heading">' . t('More radio and podcasts') . '</h2><p class="epg-more__intro">' . t('Further stations, podcasts and producers from across the area, beyond the schedules above.') . '</p>'],
       'view' => $view,
     ];
+    // The view's cache carries the stations; the parts of a station change
+    // when an organisation is saved.
+    $variables['after']['#cache']['tags'] = ['node_list:organisation'];
   }
 }

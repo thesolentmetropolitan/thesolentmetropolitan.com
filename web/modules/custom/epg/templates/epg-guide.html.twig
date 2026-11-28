@@ -13,7 +13,9 @@
  * --d (minutes long), so the same markup serves all three. The timeline
  * and the columns scroll sideways inside .epg__scroller; the script
  * mirrors that scroll in .epg__scrollbar above the grid and marks the
- * frame can-scroll-left / can-scroll-right for the shaded edges.
+ * frame can-scroll-left / can-scroll-right for the shaded edges. A
+ * programme page leads here with #epg-p-<station>-<programme>-<start>:
+ * the script scrolls to that cell (data-nid, data-start) and rings it.
  *
  * Variables (EpgController, epg_schedule()):
  *   banner, after (a site's render arrays above and below the guide, or
@@ -43,11 +45,11 @@
     <p class="epg__empty">{{ 'No stations are in the guide yet.'|t }}</p>
   {% else %}
     {# The chevrons page the day sideways and, at its edge, lead on to the
-       day beyond (the script fills the day's name); Now brings the line
-       for now back into view. The script shows the row. #}
+       day beyond (the script fills the day's name); Go to now brings the
+       line for now back into view. The script shows the row. #}
     <div class="epg__scroll-buttons">
       <button type="button" class="epg__scroll epg__scroll--back" data-scroll="-1" aria-label="{{ 'Earlier'|t }}"><span class="epg__scroll-day"></span>&#8249;</button>
-      <button type="button" class="epg__scroll epg__scroll--now" disabled>{{ 'Now'|t }}</button>
+      <button type="button" class="epg__scroll epg__scroll--now" disabled>{{ 'Go to now'|t }}</button>
       <button type="button" class="epg__scroll epg__scroll--forward" data-scroll="1" aria-label="{{ 'Later'|t }}">&#8250;<span class="epg__scroll-day"></span></button>
     </div>
     {# The grid scrolls sideways. Its scroll bar sits ABOVE it (a proxy
@@ -74,7 +76,7 @@
             {% if station.programmes %}
               <ol class="epg__programmes" style="--lanes: {{ station.lanes }};">
                 {% for p in station.programmes %}
-                  <li class="epg__programme{% if p.is_now %} is-now{% endif %}{% if p.duration_min < 30 %} epg__programme--short{% endif %}" style="--s: {{ p.start_min }}; --d: {{ p.duration_min }}; --lane: {{ p.lane }};" data-start="{{ p.start }}" data-end="{{ p.end }}">
+                  <li class="epg__programme{% if p.is_now %} is-now{% endif %}{% if p.duration_min < 30 %} epg__programme--short{% endif %}" style="--s: {{ p.start_min }}; --d: {{ p.duration_min }}; --lane: {{ p.lane }};" data-nid="{{ p.nid }}" data-start="{{ p.start }}" data-end="{{ p.end }}">
                     <a class="epg__programme-link" href="{{ p.url }}">
                       <span class="epg__time">{{ p.times ?: p.time }}</span>
                       <span class="epg__title">{{ p.title }}</span>

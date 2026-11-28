@@ -74,10 +74,11 @@
   color: var(--explore, #e07a00);
 }
 
-/* The chevrons that page the grid sideways, with Now between them to
-   bring the line for now back into view (the script shows them, in the
-   timeline and the columns). At the edge of the day a chevron names the
-   day beyond and leads there. */
+/* The chevrons that page the grid sideways, with Go to now between them
+   to bring the line for now back into view (the script shows them, in
+   the timeline and the columns). At the edge of the day a chevron names
+   the day beyond and leads there. Outlined in the blue of the headings,
+   so they read as buttons. */
 .epg__scroll-buttons {
   display: none;
   justify-content: space-between;
@@ -97,7 +98,7 @@
   min-width: 2.4rem;
   height: 2rem;
   padding: 0 0.5rem;
-  border: 1px solid var(--warm-grey, #e9e5df);
+  border: 1px solid var(--solent-blue, #2c4f6e);
   border-radius: 0.35rem;
   background: #fff;
   color: var(--solent-blue, #2c4f6e);
@@ -137,6 +138,7 @@
 
 .epg__scroll--now:disabled {
   color: var(--text-mid, #888);
+  border-color: var(--warm-grey, #e9e5df);
   cursor: default;
   background: #fff;
 }
@@ -697,11 +699,13 @@
 
 /* The line for now, placed by the script (--now: minutes from 6am), with
    a small peg at its head on the ruler: a triangle pointing down the
-   timeline, along the columns. */
+   timeline, along the columns. A soft shadow half the width of the shaded
+   edges lifts it above the programmes. */
 .epg__now {
   position: absolute;
   pointer-events: none;
   background: var(--epg-line);
+  box-shadow: 0 0 0.75rem rgba(0, 0, 0, 0.35);
   z-index: 3;
 }
 
@@ -741,6 +745,33 @@
   transform: translateY(-50%);
   border-left-color: var(--epg-line);
   border-right-width: 0;
+}
+
+/* The cell a programme page led to (#epg-p-…): ringed in the Explore
+   orange with a glow that breathes, until the reader clicks elsewhere
+   (the script then drops the ring and the hash). */
+.epg__programme.is-target {
+  position: relative;
+  z-index: 2;
+  outline: 3px solid var(--epg-line);
+  outline-offset: 2px;
+  animation: epg-target-glow 1.4s ease-in-out infinite alternate;
+}
+
+.epg[data-view="list"] .epg__programme.is-target {
+  outline-offset: -3px;
+}
+
+@keyframes epg-target-glow {
+  from { box-shadow: 0 0 0.4rem 0.1rem rgba(224, 122, 0, 0.35); }
+  to { box-shadow: 0 0 1rem 0.35rem rgba(224, 122, 0, 0.7); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .epg__programme.is-target {
+    animation: none;
+    box-shadow: 0 0 0.8rem 0.25rem rgba(224, 122, 0, 0.55);
+  }
 }
 
 @media (max-width: 799px) {
