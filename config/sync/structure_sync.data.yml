@@ -2200,14 +2200,14 @@ taxonomies:
           value: 'Talks, lectures, panels and seminars: someone speaks, you listen and ask.'
     -
       vid: format
-      tid: '435'
+      tid: '436'
       langcode: en
       name: 'Unsigned & Emerging'
       description__value: '<p>A modifier: the event showcases people at the start, unsigned bands and new artists, open showcases for emerging acts, first exhibitions, degree shows, new-writing nights. Sits beside the shape of the night (Performance + Unsigned &amp; Emerging; Exhibition + Unsigned &amp; Emerging) and the subject in Topic (the genre, Art &amp; Design). Not for an open mic, which is Open Mic &amp; Jam, nor for a touring act that simply is not famous.</p>'
       description__format: basic_html
       weight: '19'
       parent: '0'
-      uuid: a7d5765b-4a29-4a7b-a8fc-d7b37166c375
+      uuid: bf9cf631-b330-4151-862a-3e7aca970699
       field_plural_label:
         -
           value: 'Unsigned & Emerging'
@@ -8197,7 +8197,7 @@ taxonomies:
       description__format: basic_html
       weight: '0'
       parent: '44'
-      uuid: 61887487-5a80-4fbf-a340-9131ac5c5d3c
+      uuid: e6f62055-a590-41a5-956e-a5091f25e64c
       field_reader_summary:
         -
           value: 'Alternative music of every kind around the Solent: the bands, nights and scenes off the mainstream.'
@@ -8262,7 +8262,7 @@ taxonomies:
       description__format: basic_html
       weight: '0'
       parent: '44'
-      uuid: 66cac4b6-5918-4e87-9151-50d73fe18d3f
+      uuid: 610a354c-2895-4a3f-a0ee-0bccdbc82dfd
       field_reader_summary:
         -
           value: 'Club nights of every kind across the Solent: whatever is played after dark.'
@@ -8288,7 +8288,7 @@ taxonomies:
       description__format: basic_html
       weight: '0'
       parent: '44'
-      uuid: f105444e-d949-4221-9832-dbc444182bd4
+      uuid: b6125f20-416e-461d-8a2c-d778a3b83023
       field_reader_summary:
         -
           value: 'Dance music in the broad sense: dance nights, DJs and parties across the Solent that name no one style.'
@@ -8301,7 +8301,7 @@ taxonomies:
       description__format: basic_html
       weight: '0'
       parent: '44'
-      uuid: 36bc6884-660e-4c51-8357-4f014ec45bad
+      uuid: ae0663a7-fbe9-4cab-a71e-54f98e017e59
       field_reader_summary:
         -
           value: 'Dancehall, ragga and bashment nights, sound systems and DJs across the Solent.'
@@ -8379,7 +8379,7 @@ taxonomies:
       description__format: basic_html
       weight: '0'
       parent: '44'
-      uuid: aea6a350-f97f-45c9-864d-564940a715a1
+      uuid: d10c4b3a-c88e-4a82-9307-254573612319
       field_reader_summary:
         -
           value: 'Funk bands, funk and rare-groove nights and jams around the Solent.'
@@ -8392,7 +8392,7 @@ taxonomies:
       description__format: basic_html
       weight: '0'
       parent: '44'
-      uuid: 03afe17b-a490-49ce-a276-1773aecd1c2f
+      uuid: 97cd31a9-2c1c-4371-bee9-34b968bef157
       field_reader_summary:
         -
           value: 'Gospel choirs, services with music and gospel concerts across the Solent.'
@@ -8476,14 +8476,14 @@ taxonomies:
           value: 'Jungle nights, crews and sound systems around the Solent.'
     -
       vid: topic
-      tid: '434'
+      tid: '435'
       langcode: en
       name: 'Culture / Music / Latin'
       description__value: '<p>Music from Latin America and the Latin diaspora: salsa, bachata, cumbia, reggaeton, Latin pop, Latin jazz, Brazilian music, Afro-Cuban. A salsa or bachata class is Culture / Dance (with Latin related when the music is named); the social or party after it takes Latin. Spanish and Portuguese folk and flamenco are World.</p>'
       description__format: basic_html
       weight: '0'
       parent: '44'
-      uuid: 23a62ccd-6fe2-4f6b-b440-5050c0ce949e
+      uuid: 771b5adb-efc6-44f5-b1a3-e3cecc2ce973
       field_reader_summary:
         -
           value: 'Latin music across the Solent: salsa, bachata, cumbia, reggaeton, Latin jazz and the bands and nights that play them.'
@@ -8509,7 +8509,7 @@ taxonomies:
       description__format: basic_html
       weight: '0'
       parent: '44'
-      uuid: 9134de61-c954-43f0-b0bb-fd9a337e83b2
+      uuid: f4ac6f55-8937-4cb0-8af9-0dd045a88879
       field_reader_summary:
         -
           value: 'Motown nights, tribute shows and the Detroit sound around the Solent.'
@@ -8561,7 +8561,7 @@ taxonomies:
       description__format: basic_html
       weight: '0'
       parent: '44'
-      uuid: b225b884-f0bc-4073-a802-9c7ba06f869f
+      uuid: d41ed1ca-fb0b-4c8f-9975-651f867f1d3a
       field_reader_summary:
         -
           value: 'Rap and MC-led music: rappers, cyphers, battles and showcases around the Solent.'
@@ -8580,14 +8580,14 @@ taxonomies:
           value: 'Reggae, roots, dub and lovers rock dances, bands and sound systems across the Solent.'
     -
       vid: topic
-      tid: '436'
+      tid: '434'
       langcode: en
       name: 'Culture / Music / Retro & Decades'
       description__value: '<p>Nights and parties built on an era rather than a genre: 80s nights, 90s and 00s parties, Swinging Sixties and Seventies sets, retro and nostalgia discos, a themed decade ball. Add the genre as related when the night has one (Disco, Pop, Indie). One term for every decade (Rob, 28 Nov 2026): a term per decade would crowd the list for little gain.</p>'
       description__format: basic_html
       weight: '0'
       parent: '44'
-      uuid: b53053a6-6209-4e2b-8924-737817b5d411
+      uuid: eb650b3c-2e18-4a66-9837-ca80e39eb193
       field_reader_summary:
         -
           value: 'Decade nights and retro parties around the Solent: the 60s, 70s, 80s, 90s and 00s, played again.'
@@ -8639,7 +8639,7 @@ taxonomies:
       description__format: basic_html
       weight: '0'
       parent: '44'
-      uuid: bc8dd7d0-5c04-4e2a-8b30-2fd6f1cbd8df
+      uuid: 528c0065-9fbe-4247-9ad6-00aa5e01dbe8
       field_reader_summary:
         -
           value: 'Film scores, soundtracks, Bollywood and TV themes played and screened around the Solent.'
