@@ -40,7 +40,12 @@
 
         // The scroll bar above the grid mirrors the grid's own, and the
         // frame's edges are shaded on the side there is more.
-        var syncing = false;
+        // The two scroll positions echo each other: each side remembers
+        // the value it last set on the other and ignores that value coming
+        // back, so a smooth scroll (a chevron's page) is not cut short by
+        // its own echo from the bar.
+        var barExpected = -1;
+        var scrollerExpected = -1;
         function measure() {
           if (!scroller || !frame) {
             return;
@@ -68,18 +73,16 @@
         }
         if (scroller && bar) {
           scroller.addEventListener('scroll', function () {
-            if (!syncing) {
-              syncing = true;
-              bar.scrollLeft = scroller.scrollLeft;
-              syncing = false;
+            if (Math.abs(scroller.scrollLeft - scrollerExpected) >= 1) {
+              barExpected = scroller.scrollLeft;
+              bar.scrollLeft = barExpected;
             }
             measure();
           }, { passive: true });
           bar.addEventListener('scroll', function () {
-            if (!syncing) {
-              syncing = true;
-              scroller.scrollLeft = bar.scrollLeft;
-              syncing = false;
+            if (Math.abs(bar.scrollLeft - barExpected) >= 1) {
+              scrollerExpected = bar.scrollLeft;
+              scroller.scrollLeft = scrollerExpected;
             }
           }, { passive: true });
           window.addEventListener('resize', measure, { passive: true });
