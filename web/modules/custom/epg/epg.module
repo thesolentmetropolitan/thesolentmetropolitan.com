@@ -218,10 +218,16 @@ const EPG_WINDOW_START_HOUR = 6;
  * the guide wherever the slip fell outside the hours on screen.)
  *
  * @param array $programmes
- *   Rows as built by epg_schedule(): start, end, duration_min, times,
- *   is_now, tz.
+ *   Rows as built by epg_schedule(): start, end, tz.
+ * @param int $from
+ *   The window's start: a programme that began before it is drawn from
+ *   there (its times still say when it really started).
+ * @param int $to
+ *   The window's end: a programme that runs past it is cut there.
+ * @param int $now
+ *   The time the page is for.
  */
-function epg_without_overlaps(array $programmes, int $to, int $now): array {
+function epg_without_overlaps(array $programmes, int $from, int $to, int $now): array {
   // Same start: the shorter first, so the rule drops it (a day's first row
   // listed twice) and keeps the real programme.
   usort($programmes, static fn($a, $b) => ($a['start'] <=> $b['start']) ?: ($a['end'] <=> $b['end']));
@@ -233,12 +239,18 @@ function epg_without_overlaps(array $programmes, int $to, int $now): array {
       $slip = $p['end'] - 12 * 3600;
       $p['end'] = ($slip > $p['start'] && $slip <= $next_start) ? $slip : $next_start;
     }
-    if ($p['end'] <= $p['start']) {
+    // Nothing left, or (once its end is put right) over before the window
+    // opened: not on this day.
+    if ($p['end'] <= $p['start'] || $p['end'] <= $from) {
       continue;
     }
-    $p['duration_min'] = max(5, (int) round((min($p['end'], $to) - $p['start']) / 60));
+    $shown_from = max($p['start'], $from);
+    $p['start_min'] = (int) floor(($shown_from - $from) / 60);
+    $p['duration_min'] = max(5, (int) round((min($p['end'], $to) - $shown_from) / 60));
     $p['is_now'] = $p['start'] <= $now && $now < $p['end'];
-    $p['times'] = customsolent_helpers_times_text($p['start'], $p['end'], $p['tz']);
+    // A programme a whole day long (a station's sustaining music on a
+    // Sunday) is "12am - 12am" here, not the listings' all-day blank.
+    $p['times'] = customsolent_helpers_times_text($p['start'], $p['end'], $p['tz']) ?: customsolent_helpers_time_text($p['start'], $p['tz']) . ' - ' . customsolent_helpers_time_text($p['end'], $p['tz']);
     $p['lane'] = 1;
     $kept[] = $p;
   }
@@ -246,18 +258,58 @@ function epg_without_overlaps(array $programmes, int $to, int $now): array {
 }
 
 /**
+ * The stretches of a station's day with nothing listed: before its first
+ * programme, between programmes, after its last, or the whole day. The
+ * guide fills each with a note (no programme information; a sustaining
+ * service, as the stations call their unpresented music) so a blank is
+ * never read as the station being off air. A gap under a quarter of an
+ * hour is left alone: it is a rounding of the times, not a stretch.
+ *
+ * @param array $programmes
+ *   The station's rows after epg_without_overlaps().
+ *
+ * @return array[]
+ *   Rows of {start, end, start_min, duration_min}, in order.
+ */
+function epg_gaps(array $programmes, int $from, int $to): array {
+  $gaps = [];
+  $cursor = $from;
+  $add = static function (int $a, int $b) use (&$gaps, $from): void {
+    if ($b - $a >= 15 * 60) {
+      $gaps[] = ['start' => $a, 'end' => $b, 'start_min' => (int) floor(($a - $from) / 60), 'duration_min' => (int) round(($b - $a) / 60)];
+    }
+  };
+  foreach ($programmes as $p) {
+    $start = max((int) $p['start'], $from);
+    if ($start > $cursor) {
+      $add($cursor, $start);
+    }
+    $cursor = max($cursor, min((int) $p['end'], $to));
+  }
+  if ($cursor < $to) {
+    $add($cursor, $to);
+  }
+  return $gaps;
+}
+
+/**
  * The schedule for a day: every station with its programmes in the guide's
  * window (6am that day to 6am the next), in station order.
  *
  * Programmes are the published events with the Broadcast format that name
- * a station as organiser and have a date starting in the window. A date
- * in a closure Break or outside the event's season is not on (the same
- * rules as the listings), and a changed date carries its new times.
+ * a station as organiser and have a date that falls in the window: one
+ * starting in it, or one that began before 6am and is still on at 6am (an
+ * overnight show, a playlist running to the afternoon), drawn from 6am. A
+ * date in a closure Break or outside the event's season is not on (the
+ * same rules as the listings), and a changed date carries its new times.
+ * The stretches of a station's day with nothing listed come back as its
+ * gaps.
  *
  * Returns window_start/window_end (timestamps), hours (label per hour of
  * the window), stations (list of station info + 'programmes': list of
  * {nid, title, url, start, end, start_min, duration_min, time, times,
- * is_now, note, link}), tags, max_age (seconds to the next change).
+ * is_now, note, link} and 'gaps': list of {start, end, start_min,
+ * duration_min}), tags, max_age (seconds to the next change).
  */
 function epg_schedule(\DateTimeImmutable $day): array {
   $tz = $day->getTimezone();
@@ -291,7 +343,7 @@ function epg_schedule(\DateTimeImmutable $day): array {
     JOIN {node_field_data} n ON n.nid = w.entity_id AND n.default_langcode = 1 AND n.status = 1 AND n.type = 'event'
     JOIN {node__field_format} f ON f.entity_id = w.entity_id AND f.field_format_target_id = :format
     JOIN {node__field_organisers} o ON o.entity_id = w.entity_id AND o.field_organisers_target_id IN (:stations[])
-    WHERE w.field_when_value >= :from AND w.field_when_value < :to
+    WHERE w.field_when_value < :to AND (w.field_when_value >= :from OR w.field_when_end_value > :from)
     ORDER BY w.field_when_value ASC", [':format' => $format, ':stations[]' => array_keys($stations), ':from' => $from, ':to' => $to])->fetchAll();
   $nids = array_unique(array_map(static fn($r) => (int) $r->nid, $rows));
   $nodes = $nids ? \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($nids) : [];
@@ -318,9 +370,11 @@ function epg_schedule(\DateTimeImmutable $day): array {
     $exception = customsolent_helpers_exception_for($node, $start, $item_tz);
     $instance = customsolent_helpers_apply_exception($instance, $exception);
     $end = $instance['end_entered'] > $instance['start'] ? $instance['end_entered'] : $instance['start'] + 1800;
+    // A changed date may have moved it out of the window.
+    if ($instance['start'] >= $to || $end <= $from) {
+      continue;
+    }
     $tags = array_merge($tags, $node->getCacheTags());
-    $start_min = (int) floor(($instance['start'] - $from) / 60);
-    $duration_min = max(5, (int) round((min($end, $to) - $instance['start']) / 60));
     $note = '';
     if ($exception) {
       $note = customsolent_helpers_exception_notice($exception, $instance);
@@ -343,8 +397,6 @@ function epg_schedule(\DateTimeImmutable $day): array {
       'url' => $node->toUrl()->toString(),
       'start' => $instance['start'],
       'end' => $end,
-      'start_min' => $start_min,
-      'duration_min' => $duration_min,
       'time' => customsolent_helpers_time_text($instance['start'], $item_tz),
       'times' => customsolent_helpers_times_text($instance['start'], $end, $item_tz),
       'is_now' => $instance['start'] <= $now && $now < $end,
@@ -369,8 +421,8 @@ function epg_schedule(\DateTimeImmutable $day): array {
     if (!in_array($nid, $active, TRUE)) {
       continue;
     }
-    $programmes = epg_without_overlaps($by_station[$nid] ?? [], $to, $now);
-    $result['stations'][] = $station + ['programmes' => $programmes, 'lanes' => 1];
+    $programmes = epg_without_overlaps($by_station[$nid] ?? [], $from, $to, $now);
+    $result['stations'][] = $station + ['programmes' => $programmes, 'gaps' => epg_gaps($programmes, $from, $to), 'lanes' => 1];
     $tags = array_merge($tags, $station['node']->getCacheTags());
   }
   // The page changes when a programme starts or ends, or at the next 6am.

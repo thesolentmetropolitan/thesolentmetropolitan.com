@@ -521,10 +521,85 @@
   box-shadow: inset 0 0 0 2px var(--magenta, #c5007a);
 }
 
-.epg[data-view="timeline"] .epg__none {
-  grid-column: 2 / span 24;
-  padding: 0.6rem;
-  margin: 0;
+/* A station with nothing listed: the list view says so; the timeline and
+   the columns fill the day with a gap block instead. */
+.epg[data-view="timeline"] .epg__none,
+.epg[data-view="vertical"] .epg__none {
+  display: none;
+}
+
+/* A gap in a station's day: a dashed, empty block with a note. In the
+   timeline the script keeps the note centred in the part of the gap that
+   is in view as the day scrolls past; the note is not in the list view. */
+.epg__gap {
+  display: none;
+}
+
+.epg[data-view="timeline"] .epg__gap,
+.epg[data-view="vertical"] .epg__gap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px dashed var(--warm-grey-dark, #d9d3cb);
+  border-radius: 0.35rem;
+  color: var(--text-mid, #555);
+  font-size: 0.75rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.epg[data-view="timeline"] .epg__gap {
+  grid-column: calc(var(--s) / var(--epg-step) + 1) / span calc(var(--d) / var(--epg-step));
+  grid-row: 1 / -1;
+  margin: 0.3rem 0.15rem;
+}
+
+.epg[data-view="vertical"] .epg__gap {
+  grid-row: calc(var(--s) / var(--epg-step) + 1) / span calc(var(--d) / var(--epg-step));
+  grid-column: 1 / -1;
+  margin: 0.1rem 0.3rem;
+}
+
+.epg__gap-text {
+  display: block;
+  max-width: 100%;
+  padding: 0.35rem 0.5rem;
+  box-sizing: border-box;
+}
+
+/* The timeline: the note is placed by the script (left: the centre of the
+   part in view) and otherwise sits in the middle of the gap. */
+.epg[data-view="timeline"] .epg__gap-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  max-width: 11rem;
+  transform: translate(-50%, -50%);
+}
+
+/* The columns: the note sticks under the menu bar inside its block as the
+   page scrolls, as a long programme's words do. */
+.epg[data-view="vertical"] .epg__gap-text {
+  position: sticky;
+  top: 3.5rem;
+  bottom: 0.5rem;
+}
+
+.epg__gap-main {
+  display: block;
+}
+
+.epg__gap-sub {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .epg[data-view="timeline"] .epg__title,
@@ -715,10 +790,6 @@
   box-shadow: inset 0 0 0 2px var(--magenta, #c5007a);
 }
 
-.epg[data-view="vertical"] .epg__none {
-  grid-row: 2 / span 12;
-  padding: 0.6rem;
-}
 
 /* The line for now, placed by the script (--now: minutes from 6am), with
    a small peg at its head on the ruler: a triangle pointing down the

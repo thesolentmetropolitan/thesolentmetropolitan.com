@@ -23,7 +23,12 @@
  *   views [{key, label, url, current}], view, window_start, window_end,
  *   hours [{minute, label, half, day}], day_note, stations [{nid, label, url, kind, frequency, stream,
  *   catchup, programmes: [{nid, title, url, start, end, start_min,
- *   duration_min, time, times, is_now, note, link}]}], empty.
+ *   duration_min, time, times, is_now, note, link}], gaps: [{start, end,
+ *   start_min, duration_min}]}], empty.
+ * A station's gaps (nothing listed for a stretch of the day, or the whole
+ * day) are drawn as filler blocks in the timeline and the columns, with a
+ * note the script keeps in view as the day scrolls; the list view, where
+ * the times say it, leaves them out and says when a station has nothing.
  */
 #}
 {{ banner }}
@@ -79,7 +84,7 @@
               {% if station.frequency %}<span class="epg__frequency">{{ station.frequency }}</span>{% endif %}
               {% if station.stream %}<a class="epg__live" href="{{ station.stream }}" target="_blank" rel="noopener noreferrer">{{ station.kind == 'tv' ? 'Watch live'|t : 'Listen live'|t }}<span class="visually-hidden"> ({{ 'opens in a new tab'|t }})</span></a>{% endif %}
             </h3>
-            {% if station.programmes %}
+            {% if station.programmes or station.gaps %}
               <ol class="epg__programmes" style="--lanes: {{ station.lanes }};">
                 {% for p in station.programmes %}
                   <li class="epg__programme{% if p.is_now %} is-now{% endif %}{% if p.duration_min < 30 %} epg__programme--short{% endif %}" style="--s: {{ p.start_min }}; --d: {{ p.duration_min }}; --lane: {{ p.lane }};" data-nid="{{ p.nid }}" data-start="{{ p.start }}" data-end="{{ p.end }}">
@@ -92,8 +97,12 @@
                     </a>
                   </li>
                 {% endfor %}
+                {% for g in station.gaps %}
+                  <li class="epg__gap" aria-hidden="true" style="--s: {{ g.start_min }}; --d: {{ g.duration_min }};"><span class="epg__gap-text"><span class="epg__gap-main">{{ 'No scheduled programme information at this time'|t }}</span><span class="epg__gap-sub">{{ 'Sustaining service'|t }}</span></span></li>
+                {% endfor %}
               </ol>
-            {% else %}
+            {% endif %}
+            {% if not station.programmes %}
               <p class="epg__none">{{ 'No programmes listed for this day.'|t }}</p>
             {% endif %}
           </section>

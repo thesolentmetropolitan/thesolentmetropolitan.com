@@ -88,11 +88,52 @@
         }
         window.addEventListener('scroll', placeNowButton, { passive: true });
 
+        // A gap's note stays centred in the part of the gap that is in
+        // view as the timeline scrolls (a gap can be wider than the
+        // screen), kept inside the gap when the part in view is narrower
+        // than the note.
+        var gaps = Array.prototype.slice.call(root.querySelectorAll('.epg__gap'));
+        function placeGaps() {
+          if (!scroller || !gaps.length) {
+            return;
+          }
+          if (root.getAttribute('data-view') !== 'timeline') {
+            gaps.forEach(function (g) {
+              var text = g.firstElementChild;
+              if (text) {
+                text.style.left = '';
+              }
+            });
+            return;
+          }
+          var side = root.querySelector('.epg__corner');
+          var viewFrom = scroller.scrollLeft + (side ? side.offsetWidth : 0);
+          var viewTo = scroller.scrollLeft + scroller.clientWidth;
+          gaps.forEach(function (g) {
+            var text = g.firstElementChild;
+            if (!text) {
+              return;
+            }
+            var left = g.offsetLeft;
+            var width = g.offsetWidth;
+            var a = Math.max(left, viewFrom);
+            var b = Math.min(left + width, viewTo);
+            if (b <= a) {
+              return;
+            }
+            var half = text.offsetWidth / 2;
+            var centre = (a + b) / 2 - left;
+            centre = Math.min(Math.max(centre, half), Math.max(half, width - half));
+            text.style.left = centre + 'px';
+          });
+        }
+
         function measure() {
           if (!scroller || !frame) {
             return;
           }
           placeNowButton();
+          placeGaps();
           var more = scroller.scrollWidth - scroller.clientWidth;
           frame.classList.toggle('can-scroll-left', scroller.scrollLeft > 2);
           frame.classList.toggle('can-scroll-right', scroller.scrollLeft < more - 2);
