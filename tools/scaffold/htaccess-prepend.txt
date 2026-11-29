@@ -1,0 +1,14 @@
+#
+# The Solent Metropolitan: a self-declared crawler asking for a filtered
+# listing (a query string naming a listing filter) is refused here, before
+# PHP and the database are touched. The filters multiply into hundreds of
+# thousands of addresses, each a fresh listing to build; robots.txt asks
+# the same of crawlers, and every item has its own page and sitemap entry.
+# A reader's browser never matches: it does not call itself a bot.
+#
+<IfModule mod_authz_core.c>
+  <If "%{HTTP_USER_AGENT} =~ /bot|crawl|spider|slurp/i && %{QUERY_STRING} =~ /(^|&)(topic|format|place|cost|age|view)=/">
+    Require all denied
+  </If>
+</IfModule>
+

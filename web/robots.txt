@@ -76,3 +76,16 @@ Disallow: /index.php/user/login
 Disallow: /index.php/user/logout
 Disallow: /index.php/media/oembed
 Disallow: /index.php/*/media/oembed
+
+
+# The Solent Metropolitan: the listing filters (topic, format, place, cost,
+# age, the map view) multiply into far more addresses than there is
+# content, and each is a fresh listing to build. Crawlers are asked to
+# leave them alone: every event, programme, organisation and place has its
+# own page, linked from the listings and listed in the sitemap.
+Disallow: /*?*topic=
+Disallow: /*?*format=
+Disallow: /*?*place=
+Disallow: /*?*cost=
+Disallow: /*?*age=
+Disallow: /*?*view=
