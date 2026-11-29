@@ -147,6 +147,22 @@
   background: var(--warm-grey, #e9e5df);
 }
 
+/* Lit, the button points the way to the line: a chevron after the words,
+   turned to the side the line lies (data-dir from the script). */
+.epg__scroll--now[data-dir]::after {
+  content: "";
+  width: 0.45em;
+  height: 0.45em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  margin-left: 0.1em;
+}
+
+.epg__scroll--now[data-dir="left"]::after { transform: rotate(135deg); }
+.epg__scroll--now[data-dir="right"]::after { transform: rotate(-45deg); }
+.epg__scroll--now[data-dir="up"]::after { transform: rotate(-135deg); }
+.epg__scroll--now[data-dir="down"]::after { transform: rotate(45deg); }
+
 /* The grid drags with the pointer in the timeline and the columns. */
 .epg:not([data-view="list"]) .epg__scroller.is-draggable {
   cursor: grab;

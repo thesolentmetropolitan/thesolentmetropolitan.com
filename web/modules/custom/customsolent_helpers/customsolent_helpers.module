@@ -2306,7 +2306,16 @@ function customsolent_helpers_places_with_content(): array {
  */
 function customsolent_helpers_preprocess_epg_guide(array &$variables): void {
   $etm = \Drupal::entityTypeManager();
-  if (!$etm->getStorage('classy_paragraphs_style')->load('hero_art_style_culture_radio_podcast')) {
+  // The Radio & Podcast tiles on the Explore orange (the guide lives under
+  // Explore); the Radio & Podcast style itself until that style is imported.
+  $style = NULL;
+  foreach (['hero_art_style_explore_radio_guide', 'hero_art_style_culture_radio_podcast'] as $candidate) {
+    if ($etm->getStorage('classy_paragraphs_style')->load($candidate)) {
+      $style = $candidate;
+      break;
+    }
+  }
+  if (!$style) {
     return;
   }
   $explore = $etm->getStorage('taxonomy_term')->loadByProperties(['vid' => 'topic', 'name' => 'Explore']);
@@ -2323,7 +2332,7 @@ function customsolent_helpers_preprocess_epg_guide(array &$variables): void {
   $hero = $etm->getStorage('paragraph')->create([
     'type' => 'hero_with_art_style',
     'field_title' => (string) t('Local radio guide'),
-    'field_classy' => ['target_id' => 'hero_art_style_culture_radio_podcast'],
+    'field_classy' => ['target_id' => $style],
   ]);
   $variables['banner'] = $etm->getViewBuilder('paragraph')->view($hero);
   if ($explore) {

@@ -792,6 +792,15 @@
   background-size: 120px 103.92px, cover;
 }
 
+/* Explore - Local radio guide: the Radio & Podcast tiles on the Explore
+   gradient, for the guide's banner (the guide lives under Explore). */
+.hero-art-style--explore-radio-guide {
+  background:
+    url('../images/hero-tiles/culture_radio_podcast.svg') repeat,
+    linear-gradient(135deg, #B45309 0%, #D97706 50%, #F59E0B 100%);
+  background-size: 120px 103.92px, cover;
+}
+
 /* Explore - Archive */
 /* Icons: archive, clock-countdown, folder */
 .hero-art-style--explore-archive {

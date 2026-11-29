@@ -46,10 +46,46 @@
         // its own echo from the bar.
         var barExpected = -1;
         var scrollerExpected = -1;
+
+        // Go to now is lit only while the line for now is out of view, and
+        // then says which way it lies (data-dir: the CSS draws the arrow);
+        // with the line in view it is greyed, as there is nowhere to go.
+        function placeNowButton() {
+          if (!nowButton || !nowLine || !grid || !scroller) {
+            return;
+          }
+          var dir = '';
+          if (!nowLine.hidden) {
+            var view = root.getAttribute('data-view');
+            if (view === 'timeline') {
+              var side = root.querySelector('.epg__corner');
+              var x = nowLine.offsetLeft;
+              var from = scroller.scrollLeft + (side ? side.offsetWidth : 0);
+              var to = scroller.scrollLeft + scroller.clientWidth;
+              dir = x < from ? 'left' : (x > to ? 'right' : '');
+            }
+            else if (view === 'vertical') {
+              var y = grid.getBoundingClientRect().top + nowLine.offsetTop;
+              dir = y < 80 ? 'up' : (y > window.innerHeight ? 'down' : '');
+            }
+          }
+          nowButton.disabled = !dir;
+          if (dir) {
+            nowButton.setAttribute('data-dir', dir);
+            nowButton.setAttribute('title', Drupal.t('Scroll to the line for now'));
+          }
+          else {
+            nowButton.removeAttribute('data-dir');
+            nowButton.setAttribute('title', nowLine.hidden ? Drupal.t('Now is not on this day') : Drupal.t('The line for now is in view'));
+          }
+        }
+        window.addEventListener('scroll', placeNowButton, { passive: true });
+
         function measure() {
           if (!scroller || !frame) {
             return;
           }
+          placeNowButton();
           var more = scroller.scrollWidth - scroller.clientWidth;
           frame.classList.toggle('can-scroll-left', scroller.scrollLeft > 2);
           frame.classList.toggle('can-scroll-right', scroller.scrollLeft < more - 2);
@@ -138,13 +174,8 @@
           }
           if (now < windowStart || now >= windowEnd || view === 'list') {
             nowLine.hidden = true;
-            if (nowButton) {
-              nowButton.disabled = true;
-            }
+            placeNowButton();
             return;
-          }
-          if (nowButton) {
-            nowButton.disabled = false;
           }
           var minutes = Math.floor((now - windowStart) / 60);
           root.style.setProperty('--now', String(minutes));
@@ -166,6 +197,7 @@
               }
             }
           }
+          placeNowButton();
         }
         // A programme page leads here with #epg-p-<station>-<programme>-
         // <start>: the cell of that programme nearest that start is ringed
