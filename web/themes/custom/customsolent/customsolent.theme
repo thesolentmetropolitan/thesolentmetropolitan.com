@@ -256,8 +256,12 @@ function customsolent_preprocess_node(array &$variables): void {
 
         // Outward links: website, social pages — one button each.
     $variables['node_links'] = _customsolent_node_link_buttons($node);
-    // A station (EPG): "Radio station · 101.1 FM, DAB" under the title, and
-    // Listen live / Watch live and Catch up buttons before the links.
+    // A station (EPG): "Radio station" as the kicker in place of the topic
+    // trail, "Listen on 101.1 FM, DAB, online" under the title, and the
+    // Listen live / Watch live, Catch up, Local radio guide and Full
+    // schedule buttons before the social links. The station's website
+    // button goes when its schedule page is a button: that page leads to
+    // the rest of the site, and five buttons are enough (Rob, 29 Nov 2026).
     $variables['station'] = NULL;
     if (\Drupal::moduleHandler()->moduleExists('epg') && epg_is_station($node)) {
       $info = epg_station_info($node);
@@ -266,6 +270,7 @@ function customsolent_preprocess_node(array &$variables): void {
       $variables['station'] = [
         'kind_label' => $info['kind'] === 'tv' ? t('TV channel') : t('Radio station'),
         'frequency' => $info['frequency'],
+        'tune_in' => _customsolent_station_tune_in($info),
         'live_url' => $info['stream'],
         'live_label' => $info['kind'] === 'tv' ? t('Watch live') : t('Listen live'),
         'catchup_url' => $info['catchup'],
@@ -276,6 +281,9 @@ function customsolent_preprocess_node(array &$variables): void {
         'guide_url' => \Drupal\Core\Url::fromRoute('epg.guide')->toString(),
         'day_label' => $today->format('l'),
       ];
+      if ($info['schedule']) {
+        $variables['node_links'] = array_values(array_filter($variables['node_links'], fn(array $link) => $link['kind'] !== 'web'));
+      }
       $variables['organiser_events'] = [];
       $variables['organiser_events_cache']['#cache']['max-age'] = 300;
       // The tune-in details live on the Broadcaster node, not this one.
@@ -1162,6 +1170,28 @@ function _customsolent_node_link_buttons($node): array {
     $buttons[] = ['href' => $link['href'], 'external' => $link['external'], 'icon' => $link['icon'], 'kind' => $link['kind'], 'label' => $label, 'platform' => $link['platform']];
   }
   return $buttons;
+}
+
+/**
+ * How to tune in to a station, as a sentence under its name (EPG).
+ *
+ * The frequency line on the Broadcaster is a list, "95 FM, online" or
+ * "In the hospitals and online": a station whose line starts with a
+ * frequency, DAB or a Freeview channel gets "Listen on 95 FM, online"; one
+ * whose line starts with a word gets "Listen in the hospitals and online",
+ * "Listen online (internet radio from Southampton)". A TV channel says
+ * "Watch". The kicker above the title already says what the station is.
+ */
+function _customsolent_station_tune_in(array $info): string {
+  $line = trim((string) ($info['frequency'] ?? ''));
+  if ($line === '') {
+    return '';
+  }
+  $verb = ($info['kind'] ?? 'radio') === 'tv' ? t('Watch') : t('Listen');
+  if (preg_match('/^(\d|DAB|Freeview)/i', $line)) {
+    return (string) t('@verb on @line', ['@verb' => $verb, '@line' => $line]);
+  }
+  return (string) t('@verb @line', ['@verb' => $verb, '@line' => mb_strtolower(mb_substr($line, 0, 1)) . mb_substr($line, 1)]);
 }
 
 /**

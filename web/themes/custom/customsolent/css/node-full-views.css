@@ -340,7 +340,13 @@
   margin: 0 0 0.3rem 0;
 }
 
-/* Today on a station: a timed list (EPG). */
+/* Today on a station: a timed list (EPG), standing off from the buttons
+   above it as the other sections do (doubled selector, see the note on
+   .slnt-org-full__events below). */
+.slnt-node-full .slnt-station-today {
+  margin-top: 2.4rem;
+}
+
 .slnt-station-today__list {
   list-style: none;
   margin: 0 0 0.75rem;
@@ -349,7 +355,7 @@
 
 .slnt-station-today__item {
   display: grid;
-  grid-template-columns: 7rem 1fr auto;
+  grid-template-columns: 7rem 1fr;
   gap: 0 0.75rem;
   padding: 0.35rem 0;
   border-top: 1px dotted var(--warm-grey, #e9e5df);
@@ -364,7 +370,10 @@
   color: var(--text-mid, #555);
 }
 
+/* "On now" right after the title of the programme on air, where the eye
+   is, not at the far side of a wide page. */
 .slnt-station-today__now {
+  margin-left: 0.35em;
   font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -378,15 +387,13 @@
   color: var(--text-mid, #555);
 }
 
-/* A station's kind and frequency under its name (EPG). */
+/* How to tune in to a station, under its name: "Listen on 95 FM, online"
+   (EPG; the kicker above the name says what the station is). */
 .slnt-node-full__station {
-  font-size: 0.95rem;
-  color: var(--text-mid, #555);
+  font-family: 'Atkinson Hyperlegible Next', sans-serif;
+  font-size: 1rem;
+  color: var(--text-mid, #444);
   margin: 0 0 0.5rem;
-}
-
-.slnt-node-full__station-frequency {
-  white-space: nowrap;
 }
 
 /* Venue(s) after a map pin, one per line. */
@@ -508,8 +515,8 @@
 }
 
 /* A programme's page (EPG): the lines under the title sit a little
-   further apart than an event's (the repeat line, "Next", the station),
-   and the standfirst stands off from them. */
+   further apart than an event's (the repeat line with the station read on
+   from it, "Next"), and the standfirst stands off from them. */
 .slnt-event-full--programme .slnt-node-full__when--recurring {
   display: flex;
   flex-direction: column;
@@ -520,29 +527,23 @@
   margin-bottom: 0.6rem;
 }
 
-.slnt-event-full--programme .slnt-node-full__organiser {
-  margin-top: 0.5rem;
-}
-
 .slnt-event-full--programme .slnt-node-full__standfirst {
   margin-top: 1.6rem;
 }
 
-/* The way back to the guide under a programme's dates: a small line, the
-   link then the day it opens on. */
-.slnt-event-full--programme .slnt-node-full__guide-link {
-  font-size: 0.9rem;
-  margin-top: 0.35rem;
+/* "… on Unity 101 Community Radio", read on from a programme's date. */
+.slnt-node-full__programme-on a {
+  font-weight: 700;
 }
 
-.slnt-event-full--programme .slnt-node-full__guide-day {
-  color: var(--text-mid, #555);
-  margin-left: 0.35em;
+/* A long button ("Find the next show in the Local radio guide") wraps
+   its words on a phone rather than overrunning it. */
+.slnt-node-full__cta a.slnt-node-full__cta-link--guide {
+  max-width: 100%;
 }
 
-.slnt-event-full--programme .slnt-node-full__guide-day::before {
-  content: "·";
-  margin-right: 0.35em;
+.slnt-node-full__cta a.slnt-node-full__cta-link--guide > span:not(.visually-hidden) {
+  min-width: 0;
 }
 
 /* "On now" in front of a programme's date while it is on air: the past

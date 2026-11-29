@@ -29,6 +29,10 @@
  * the venue(s) with a point on a map beside the header; a programme
  * (is_programme) that is on air gets an "On now" pill and a Listen live
  * button (programme_on_air, programme_live_url, programme_live_label).
+ * A programme's station follows its date on the same line ("Every Friday
+ * 12pm - 2pm on Unity 101 Community Radio") rather than standing as an
+ * organiser line, and the way to its next broadcast in the guide
+ * (programme_guide_url) is a button among the others.
  */
 #}
 {%
@@ -88,6 +92,14 @@
       {% include '@customsolent/components/format-line.html.twig' with { format_labels: format_labels, setting_label: setting_label, setting_key: setting_key, extra_labels: facet_labels|default([]), variant: 'full', show_indoor: true } only %}
     {% endif %}
 
+    {# A programme's station, read on from its date: " on Unity 101". #}
+    {% set programme_on = '' %}
+    {% if is_programme and organisers is not empty %}
+      {% set programme_on %}
+        <span class="slnt-node-full__programme-on"> {{ 'on'|t }} {% for org in organisers %}<a href="{{ org.url }}">{{ org.label }}</a>{% if not loop.last %}{{ loop.index == organisers|length - 1 ? ' ' ~ 'and'|t ~ ' ' : ', ' }}{% endif %}{% endfor %}</span>
+      {% endset %}
+    {% endif %}
+
     {# Date and time — recurring: one line per rule, then the next dates;
        otherwise field_when (Smart Date). A past event says so with a pill
        in front of the date, as a series does, so the two facts read as one
@@ -103,7 +115,7 @@
           {% for line in event_recurrence_lines %}
             <span class="slnt-node-full__recurrence">
               {%- include '@customsolent/components/when-icon.html.twig' with { icon: 'repeat', class: 'slnt-node-full__when-icon' } only -%}
-              <span>{% if loop.first and is_past_event %}<span class="slnt-past-pill">{{ 'Past event'|t }}</span> {% endif %}{% if loop.first and programme_on_air %}<span class="slnt-past-pill slnt-on-now-pill">{{ 'On now'|t }}</span> {% endif %}{{ line }}</span>
+              <span>{% if loop.first and is_past_event %}<span class="slnt-past-pill">{{ 'Past event'|t }}</span> {% endif %}{% if loop.first and programme_on_air %}<span class="slnt-past-pill slnt-on-now-pill">{{ 'On now'|t }}</span> {% endif %}{{ line }}{% if loop.first %}{{ programme_on }}{% endif %}</span>
             </span>
           {% endfor %}
           {% if event_next_dates is not empty %}
@@ -121,17 +133,8 @@
           <span class="slnt-node-full__when-text">
             {%- if is_past_event %}<span class="slnt-past-pill">{{ 'Past event'|t }}</span> {% endif -%}
             {%- if programme_on_air %}<span class="slnt-past-pill slnt-on-now-pill">{{ 'On now'|t }}</span> {% endif -%}
-            {{ content.field_when }}
+            {{ content.field_when }}{{ programme_on }}
           </span>
-        </div>
-      {% endif %}
-
-      {# A programme: the way back to the guide, at its station on the day
-         of its next broadcast (programme_guide_url). #}
-      {% if programme_guide_url %}
-        <div class="slnt-node-full__guide-link">
-          <a href="{{ programme_guide_url }}">{{ 'Find it in the Local radio guide'|t }}</a>
-          <span class="slnt-node-full__guide-day">{{ programme_guide_day }}</span>
         </div>
       {% endif %}
 
@@ -184,10 +187,10 @@
       </div>
     {% endif %}
 
-    {# Organiser(s) — the organisation(s) running it; a programme is "On"
-       its station. #}
-    {% if organisers is not empty %}
-      <div class="slnt-node-full__organiser">{{ is_programme ? 'On'|t : 'Organised by'|t }}
+    {# Organiser(s) — the organisation(s) running it. A programme's station
+       has been read with its date above. #}
+    {% if organisers is not empty and not is_programme %}
+      <div class="slnt-node-full__organiser">{{ 'Organised by'|t }}
         {% for org in organisers %}<a href="{{ org.url }}">{{ org.label }}</a>{% if not loop.last %}{{ loop.index == organisers|length - 1 ? ' ' ~ 'and'|t ~ ' ' : ', ' }}{% endif %}{% endfor %}
       </div>
     {% endif %}
@@ -216,8 +219,10 @@
      address and standard wording (see _customsolent_node_link_buttons).
      Not once the event has passed: organisers take their pages down.
      A programme on air now leads with Listen live, to its station's
-     stream (programme_live_url). #}
-  {% if (node_links is not empty and not is_past_event) or (programme_on_air and programme_live_url) %}
+     stream (programme_live_url); then the way to its next broadcast in
+     the guide (programme_guide_url, which rings the cell on that day),
+     then the programme's own page. #}
+  {% if (node_links is not empty and not is_past_event) or (programme_on_air and programme_live_url) or programme_guide_url %}
     <div class="slnt-node-full__cta slnt-node-full__cta--row">
       {% if programme_on_air and programme_live_url %}
         <a href="{{ programme_live_url }}" class="slnt-node-full__cta-link slnt-node-full__cta-link--live" target="_blank" rel="noopener noreferrer">
@@ -226,6 +231,13 @@
           <span>{{ programme_live_label }}</span>
           <svg class="slnt-node-full__cta-icon slnt-node-full__cta-icon--external" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M228,104a12,12,0,0,1-24,0V69l-59.51,59.51a12,12,0,0,1-17-17L187,52H152a12,12,0,0,1,0-24h64a12,12,0,0,1,12,12Zm-44,24a12,12,0,0,0-12,12v64H52V84h64a12,12,0,0,0,0-24H48A20,20,0,0,0,28,80V208a20,20,0,0,0,20,20H176a20,20,0,0,0,20-20V140A12,12,0,0,0,184,128Z"/></svg>
           <span class="visually-hidden">({{ 'opens in a new tab'|t }})</span>
+        </a>
+      {% endif %}
+      {% if programme_guide_url %}
+        <a href="{{ programme_guide_url }}" class="slnt-node-full__cta-link slnt-node-full__cta-link--guide">
+          {# Phosphor crosshair. #}
+          <svg class="slnt-node-full__cta-icon slnt-node-full__cta-icon--kind" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm12,191.13V184a12,12,0,0,0-24,0v27.13A84.17,84.17,0,0,1,44.87,140H72a12,12,0,0,0,0-24H44.87A84.17,84.17,0,0,1,116,44.87V72a12,12,0,0,0,24,0V44.87A84.17,84.17,0,0,1,211.13,116H184a12,12,0,0,0,0,24h27.13A84.17,84.17,0,0,1,140,211.13ZM128,100a28,28,0,1,0,28,28A28,28,0,0,0,128,100Z"/></svg>
+          <span>{{ 'Find the next show in the Local radio guide'|t }}<span class="visually-hidden"> ({{ programme_guide_day }})</span></span>
         </a>
       {% endif %}
       {% for link in (is_past_event ? [] : node_links) %}

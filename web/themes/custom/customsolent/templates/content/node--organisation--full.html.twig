@@ -11,6 +11,13 @@
  * link buttons (website, social pages), editor components, "Part of"
  * (parent organisations), "Includes" (subsidiaries), Coming up, collaborations.
  *
+ * A station (station, from the EPG module) reads differently at the top:
+ * "Radio station" as the kicker in place of the topic trail (the topics
+ * are still listed at the foot), the name, "Listen on 95 FM, online", the
+ * place, the standfirst, then the buttons (Listen live, Catch up, Local
+ * radio guide, Full schedule on the station's site, its social pages), and
+ * Today on the station in place of Coming up.
+ *
  * Field display (full view mode): hide the built-in node title (rendered here
  * via {{ label }}). field_standfirst uses its configured formatter; field_urls
  * is rendered manually below as one new-tab button per link (node_links, from
@@ -33,8 +40,19 @@
 <article{{ attributes.addClass(classes) }}{% if primary_topic_menu_path is defined and primary_topic_menu_path %} data-primary-topic-path="{{ primary_topic_menu_path }}"{% endif %}>
   <div class="slnt-node-full__header">
 
-    {# Topic trail kicker. #}
-    {% if topic_trail_ancestors is not empty %}
+    {# A station says what it is and links to the guide, as a programme's
+       page does; any other organisation gets the topic trail kicker. #}
+    {% if station %}
+      <div class="slnt-node-full__type-kicker">
+        <a href="{{ station.guide_url }}" class="slnt-node-full__type-link">
+          <span class="slnt-node-full__type-icon" aria-hidden="true">
+            {# Phosphor radio. #}
+            <svg viewBox="0 0 256 256" fill="currentColor"><path d="M216,76H77.17L201.46,38.26a12,12,0,1,0-6.92-23l-152,46A12,12,0,0,0,40,76H40A20,20,0,0,0,20,96V200a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V96A20,20,0,0,0,216,76Zm-4,120H44V100H212ZM88,120a32,32,0,1,0,32,32A32,32,0,0,0,88,120Zm0,40a8,8,0,1,1,8-8A8,8,0,0,1,88,160Zm56-24a12,12,0,0,1,12-12h24a12,12,0,0,1,0,24H156A12,12,0,0,1,144,136Zm0,40a12,12,0,0,1,12-12h24a12,12,0,0,1,0,24H156A12,12,0,0,1,144,176Z"/></svg>
+          </span>
+          <span>{{ station.kind_label }}<span class="visually-hidden">: {{ 'the local radio guide'|t }}</span></span>
+        </a>
+      </div>
+    {% elseif topic_trail_ancestors is not empty %}
       {% include '@customsolent/components/topic-trail.html.twig' with {
         ancestors: topic_trail_ancestors,
         current_label: null,
@@ -45,12 +63,14 @@
     {# Title — organisation name. #}
         <h1 class="slnt-node-full__title">{{ label }}</h1>
 
-    {# A station: what it is and how to tune in (EPG). #}
+    {# A station: how to tune in, "Listen on 95 FM, online" (EPG). Its
+       kicker has said what it is, so no format line either. #}
     {% if station %}
-      <div class="slnt-node-full__station">{{ station.kind_label }}{% if station.frequency %} <span class="slnt-node-full__station-frequency">· {{ station.frequency }}</span>{% endif %}</div>
+      {% if station.tune_in %}<div class="slnt-node-full__station">{{ station.tune_in }}</div>{% endif %}
+    {% else %}
+      {# What it puts on, when that is the point of it (issue 485). #}
+      {% include '@customsolent/components/format-line.html.twig' with { format_labels: format_labels, setting_label: setting_label, setting_key: setting_key, variant: 'full' } only %}
     {% endif %}
-    {# What it puts on, when that is the point of it (issue 485). #}
-    {% include '@customsolent/components/format-line.html.twig' with { format_labels: format_labels, setting_label: setting_label, setting_key: setting_key, variant: 'full' } only %}
 
     {# Where — the Location term(s), each a link to its page (issue 440):
        "Southampton and Portsmouth" (organisation_places, from
@@ -87,9 +107,9 @@
 
     {# Links — website and social pages, one button each, with the icon for
      the kind of address (globe, platform logo). External links open in a
-     new tab. A station's Listen live / Watch live and Catch up come first
-     (EPG). #}
-  {% if node_links is not empty or (station and (station.live_url or station.catchup_url)) %}
+     new tab. A station's Listen live / Watch live, Catch up, Local radio
+     guide and Full schedule (on its own site) come first (EPG). #}
+  {% if node_links is not empty or station %}
     <div class="slnt-node-full__cta slnt-node-full__cta--row">
       {% if station and station.live_url %}
         <a href="{{ station.live_url }}" class="slnt-node-full__cta-link slnt-node-full__cta-link--live" target="_blank" rel="noopener noreferrer">
@@ -105,6 +125,22 @@
           <svg class="slnt-node-full__cta-icon slnt-node-full__cta-icon--kind" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M140,80v41.21l34.17,20.5a12,12,0,1,1-12.34,20.58l-40-24A12,12,0,0,1,116,128V80a12,12,0,0,1,24,0ZM128,28A99.38,99.38,0,0,0,57.24,57.34c-4.69,4.74-9,9.37-13.24,14V64a12,12,0,0,0-24,0v40a12,12,0,0,0,12,12H72a12,12,0,0,0,0-24H57.77C63,86,68.37,80.22,74.26,74.26a76,76,0,1,1,1.58,109,12,12,0,0,0-16.48,17.46A100,100,0,1,0,128,28Z"/></svg>
           <span>{{ 'Catch up'|t }}</span>
           <span class="visually-hidden">({{ 'opens in a new tab'|t }})</span>
+        </a>
+      {% endif %}
+      {% if station %}
+        <a href="{{ station.guide_url }}" class="slnt-node-full__cta-link slnt-node-full__cta-link--guide">
+          {# Phosphor radio. #}
+          <svg class="slnt-node-full__cta-icon slnt-node-full__cta-icon--kind" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,76H77.17L201.46,38.26a12,12,0,1,0-6.92-23l-152,46A12,12,0,0,0,40,76H40A20,20,0,0,0,20,96V200a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V96A20,20,0,0,0,216,76Zm-4,120H44V100H212ZM88,120a32,32,0,1,0,32,32A32,32,0,0,0,88,120Zm0,40a8,8,0,1,1,8-8A8,8,0,0,1,88,160Zm56-24a12,12,0,0,1,12-12h24a12,12,0,0,1,0,24H156A12,12,0,0,1,144,136Zm0,40a12,12,0,0,1,12-12h24a12,12,0,0,1,0,24H156A12,12,0,0,1,144,176Z"/></svg>
+          <span>{{ 'Local radio guide'|t }}</span>
+        </a>
+      {% endif %}
+      {% if station and station.schedule_url %}
+        <a href="{{ station.schedule_url }}" class="slnt-node-full__cta-link slnt-node-full__cta-link--schedule" target="_blank" rel="noopener noreferrer">
+          {# Phosphor calendar-dots. #}
+          <svg class="slnt-node-full__cta-icon slnt-node-full__cta-icon--kind" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52v4a12,12,0,0,0,24,0V52h72v4a12,12,0,0,0,24,0V52h16V76H52V52ZM52,204V100H204V204Zm92-72a16,16,0,1,1-16-16A16,16,0,0,1,144,132Zm44,0a16,16,0,1,1-16-16A16,16,0,0,1,188,132ZM100,176a16,16,0,1,1-16-16A16,16,0,0,1,100,176Zm44,0a16,16,0,1,1-16-16A16,16,0,0,1,144,176Zm44,0a16,16,0,1,1-16-16A16,16,0,0,1,188,176Z"/></svg>
+          <span>{{ 'Full schedule'|t }}</span>
+          <svg class="slnt-node-full__cta-icon slnt-node-full__cta-icon--external" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M228,104a12,12,0,0,1-24,0V69l-59.51,59.51a12,12,0,0,1-17-17L187,52H152a12,12,0,0,1,0-24h64a12,12,0,0,1,12,12Zm-44,24a12,12,0,0,0-12,12v64H52V84h64a12,12,0,0,0,0-24H48A20,20,0,0,0,28,80V208a20,20,0,0,0,20,20H176a20,20,0,0,0,20-20V140A12,12,0,0,0,184,128Z"/></svg>
+          <span class="visually-hidden">({{ 'on the station\'s site, opens in a new tab'|t }})</span>
         </a>
       {% endif %}
       {% for link in node_links %}
@@ -158,7 +194,8 @@
   {# Events this organisation is running that have not finished (reverse
      lookup on field_organisers), as compact cards. #}
   {# A station: today's programmes from the guide, each a link to its
-     page, with the way to the whole schedule (EPG). #}
+     page, "On now" right after the one on air (EPG). The ways to the
+     whole schedule are the buttons above. #}
   {% if station %}
     <section class="slnt-series-items slnt-station-today" aria-labelledby="station-today-heading">
       <h2 id="station-today-heading" class="slnt-series-items__heading">{{ 'Today on @station'|t({'@station': node.label}) }}</h2>
@@ -167,15 +204,13 @@
           {% for p in station.today %}
             <li class="slnt-station-today__item{% if p.is_now %} is-now{% endif %}">
               <span class="slnt-station-today__time">{{ p.times ?: p.time }}</span>
-              <a href="{{ p.url }}">{{ p.title }}</a>
-              {% if p.is_now %}<span class="slnt-station-today__now">{{ 'On now'|t }}</span>{% endif %}
+              <span class="slnt-station-today__title"><a href="{{ p.url }}">{{ p.title }}</a>{% if p.is_now %} <span class="slnt-station-today__now">{{ 'On now'|t }}</span>{% endif %}</span>
             </li>
           {% endfor %}
         </ol>
       {% else %}
         <p class="slnt-station-today__none">{{ 'No programmes listed for today.'|t }}</p>
       {% endif %}
-      <p class="slnt-station-today__more"><a href="{{ station.guide_url }}">{{ 'Local radio guide'|t }}</a>{% if station.schedule_url %} · <a href="{{ station.schedule_url }}" target="_blank" rel="noopener noreferrer">{{ 'The full schedule on the station\'s site'|t }}</a>{% endif %}</p>
     </section>
   {% endif %}
 
