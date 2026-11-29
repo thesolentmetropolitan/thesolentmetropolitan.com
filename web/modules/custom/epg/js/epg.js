@@ -4,7 +4,8 @@
  * "on now" marks kept up to the minute, the scroll bar above the grid,
  * the shaded edges, the chevrons that page the day and lead on to the
  * next at its edge, Go to now, which brings the line back into view,
- * and the ringed cell a programme page led to (#epg-p-…). Without this
+ * and the ringed cell a programme page led to (#epg-p-…) or the ringed
+ * row a station page led to (#epg-s-…). Without this
  * script the links still switch the view and the day by a full page, and
  * the grid scrolls with its own bar.
  */
@@ -263,30 +264,45 @@
         }
         // A programme page leads here with #epg-p-<station>-<programme>-
         // <start>: the cell of that programme nearest that start is ringed
-        // and scrolled into view (the station's heading when the cell is
-        // not on the page). A click anywhere else drops the ring and the
-        // hash, so the ring is not there for good.
+        // and scrolled into view. A station page leads here with
+        // #epg-s-<station>: the station's whole row (its column in the
+        // columns view) is ringed, and the day still opens at now, since
+        // the name stays put as the day scrolls. A programme whose cell is
+        // not on the page falls back to its station's row. A click
+        // anywhere else drops the ring and the hash, so the ring is not
+        // there for good.
         var target = null;
-        var targetStation = null;
+        var targetIsStation = false;
+        function stationRow(nid) {
+          var heading = document.getElementById('epg-station-' + nid);
+          return heading ? heading.closest('.epg__station') : null;
+        }
         function findTarget() {
           var m = /^#epg-p-(\d+)-(\d+)-(\d+)$/.exec(window.location.hash);
-          if (!m) {
+          var st = /^#epg-s-(\d+)$/.exec(window.location.hash);
+          if (!m && !st) {
             return;
           }
           if (target) {
             target.classList.remove('is-target');
           }
           target = null;
-          var at = parseInt(m[3], 10);
-          var nearest = null;
-          root.querySelectorAll('.epg__programme[data-nid="' + m[2] + '"]').forEach(function (li) {
-            var gap = Math.abs((parseInt(li.getAttribute('data-start'), 10) || 0) - at);
-            if (nearest === null || gap < nearest) {
-              nearest = gap;
-              target = li;
-            }
-          });
-          targetStation = document.getElementById('epg-station-' + m[1]);
+          targetIsStation = false;
+          if (m) {
+            var at = parseInt(m[3], 10);
+            var nearest = null;
+            root.querySelectorAll('.epg__programme[data-nid="' + m[2] + '"]').forEach(function (li) {
+              var gap = Math.abs((parseInt(li.getAttribute('data-start'), 10) || 0) - at);
+              if (nearest === null || gap < nearest) {
+                nearest = gap;
+                target = li;
+              }
+            });
+          }
+          if (!target) {
+            target = stationRow(m ? m[1] : st[1]);
+            targetIsStation = !!target;
+          }
           if (target) {
             target.classList.add('is-target');
           }
@@ -298,27 +314,33 @@
           }
           target.classList.remove('is-target');
           target = null;
-          if (window.history && window.history.replaceState && /^#epg-p-/.test(window.location.hash)) {
+          targetIsStation = false;
+          if (window.history && window.history.replaceState && /^#epg-[ps]-/.test(window.location.hash)) {
             window.history.replaceState(null, '', window.location.pathname + window.location.search);
           }
         }
         function showTarget() {
-          var el = target || targetStation;
+          var el = target;
           if (!el || !grid) {
             return;
           }
           var view = root.getAttribute('data-view');
-          if (view === 'list') {
+          if (view === 'list' && !targetIsStation) {
             el.scrollIntoView({ block: 'center' });
             return;
           }
-          if (target && scroller) {
-            // Past what stays put on the left: the station names in the
-            // timeline, the ruler in the columns.
-            var side = root.querySelector(view === 'timeline' ? '.epg__corner' : '.epg__hours');
+          // Past what stays put on the left: the station names in the
+          // timeline, the ruler in the columns.
+          var side = root.querySelector(view === 'timeline' ? '.epg__corner' : '.epg__hours');
+          // A station's row in the timeline keeps its sideways scroll (at
+          // now); its column in the columns view keeps its scroll down.
+          if (scroller && view !== 'list' && !(targetIsStation && view === 'timeline')) {
             scroller.scrollLeft = Math.max(0, el.offsetLeft - (side ? side.offsetWidth : 0) - 16);
           }
-          var top = grid.getBoundingClientRect().top + window.scrollY + el.offsetTop - 160;
+          if (targetIsStation && view === 'vertical') {
+            return;
+          }
+          var top = el.getBoundingClientRect().top + window.scrollY - 160;
           window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
         }
         document.addEventListener('click', function (e) {
@@ -334,7 +356,7 @@
         });
 
         var fromBeyond = window.location.hash === '#late';
-        update(!fromBeyond && !target && !targetStation);
+        update(!fromBeyond && (!target || targetIsStation));
         if (fromBeyond && scroller) {
           scroller.scrollLeft = scroller.scrollWidth;
         }

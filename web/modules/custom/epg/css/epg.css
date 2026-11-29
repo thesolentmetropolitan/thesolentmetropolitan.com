@@ -910,13 +910,31 @@
   outline-offset: -3px;
 }
 
+/* The station a station page led to (#epg-s-…): the whole row (column)
+   ringed, inside its edges so the rows either side are not crossed; the
+   name, which stays put as the day scrolls, carries the ring too, so it
+   is seen whatever the scroll. */
+.epg__station.is-target {
+  position: relative;
+  z-index: 3;
+  outline: 3px solid var(--epg-line);
+  outline-offset: -3px;
+  animation: epg-target-glow 1.4s ease-in-out infinite alternate;
+}
+
+.epg__station.is-target .epg__station-name {
+  outline: 3px solid var(--epg-line);
+  outline-offset: -3px;
+}
+
 @keyframes epg-target-glow {
   from { box-shadow: 0 0 0.4rem 0.1rem rgba(224, 122, 0, 0.35); }
   to { box-shadow: 0 0 1rem 0.35rem rgba(224, 122, 0, 0.7); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .epg__programme.is-target {
+  .epg__programme.is-target,
+  .epg__station.is-target {
     animation: none;
     box-shadow: 0 0 0.8rem 0.25rem rgba(224, 122, 0, 0.55);
   }
