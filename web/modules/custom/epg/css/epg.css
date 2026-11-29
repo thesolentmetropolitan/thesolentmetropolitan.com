@@ -74,21 +74,35 @@
   color: var(--explore, #e07a00);
 }
 
-/* The chevrons that page the grid sideways, with Go to now between them
-   to bring the line for now back into view (the script shows them, in
-   the timeline and the columns). At the edge of the day a chevron names
-   the day beyond and leads there. Outlined in the blue of the headings,
-   so they read as buttons. */
+/* The row above the grid: the day's name in the middle, the chevrons
+   that page the grid sideways either side (the script shows them, in the
+   timeline and the columns), and Go to now beside the day's name when the
+   line for now is out of view. At the edge of the day a chevron names the
+   day beyond and leads there. Outlined in the blue of the headings, so
+   they read as buttons. */
 .epg__scroll-buttons {
-  display: none;
+  display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
-  margin: 0 0 0.35rem;
+  margin: 0 0 0.5rem;
 }
 
-.epg.has-script:not([data-view="list"]) .epg__scroll-buttons {
+.epg__scroll-middle {
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.3rem 0.75rem;
+  text-align: center;
+}
+
+.epg:not(.has-script) .epg__scroll[data-scroll],
+.epg[data-view="list"] .epg__scroll[data-scroll],
+.epg__scroll--now[hidden] {
+  display: none;
 }
 
 .epg__scroll {
@@ -126,6 +140,7 @@
   font-size: 0.9rem;
   font-weight: 700;
   padding: 0 0.9rem;
+  height: 1.8rem;
 }
 
 .epg__scroll--now::before {
@@ -136,19 +151,9 @@
   background: var(--epg-line);
 }
 
-.epg__scroll--now:disabled {
-  color: var(--text-mid, #888);
-  border-color: var(--warm-grey, #e9e5df);
-  cursor: default;
-  background: #fff;
-}
-
-.epg__scroll--now:disabled::before {
-  background: var(--warm-grey, #e9e5df);
-}
-
-/* Lit, the button points the way to the line: a chevron after the words,
-   turned to the side the line lies (data-dir from the script). */
+/* The button points the way to the line: a chevron after the words,
+   turned to the side the line lies (data-dir from the script; none on
+   another day, when it leads back to today). */
 .epg__scroll--now[data-dir]::after {
   content: "";
   width: 0.45em;
@@ -176,10 +181,12 @@
 .epg__day-heading {
   font-family: 'Atkinson Hyperlegible Next', sans-serif;
   font-size: 1.4rem;
-  margin: 0 0 0.75rem;
+  line-height: 1.2;
+  margin: 0;
 }
 
 .epg__day-note {
+  display: block;
   font-size: 0.9rem;
   font-weight: 400;
   color: var(--text-mid, #555);

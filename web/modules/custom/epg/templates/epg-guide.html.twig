@@ -40,16 +40,22 @@
       {% endfor %}
     </div>
   </div>
-  <h2 class="epg__day-heading">{{ day_label }}{% if day_note %} <span class="epg__day-note">{{ day_note }}</span>{% endif %}</h2>
   {% if empty %}
+    <h2 class="epg__day-heading">{{ day_label }}</h2>
     <p class="epg__empty">{{ 'No stations are in the guide yet.'|t }}</p>
   {% else %}
-    {# The chevrons page the day sideways and, at its edge, lead on to the
-       day beyond (the script fills the day's name); Go to now brings the
-       line for now back into view. The script shows the row. #}
+    {# The day's name in the middle of the row; either side, the chevrons
+       that page the day sideways and, at its edge, lead on to the day
+       beyond (the script fills the day's name). Go to now appears beside
+       the day's name only when the line for now is out of view, or the day
+       shown is not today (then it leads back to today). The script shows
+       the chevrons and the button. #}
     <div class="epg__scroll-buttons">
       <button type="button" class="epg__scroll epg__scroll--back" data-scroll="-1" aria-label="{{ 'Earlier'|t }}"><span class="epg__scroll-day"></span>&#8249;</button>
-      <button type="button" class="epg__scroll epg__scroll--now" disabled>{{ 'Go to now'|t }}</button>
+      <div class="epg__scroll-middle">
+        <h2 class="epg__day-heading">{{ day_label }}{% if day_note %} <span class="epg__day-note">{{ day_note }}</span>{% endif %}</h2>
+        <button type="button" class="epg__scroll epg__scroll--now" hidden>{{ 'Go to now'|t }}</button>
+      </div>
       <button type="button" class="epg__scroll epg__scroll--forward" data-scroll="1" aria-label="{{ 'Later'|t }}">&#8250;<span class="epg__scroll-day"></span></button>
     </div>
     {# The grid scrolls sideways. Its scroll bar sits ABOVE it (a proxy

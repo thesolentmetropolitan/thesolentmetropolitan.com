@@ -47,11 +47,19 @@
         var barExpected = -1;
         var scrollerExpected = -1;
 
-        // Go to now is lit only while the line for now is out of view, and
-        // then says which way it lies (data-dir: the CSS draws the arrow);
-        // with the line in view it is greyed, as there is nowhere to go.
+        // Go to now appears beside the day's name only when there is
+        // somewhere to go: on another day it leads back to today; on
+        // today, it shows while the line for now is out of view and says
+        // which way the line lies (data-dir: the CSS draws the arrow).
+        var isToday = root.getAttribute('data-today') === '1';
         function placeNowButton() {
           if (!nowButton || !nowLine || !grid || !scroller) {
+            return;
+          }
+          if (!isToday) {
+            nowButton.hidden = !days[0];
+            nowButton.removeAttribute('data-dir');
+            nowButton.setAttribute('title', Drupal.t("Back to today's guide"));
             return;
           }
           var dir = '';
@@ -69,14 +77,13 @@
               dir = y < 80 ? 'up' : (y > window.innerHeight ? 'down' : '');
             }
           }
-          nowButton.disabled = !dir;
+          nowButton.hidden = !dir;
           if (dir) {
             nowButton.setAttribute('data-dir', dir);
             nowButton.setAttribute('title', Drupal.t('Scroll to the line for now'));
           }
           else {
             nowButton.removeAttribute('data-dir');
-            nowButton.setAttribute('title', nowLine.hidden ? Drupal.t('Now is not on this day') : Drupal.t('The line for now is in view'));
           }
         }
         window.addEventListener('scroll', placeNowButton, { passive: true });
@@ -289,6 +296,10 @@
         });
         if (nowButton) {
           nowButton.addEventListener('click', function () {
+            if (!isToday && days[0]) {
+              window.location.href = days[0].getAttribute('href');
+              return;
+            }
             update(true);
           });
         }
