@@ -91,7 +91,9 @@
         // A gap's note stays centred in the part of the gap that is in
         // view as the timeline scrolls (a gap can be wider than the
         // screen), kept inside the gap when the part in view is narrower
-        // than the note.
+        // than the note. The note is in the flow in the middle of its gap
+        // and slides from there (a transform), so the row is as tall as
+        // the note needs.
         var gaps = Array.prototype.slice.call(root.querySelectorAll('.epg__gap'));
         function placeGaps() {
           if (!scroller || !gaps.length) {
@@ -101,7 +103,7 @@
             gaps.forEach(function (g) {
               var text = g.firstElementChild;
               if (text) {
-                text.style.left = '';
+                text.style.transform = '';
               }
             });
             return;
@@ -124,7 +126,8 @@
             var half = text.offsetWidth / 2;
             var centre = (a + b) / 2 - left;
             centre = Math.min(Math.max(centre, half), Math.max(half, width - half));
-            text.style.left = centre + 'px';
+            // The note sits in the middle of its gap; slid from there.
+            text.style.transform = 'translateX(' + (centre - width / 2) + 'px)';
           });
         }
 
@@ -172,6 +175,23 @@
           window.addEventListener('resize', measure, { passive: true });
         }
 
+        // The day links and the gaps' links to a next programme keep the
+        // view chosen (the timeline, the default, is left out of the
+        // address as the server leaves it).
+        function keepView(view) {
+          root.querySelectorAll('.epg__day, .epg__gap-next-link').forEach(function (d) {
+            var url = new URL(d.getAttribute('href'), window.location.href);
+            if (view === 'timeline') {
+              url.searchParams.delete('view');
+            }
+            else {
+              url.searchParams.set('view', view);
+            }
+            d.setAttribute('href', url.pathname + url.search + url.hash);
+          });
+        }
+        keepView(root.getAttribute('data-view'));
+
         // Switch the view in page; the address keeps the choice.
         root.querySelectorAll('.epg__view').forEach(function (a) {
           a.addEventListener('click', function (e) {
@@ -192,18 +212,7 @@
             if (window.history && window.history.replaceState) {
               window.history.replaceState(null, '', a.getAttribute('href'));
             }
-            // The day links keep the view now chosen (the timeline, the
-            // default, is left out of the address as the server leaves it).
-            root.querySelectorAll('.epg__day').forEach(function (d) {
-              var url = new URL(d.getAttribute('href'), window.location.href);
-              if (view === 'timeline') {
-                url.searchParams.delete('view');
-              }
-              else {
-                url.searchParams.set('view', view);
-              }
-              d.setAttribute('href', url.pathname + url.search);
-            });
+            keepView(view);
             update(true);
             measure();
           });
@@ -235,7 +244,12 @@
           nowLine.hidden = false;
           if (scroll && scroller && grid) {
             if (view === 'timeline') {
-              var left = nowLine.offsetLeft - scroller.clientWidth / 3;
+              // The line a third of the way across the part of the grid
+              // past the station names (which stay put on the left): on a
+              // phone a third of the whole width fell under the names.
+              var corner = root.querySelector('.epg__corner');
+              var sideWidth = corner ? corner.offsetWidth : 0;
+              var left = nowLine.offsetLeft - sideWidth - (scroller.clientWidth - sideWidth) / 3;
               scroller.scrollLeft = Math.max(0, left);
             }
             else if (view === 'vertical') {
@@ -254,8 +268,15 @@
         // hash, so the ring is not there for good.
         var target = null;
         var targetStation = null;
-        var m = /^#epg-p-(\d+)-(\d+)-(\d+)$/.exec(window.location.hash);
-        if (m) {
+        function findTarget() {
+          var m = /^#epg-p-(\d+)-(\d+)-(\d+)$/.exec(window.location.hash);
+          if (!m) {
+            return;
+          }
+          if (target) {
+            target.classList.remove('is-target');
+          }
+          target = null;
           var at = parseInt(m[3], 10);
           var nearest = null;
           root.querySelectorAll('.epg__programme[data-nid="' + m[2] + '"]').forEach(function (li) {
@@ -270,6 +291,7 @@
             target.classList.add('is-target');
           }
         }
+        findTarget();
         function dropTarget() {
           if (!target) {
             return;
@@ -299,13 +321,17 @@
           var top = grid.getBoundingClientRect().top + window.scrollY + el.offsetTop - 160;
           window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
         }
-        if (target) {
-          document.addEventListener('click', function (e) {
-            if (target && !target.contains(e.target)) {
-              dropTarget();
-            }
-          });
-        }
+        document.addEventListener('click', function (e) {
+          if (target && !target.contains(e.target)) {
+            dropTarget();
+          }
+        });
+        // A gap's link to the next programme on the same day changes only
+        // the hash: ring that cell and bring it into view, as on arrival.
+        window.addEventListener('hashchange', function () {
+          findTarget();
+          showTarget();
+        });
 
         var fromBeyond = window.location.hash === '#late';
         update(!fromBeyond && !target && !targetStation);

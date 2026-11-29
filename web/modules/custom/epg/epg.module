@@ -309,7 +309,7 @@ function epg_gaps(array $programmes, int $from, int $to): array {
  * the window), stations (list of station info + 'programmes': list of
  * {nid, title, url, start, end, start_min, duration_min, time, times,
  * is_now, note, link} and 'gaps': list of {start, end, start_min,
- * duration_min}), tags, max_age (seconds to the next change).
+ * duration_min, next}), tags, max_age (seconds to the next change).
  */
 function epg_schedule(\DateTimeImmutable $day): array {
   $tz = $day->getTimezone();
@@ -354,59 +354,14 @@ function epg_schedule(\DateTimeImmutable $day): array {
     if (!$node) {
       continue;
     }
-    $start = (int) $row->start;
-    $item_tz = $row->tz ?: $tz->getName();
-    $month = (int) (new \DateTimeImmutable('@' . $start))->setTimezone(new \DateTimeZone($item_tz))->format('n');
-    $season_from = $node->hasField('field_season_from') ? (int) $node->get('field_season_from')->value : 0;
-    $season_to = $node->hasField('field_season_to') ? (int) $node->get('field_season_to')->value : 0;
-    if (!customsolent_helpers_in_season($month, $season_from ?: NULL, $season_to ?: NULL)) {
-      continue;
-    }
-    $break = customsolent_helpers_break_for((int) $node->id(), $start);
-    if ($break && $break['kind'] === 'closure') {
-      continue;
-    }
-    $instance = ['start' => $start, 'end_entered' => (int) $row->end_value, 'duration' => (int) $row->duration, 'tz' => $item_tz];
-    $exception = customsolent_helpers_exception_for($node, $start, $item_tz);
-    $instance = customsolent_helpers_apply_exception($instance, $exception);
-    $end = $instance['end_entered'] > $instance['start'] ? $instance['end_entered'] : $instance['start'] + 1800;
-    // A changed date may have moved it out of the window.
-    if ($instance['start'] >= $to || $end <= $from) {
+    $p = epg_programme_row($row, $node, $tz, $now, $from, $to);
+    if (!$p) {
       continue;
     }
     $tags = array_merge($tags, $node->getCacheTags());
-    $note = '';
-    if ($exception) {
-      $note = customsolent_helpers_exception_notice($exception, $instance);
-    }
-    elseif ($break) {
-      $note = customsolent_helpers_break_notice($break);
-    }
-    $link = '';
-    if ($node->hasField('field_urls') && !$node->get('field_urls')->isEmpty()) {
-      try {
-        $link = $node->get('field_urls')->first()->getUrl()->toString();
-      }
-      catch (\Throwable) {
-        $link = '';
-      }
-    }
-    $by_station[(int) $row->station][] = [
-      'nid' => (int) $node->id(),
-      'title' => $node->label(),
-      'url' => $node->toUrl()->toString(),
-      'start' => $instance['start'],
-      'end' => $end,
-      'time' => customsolent_helpers_time_text($instance['start'], $item_tz),
-      'times' => customsolent_helpers_times_text($instance['start'], $end, $item_tz),
-      'is_now' => $instance['start'] <= $now && $now < $end,
-      'note' => $note,
-      'link' => $link,
-      'topics' => array_merge(epg_programme_topics($node), epg_programme_formats($node)),
-      'tz' => $item_tz,
-    ];
-    $boundaries[] = $instance['start'];
-    $boundaries[] = $end;
+    $by_station[(int) $row->station][] = $p;
+    $boundaries[] = $p['start'];
+    $boundaries[] = $p['end'];
   }
   // A station with nothing in the week either side of the day (one not
   // yet filled, one whose site is down) is left out of the guide rather
@@ -422,7 +377,12 @@ function epg_schedule(\DateTimeImmutable $day): array {
       continue;
     }
     $programmes = epg_without_overlaps($by_station[$nid] ?? [], $from, $to, $now);
-    $result['stations'][] = $station + ['programmes' => $programmes, 'gaps' => epg_gaps($programmes, $from, $to), 'lanes' => 1];
+    $gaps = epg_gaps($programmes, $from, $to);
+    foreach ($gaps as &$gap) {
+      $gap['next'] = epg_gap_next($gap, $programmes, $nid, $window_start, $tz, $now);
+    }
+    unset($gap);
+    $result['stations'][] = $station + ['programmes' => $programmes, 'gaps' => $gaps, 'lanes' => 1];
     $tags = array_merge($tags, $station['node']->getCacheTags());
   }
   // The page changes when a programme starts or ends, or at the next 6am.
@@ -435,6 +395,169 @@ function epg_schedule(\DateTimeImmutable $day): array {
   $result['tags'] = array_values(array_unique($tags));
   $result['max_age'] = max(60, $next - $now);
   return $result;
+}
+
+/**
+ * One broadcast of a programme as the guide shows it, from a row of the
+ * schedule query (nid, start, end_value, tz, duration) and its node: the
+ * date's own times, with a changed date's new times and its notice, or
+ * NULL when the date is not on (in a closure Break, outside the season, or
+ * moved out of the window). The row: nid, title, url, start, end, time,
+ * times, is_now, note, link, topics, tz.
+ */
+function epg_programme_row(object $row, NodeInterface $node, \DateTimeZone $tz, int $now, int $from, int $to): ?array {
+  $start = (int) $row->start;
+  $item_tz = $row->tz ?: $tz->getName();
+  $month = (int) (new \DateTimeImmutable('@' . $start))->setTimezone(new \DateTimeZone($item_tz))->format('n');
+  $season_from = $node->hasField('field_season_from') ? (int) $node->get('field_season_from')->value : 0;
+  $season_to = $node->hasField('field_season_to') ? (int) $node->get('field_season_to')->value : 0;
+  if (!customsolent_helpers_in_season($month, $season_from ?: NULL, $season_to ?: NULL)) {
+    return NULL;
+  }
+  $break = customsolent_helpers_break_for((int) $node->id(), $start);
+  if ($break && $break['kind'] === 'closure') {
+    return NULL;
+  }
+  $instance = ['start' => $start, 'end_entered' => (int) $row->end_value, 'duration' => (int) $row->duration, 'tz' => $item_tz];
+  $exception = customsolent_helpers_exception_for($node, $start, $item_tz);
+  $instance = customsolent_helpers_apply_exception($instance, $exception);
+  $end = $instance['end_entered'] > $instance['start'] ? $instance['end_entered'] : $instance['start'] + 1800;
+  // A changed date may have moved it out of the window.
+  if ($instance['start'] >= $to || $end <= $from) {
+    return NULL;
+  }
+  $note = '';
+  if ($exception) {
+    $note = customsolent_helpers_exception_notice($exception, $instance);
+  }
+  elseif ($break) {
+    $note = customsolent_helpers_break_notice($break);
+  }
+  $link = '';
+  if ($node->hasField('field_urls') && !$node->get('field_urls')->isEmpty()) {
+    try {
+      $link = $node->get('field_urls')->first()->getUrl()->toString();
+    }
+    catch (\Throwable) {
+      $link = '';
+    }
+  }
+  return [
+    'nid' => (int) $node->id(),
+    'title' => $node->label(),
+    'url' => $node->toUrl()->toString(),
+    'start' => $instance['start'],
+    'end' => $end,
+    'time' => customsolent_helpers_time_text($instance['start'], $item_tz),
+    'times' => customsolent_helpers_times_text($instance['start'], $end, $item_tz),
+    'is_now' => $instance['start'] <= $now && $now < $end,
+    'note' => $note,
+    'link' => $link,
+    'topics' => array_merge(epg_programme_topics($node), epg_programme_formats($node)),
+    'tz' => $item_tz,
+  ];
+}
+
+/**
+ * A station's first programme starting at or after a moment, looking up to
+ * two weeks ahead (the import's horizon), or NULL. The same rules as the
+ * schedule: a date that is not on is passed over.
+ */
+function epg_next_programme(int $station, int $after, \DateTimeZone $tz, int $now): ?array {
+  $format = epg_programme_format_tid();
+  if (!$format) {
+    return NULL;
+  }
+  $horizon = $after + 14 * 86400;
+  $rows = \Drupal::database()->query("SELECT w.entity_id AS nid, w.field_when_value AS start, w.field_when_end_value AS end_value, w.field_when_timezone AS tz, w.field_when_duration AS duration
+    FROM {node__field_when} w
+    JOIN {node_field_data} n ON n.nid = w.entity_id AND n.default_langcode = 1 AND n.status = 1 AND n.type = 'event'
+    JOIN {node__field_format} f ON f.entity_id = w.entity_id AND f.field_format_target_id = :format
+    JOIN {node__field_organisers} o ON o.entity_id = w.entity_id AND o.field_organisers_target_id = :station
+    WHERE w.field_when_value >= :after AND w.field_when_value < :horizon
+    ORDER BY w.field_when_value ASC LIMIT 40", [':format' => $format, ':station' => $station, ':after' => $after, ':horizon' => $horizon])->fetchAll();
+  $nids = array_unique(array_map(static fn($r) => (int) $r->nid, $rows));
+  $nodes = $nids ? \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($nids) : [];
+  foreach ($rows as $row) {
+    $node = $nodes[(int) $row->nid] ?? NULL;
+    if (!$node) {
+      continue;
+    }
+    $p = epg_programme_row($row, $node, $tz, $now, $after, $horizon);
+    if ($p && $p['start'] >= $after) {
+      return $p;
+    }
+  }
+  return NULL;
+}
+
+/**
+ * What follows a gap in a station's day, for the note in the gap: the
+ * next programme listed, on this day or a day to come, as {nid, title,
+ * url (the guide for its day, leading to its cell), when (its time, with
+ * the day when it is another)}, or NULL when nothing is listed in the
+ * fortnight ahead.
+ *
+ * @param array $gap
+ *   A row from epg_gaps().
+ * @param array $programmes
+ *   The station's programmes for the day (epg_without_overlaps()).
+ * @param int $station
+ *   The station's (organisation's) nid.
+ * @param \DateTimeImmutable $window_start
+ *   The day's 6am.
+ */
+function epg_gap_next(array $gap, array $programmes, int $station, \DateTimeImmutable $window_start, \DateTimeZone $tz, int $now): ?array {
+  $next = NULL;
+  foreach ($programmes as $p) {
+    if ($p['start'] >= $gap['end']) {
+      $next = $p;
+      break;
+    }
+  }
+  $to = $window_start->modify('+1 day')->getTimestamp();
+  if (!$next && $gap['end'] >= $to) {
+    $next = epg_next_programme($station, $to, $tz, $now);
+  }
+  if (!$next) {
+    return NULL;
+  }
+  // The broadcast day the programme falls in (6am to 6am), and the guide
+  // for it; the time alone when it is this day, else with its day.
+  $day = (new \DateTimeImmutable('@' . ($next['start'] - EPG_WINDOW_START_HOUR * 3600)))->setTimezone($tz)->setTime(0, 0);
+  $same_day = $day->format('Y-m-d') === $window_start->format('Y-m-d');
+  $time = customsolent_helpers_time_text($next['start'], $next['tz']);
+  $calendar = (new \DateTimeImmutable('@' . $next['start']))->setTimezone($tz);
+  if ($same_day) {
+    $when = $time;
+  }
+  elseif ($next['start'] - $window_start->getTimestamp() < 7 * 86400) {
+    $when = $calendar->format('D') . ' ' . $time;
+  }
+  else {
+    $when = $calendar->format('D j M') . ' ' . $time;
+  }
+  return [
+    'nid' => $next['nid'],
+    'title' => $next['title'],
+    'url' => epg_guide_url($day) . '#epg-p-' . $station . '-' . $next['nid'] . '-' . $next['start'],
+    'when' => $when,
+  ];
+}
+
+/**
+ * The guide's own URL for a day and a view (today and the timeline are the
+ * defaults and are left out of the address).
+ */
+function epg_guide_url(\DateTimeImmutable $day, string $view = 'timeline'): string {
+  $query = [];
+  if ($day->format('Y-m-d') !== epg_today($day->getTimezone())->format('Y-m-d')) {
+    $query['day'] = $day->format('Y-m-d');
+  }
+  if ($view !== 'timeline') {
+    $query['view'] = $view;
+  }
+  return \Drupal\Core\Url::fromRoute('epg.guide', [], ['query' => $query])->toString();
 }
 
 /**

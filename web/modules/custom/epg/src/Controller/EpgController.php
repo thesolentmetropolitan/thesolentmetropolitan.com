@@ -96,19 +96,11 @@ class EpgController extends ControllerBase {
   }
 
   /**
-   * The guide's own URL for a day and a view (today and the timeline are
-   * the defaults and are left out of the address).
+   * The guide's own URL for a day and a view (epg_guide_url()).
    */
   protected function url(string $day, string $view): string {
-    $query = [];
     $tz = new \DateTimeZone(\Drupal::config('system.date')->get('timezone.default') ?: 'Europe/London');
-    if ($day !== epg_today($tz)->format('Y-m-d')) {
-      $query['day'] = $day;
-    }
-    if ($view !== 'timeline') {
-      $query['view'] = $view;
-    }
-    return \Drupal\Core\Url::fromRoute('epg.guide', [], ['query' => $query])->toString();
+    return epg_guide_url(new \DateTimeImmutable($day, $tz), $view);
   }
 
 }

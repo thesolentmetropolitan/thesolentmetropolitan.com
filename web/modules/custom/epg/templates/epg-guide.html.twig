@@ -24,11 +24,15 @@
  *   hours [{minute, label, half, day}], day_note, stations [{nid, label, url, kind, frequency, stream,
  *   catchup, programmes: [{nid, title, url, start, end, start_min,
  *   duration_min, time, times, is_now, note, link}], gaps: [{start, end,
- *   start_min, duration_min}]}], empty.
+ *   start_min, duration_min, next: {nid, title, url, when} or null}]}],
+ *   empty.
  * A station's gaps (nothing listed for a stretch of the day, or the whole
  * day) are drawn as filler blocks in the timeline and the columns, with a
- * note the script keeps in view as the day scrolls; the list view, where
- * the times say it, leaves them out and says when a station has nothing.
+ * note the script keeps in view as the day scrolls and a link to the next
+ * programme listed (on this day, or a day to come: the link leads to the
+ * guide for that day and rings its cell, as a programme page does); the
+ * list view, where the times say it, leaves them out and says when a
+ * station has nothing.
  */
 #}
 {{ banner }}
@@ -98,7 +102,7 @@
                   </li>
                 {% endfor %}
                 {% for g in station.gaps %}
-                  <li class="epg__gap" aria-hidden="true" style="--s: {{ g.start_min }}; --d: {{ g.duration_min }};"><span class="epg__gap-text"><span class="epg__gap-main">{{ 'No scheduled programme information at this time'|t }}</span><span class="epg__gap-sub">{{ 'Sustaining service'|t }}</span></span></li>
+                  <li class="epg__gap{% if g.duration_min < 60 %} epg__gap--short{% endif %}{% if g.duration_min < 30 %} epg__gap--tiny{% endif %}" style="--s: {{ g.start_min }}; --d: {{ g.duration_min }};"><span class="epg__gap-text"><span class="epg__gap-main">{{ 'No scheduled programme information at this time'|t }}</span><span class="epg__gap-sub">{{ 'Sustaining service'|t }}</span>{% if g.next %}<span class="epg__gap-next">{{ 'Next'|t }}: <a class="epg__gap-next-link" href="{{ g.next.url }}">{{ g.next.title }}</a> <span class="epg__gap-next-when">{{ g.next.when }}</span></span>{% endif %}</span></li>
                 {% endfor %}
               </ol>
             {% endif %}

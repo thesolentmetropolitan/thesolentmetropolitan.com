@@ -127,6 +127,14 @@
   background: var(--warm-grey, #f5f3f0);
 }
 
+/* A chevron keeps the width of its words: at the edge of the day it says
+   "Tomorrow", and on a phone the day's name in the middle gives way (it
+   wraps) rather than the word running out of the button. */
+.epg__scroll[data-scroll] {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
 .epg__scroll-day {
   font-size: 0.85rem;
   font-weight: 700;
@@ -570,15 +578,39 @@
   box-sizing: border-box;
 }
 
-/* The timeline: the note is placed by the script (left: the centre of the
-   part in view) and otherwise sits in the middle of the gap. */
+/* The timeline: the note is in the flow (the row grows to fit it, as it
+   does a programme's words) and the script slides it along (transform) to
+   the middle of the part of the gap in view; a gap narrower than the note
+   shows as much of it as it can. */
 .epg[data-view="timeline"] .epg__gap-text {
-  position: absolute;
-  top: 50%;
-  left: 50%;
+  position: relative;
+  flex: 0 0 auto;
   width: max-content;
   max-width: 11rem;
-  transform: translate(-50%, -50%);
+}
+
+/* The columns: a gap under an hour has no room for the whole note. Under
+   an hour the Sustaining service line goes; under half an hour only the
+   next programme is named, on one line. */
+.epg[data-view="vertical"] .epg__gap--short .epg__gap-text {
+  padding: 0.2rem 0.4rem;
+}
+
+.epg[data-view="vertical"] .epg__gap--short .epg__gap-sub,
+.epg[data-view="vertical"] .epg__gap--tiny .epg__gap-main {
+  display: none;
+}
+
+.epg[data-view="vertical"] .epg__gap--tiny .epg__gap-text {
+  max-width: 100%;
+  font-size: 0.7rem;
+}
+
+.epg[data-view="vertical"] .epg__gap--tiny .epg__gap-next {
+  margin-top: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* The columns: the note sticks under the menu bar inside its block as the
@@ -600,6 +632,28 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+/* What follows the gap: the next programme listed, a link to its cell in
+   the guide (this day, or the day it is on), in the blue of the station
+   names, with its time after. */
+.epg__gap-next {
+  display: block;
+  margin-top: 0.35rem;
+}
+
+.epg__gap-next-link {
+  font-weight: 700;
+  color: var(--solent-blue, #2c4f6e);
+}
+
+.epg__gap-next-link:hover,
+.epg__gap-next-link:focus-visible {
+  color: var(--explore, #e07a00);
+}
+
+.epg__gap-next-when {
+  white-space: nowrap;
 }
 
 .epg[data-view="timeline"] .epg__title,
@@ -873,5 +927,10 @@
     --epg-track-x: 1.8rem;
     --epg-side: 7.5rem;
     --epg-col: 11rem;
+  }
+
+  /* Room for "Yesterday" and "Tomorrow" either side of the day's name. */
+  .epg__day-heading {
+    font-size: 1.15rem;
   }
 }
