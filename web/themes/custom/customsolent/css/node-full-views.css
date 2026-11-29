@@ -341,8 +341,8 @@
 }
 
 /* A station's panel (EPG): Today on the station and, on a desktop to its
-   right, the stack of its links; on a phone one column, the links first
-   (their order in the markup). Stands off from the standfirst as the
+   right, the stack of its links; on a phone one column, the links after
+   the schedule (their order in the markup). Stands off from the standfirst as the
    other sections do (doubled selectors, see the note on
    .slnt-org-full__events below). */
 .slnt-node-full .slnt-station-panel {
@@ -374,27 +374,11 @@
   margin: 0;
 }
 
-/* The heading and, beside it, the way to the station's row in the guide:
-   the heading's size, in the Explore orange with a caret, wrapping under
-   the heading when the row is narrow. */
-.slnt-station-today__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.2rem 1.2rem;
-  margin: 0 0 0.8rem;
-}
-
-.slnt-station-today__head .slnt-series-items__heading {
-  margin: 0;
-}
-
+/* The heading, "Today ›", is the way to the station's row in the guide:
+   in the Explore orange with a caret, so it reads as a link. */
 .layout-content .slnt-station-today__find,
 .slnt-station-today__find {
   display: inline;
-  font-family: 'Atkinson Hyperlegible Next', sans-serif;
-  font-size: 1.4rem;
-  font-weight: 700;
   color: var(--explore, #BC4A08);
   text-decoration: none;
 }
@@ -409,13 +393,21 @@
   text-decoration-thickness: 2px;
 }
 
-/* The caret follows the last word, wherever the words wrap. */
 .slnt-station-today__find svg {
   display: inline;
   width: 0.8em;
   height: 0.8em;
   vertical-align: -0.08em;
   margin-left: 0.1em;
+}
+
+/* "online" in the tune-in line: the stream, with the new-tab arrow. */
+.slnt-node-full__station-online .slnt-node-full__cta-icon--external {
+  display: inline;
+  width: 0.85em;
+  height: 0.85em;
+  vertical-align: -0.1em;
+  margin-left: 0.25em;
 }
 
 /* The station's links: one column of buttons all as wide as the longest
