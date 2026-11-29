@@ -270,6 +270,9 @@ function customsolent_preprocess_node(array &$variables): void {
         'kind_label' => $info['kind'] === 'tv' ? t('TV channel') : t('Radio station'),
         'frequency' => $info['frequency'],
         'tune_in' => _customsolent_station_tune_in($info),
+        // The word "online" in that line is a link to the stream (parts:
+        // before, the word, after; the word empty when there is none).
+        'tune_in_parts' => _customsolent_station_tune_in_parts(_customsolent_station_tune_in($info)),
         'live_url' => $info['stream'],
         'live_label' => $info['kind'] === 'tv' ? t('Watch live') : t('Listen live'),
         'catchup_url' => $info['catchup'],
@@ -1188,6 +1191,8 @@ function _customsolent_node_link_buttons($node): array {
  * whose line starts with a word gets "Listen in the hospitals and online",
  * "Listen online (internet radio from Southampton)". A TV channel says
  * "Watch". The kicker above the title already says what the station is.
+ * The word "online", where the line has it, is the link to the stream
+ * (see _customsolent_station_tune_in_parts()).
  */
 function _customsolent_station_tune_in(array $info): string {
   $line = trim((string) ($info['frequency'] ?? ''));
@@ -1199,6 +1204,20 @@ function _customsolent_station_tune_in(array $info): string {
     return (string) t('@verb on @line', ['@verb' => $verb, '@line' => $line]);
   }
   return (string) t('@verb @line', ['@verb' => $verb, '@line' => mb_strtolower(mb_substr($line, 0, 1)) . mb_substr($line, 1)]);
+}
+
+/**
+ * Splits the tune-in line at its first "online" (a whole word, any case)
+ * so the template can make that word the link to the stream: ['before',
+ * 'word', 'after'], the word '' when the line has none.
+ */
+function _customsolent_station_tune_in_parts(string $line): array {
+  if (preg_match('/\bonline\b/iu', $line, $m, PREG_OFFSET_CAPTURE)) {
+    $at = $m[0][1];
+    $len = strlen($m[0][0]);
+    return [substr($line, 0, $at), $m[0][0], substr($line, $at + $len)];
+  }
+  return [$line, '', ''];
 }
 
 /**

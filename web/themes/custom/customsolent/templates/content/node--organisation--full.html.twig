@@ -15,11 +15,12 @@
  * station" as the kicker in place of the topic trail (the topics are
  * still listed at the foot), the name, "Listen on 95 FM, online", the
  * place, the standfirst, then a panel in two columns on a desktop: Today
- * on the station (with "Find the station in the Local radio guide" beside
- * the heading) on the left, and on the right "Station links", a stack of
- * equal buttons (Listen live, Catch up, Full schedule from the station
- * website, its social pages, Station website). On a phone the links come
- * first. "Includes" (its child organisations) drops to the foot, above
+ * on the station (its heading, "Today ›", the link to the station's row
+ * in the Local radio guide) on the left, and on the right "Station
+ * links", a stack of equal buttons (Listen live, Catch up, Full schedule
+ * from the station website, its social pages, Station website). On a
+ * phone the links follow the schedule. "Includes" (its child
+ * organisations) drops to the foot, above
  * the topics (Rob, 29 Nov 2026: some of them double as programmes; a
  * content tidy to follow).
  *
@@ -68,10 +69,19 @@
     {# Title — organisation name. #}
         <h1 class="slnt-node-full__title">{{ label }}</h1>
 
-    {# A station: how to tune in, "Listen on 95 FM, online" (EPG). Its
-       kicker has said what it is, so no format line either. #}
+    {# A station: how to tune in, "Listen on 95 FM, online", the word
+       "online" the link to the stream, in a new tab (EPG). Its kicker has
+       said what it is, so no format line either. #}
     {% if station %}
-      {% if station.tune_in %}<div class="slnt-node-full__station">{{ station.tune_in }}</div>{% endif %}
+      {% if station.tune_in %}
+        <div class="slnt-node-full__station">
+          {%- if station.tune_in_parts[1] and station.live_url -%}
+            {{ station.tune_in_parts[0] }}<a class="slnt-node-full__station-online" href="{{ station.live_url }}" target="_blank" rel="noopener noreferrer">{{ station.tune_in_parts[1] }}<svg class="slnt-node-full__cta-icon slnt-node-full__cta-icon--external" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M228,104a12,12,0,0,1-24,0V69l-59.51,59.51a12,12,0,0,1-17-17L187,52H152a12,12,0,0,1,0-24h64a12,12,0,0,1,12,12Zm-44,24a12,12,0,0,0-12,12v64H52V84h64a12,12,0,0,0,0-24H48A20,20,0,0,0,28,80V208a20,20,0,0,0,20,20H176a20,20,0,0,0,20-20V140A12,12,0,0,0,184,128Z"/></svg><span class="visually-hidden"> ({{ 'opens in a new tab'|t }})</span></a>{{ station.tune_in_parts[2] }}
+          {%- else -%}
+            {{ station.tune_in }}
+          {%- endif -%}
+        </div>
+      {% endif %}
     {% else %}
       {# What it puts on, when that is the point of it (issue 485). #}
       {% include '@customsolent/components/format-line.html.twig' with { format_labels: format_labels, setting_label: setting_label, setting_key: setting_key, variant: 'full' } only %}
@@ -131,13 +141,33 @@
   {% endif %}
 
   {# A station: Today on the station, each programme a link to its page,
-     "On now" right after the one on air, and beside the heading the way to
-     its row in the guide (the script rings it); then its links, a stack
-     of equal buttons under their own heading. Two columns on a desktop
-     (the links on the right); on a phone the links come first, as they
-     do in the markup. (EPG) #}
+     "On now" right after the one on air, the heading itself the way to
+     the station's row in the guide (the script rings it); then its links,
+     a stack of equal buttons under their own heading. Two columns on a
+     desktop (the links on the right); on a phone the links follow the
+     schedule, as they do in the markup. (EPG) #}
   {% if station %}
     <div class="slnt-station-panel">
+      <section class="slnt-series-items slnt-station-today" aria-labelledby="station-today-heading">
+        <h2 id="station-today-heading" class="slnt-series-items__heading slnt-station-today__heading">
+          <a class="slnt-station-today__find" href="{{ station.find_url }}">{{ 'Today'|t }}<span class="visually-hidden"> {{ 'on @station: find the station in the Local radio guide'|t({'@station': node.label}) }}</span>
+            {# Phosphor caret-right. #}
+            <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg>
+          </a>
+        </h2>
+        {% if station.today %}
+          <ol class="slnt-station-today__list">
+            {% for p in station.today %}
+              <li class="slnt-station-today__item{% if p.is_now %} is-now{% endif %}">
+                <span class="slnt-station-today__time">{{ p.times ?: p.time }}</span>
+                <span class="slnt-station-today__title"><a href="{{ p.url }}">{{ p.title }}</a>{% if p.is_now %} <span class="slnt-station-today__now">{{ 'On now'|t }}</span>{% endif %}</span>
+              </li>
+            {% endfor %}
+          </ol>
+        {% else %}
+          <p class="slnt-station-today__none">{{ 'No programmes listed for today.'|t }}</p>
+        {% endif %}
+      </section>
       <section class="slnt-station-links" aria-labelledby="station-links-heading">
         <h2 id="station-links-heading" class="slnt-series-items__heading">{{ 'Station links'|t }}</h2>
         <div class="slnt-node-full__cta slnt-station-links__stack">
@@ -179,27 +209,6 @@
             </a>
           {% endfor %}
         </div>
-      </section>
-      <section class="slnt-series-items slnt-station-today" aria-labelledby="station-today-heading">
-        <div class="slnt-station-today__head">
-          <h2 id="station-today-heading" class="slnt-series-items__heading">{{ 'Today on @station'|t({'@station': node.label}) }}</h2>
-          <a class="slnt-station-today__find" href="{{ station.find_url }}">{{ 'Find the station in the Local radio guide'|t }}
-            {# Phosphor caret-right. #}
-            <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg>
-          </a>
-        </div>
-        {% if station.today %}
-          <ol class="slnt-station-today__list">
-            {% for p in station.today %}
-              <li class="slnt-station-today__item{% if p.is_now %} is-now{% endif %}">
-                <span class="slnt-station-today__time">{{ p.times ?: p.time }}</span>
-                <span class="slnt-station-today__title"><a href="{{ p.url }}">{{ p.title }}</a>{% if p.is_now %} <span class="slnt-station-today__now">{{ 'On now'|t }}</span>{% endif %}</span>
-              </li>
-            {% endfor %}
-          </ol>
-        {% else %}
-          <p class="slnt-station-today__none">{{ 'No programmes listed for today.'|t }}</p>
-        {% endif %}
       </section>
     </div>
   {% endif %}
