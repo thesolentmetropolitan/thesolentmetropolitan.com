@@ -340,11 +340,106 @@
   margin: 0 0 0.3rem 0;
 }
 
-/* Today on a station: a timed list (EPG), standing off from the buttons
-   above it as the other sections do (doubled selector, see the note on
+/* A station's panel (EPG): Today on the station and, on a desktop to its
+   right, the stack of its links; on a phone one column, the links first
+   (their order in the markup). Stands off from the standfirst as the
+   other sections do (doubled selectors, see the note on
    .slnt-org-full__events below). */
-.slnt-node-full .slnt-station-today {
+.slnt-node-full .slnt-station-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem 3rem;
   margin-top: 2.4rem;
+}
+
+@media (min-width: 800px) {
+  .slnt-node-full .slnt-station-panel {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  .slnt-node-full .slnt-station-today {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .slnt-node-full .slnt-station-links {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+.slnt-node-full .slnt-station-today,
+.slnt-node-full .slnt-station-links {
+  margin: 0;
+}
+
+/* The heading and, beside it, the way to the station's row in the guide:
+   the heading's size, in the Explore orange with a caret, wrapping under
+   the heading when the row is narrow. */
+.slnt-station-today__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1.2rem;
+  margin: 0 0 0.8rem;
+}
+
+.slnt-station-today__head .slnt-series-items__heading {
+  margin: 0;
+}
+
+.layout-content .slnt-station-today__find,
+.slnt-station-today__find {
+  display: inline;
+  font-family: 'Atkinson Hyperlegible Next', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--explore, #BC4A08);
+  text-decoration: none;
+}
+
+.layout-content .slnt-station-today__find:hover,
+.layout-content .slnt-station-today__find:focus-visible,
+.slnt-station-today__find:hover,
+.slnt-station-today__find:focus-visible {
+  color: var(--explore, #BC4A08);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+/* The caret follows the last word, wherever the words wrap. */
+.slnt-station-today__find svg {
+  display: inline;
+  width: 0.8em;
+  height: 0.8em;
+  vertical-align: -0.08em;
+  margin-left: 0.1em;
+}
+
+/* The station's links: one column of buttons all as wide as the longest
+   (a grid track sized to its content), the text starting at the same
+   edge in each. */
+.slnt-node-full .slnt-station-links__stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+  margin-top: 0;
+}
+
+@media (min-width: 800px) {
+  .slnt-node-full .slnt-station-links__stack {
+    grid-template-columns: max-content;
+  }
+}
+
+.slnt-node-full .slnt-station-links__stack a {
+  justify-self: stretch;
+}
+
+.slnt-node-full .slnt-station-links__stack a > span:first-of-type {
+  flex: 1 1 auto;
 }
 
 .slnt-station-today__list {
