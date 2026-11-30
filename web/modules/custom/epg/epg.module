@@ -754,3 +754,231 @@ function epg_station_day(NodeInterface $station, \DateTimeImmutable $day): array
   }
   return [];
 }
+
+/**
+ * The State keys the schedule updates write: one entry per station keyed
+ * by the organisation's nid ({name, time, level ok|warn|fail, code, note,
+ * counts {new, updated, unchanged, pruned, kept}, new, pruned, kept
+ * (titles), rows, pages, errors}), and the latest run as a whole
+ * ({started, finished, which, days, outcomes}). This module shows them as
+ * given and knows nothing of how they were reached.
+ */
+const EPG_STATE_UPDATES = 'epg.schedule_updates';
+const EPG_STATE_RUN = 'epg.schedule_updates.run';
+
+/**
+ * The State key under which the last coverage email's attention list is
+ * remembered, so the same list is not sent every morning.
+ */
+const EPG_STATE_NOTIFIED = 'epg.coverage.notified';
+
+/**
+ * Is the guide in good order? The coverage report's data, read from the
+ * content: for each station, how many of the next fourteen days have
+ * programmes, which of the next seven have none, how many programmes
+ * have no topic, which new arrivals have none, and the latest schedule
+ * update's own account of itself (EPG_STATE_UPDATES). The attention list
+ * gathers what needs an editor.
+ *
+ * @return array
+ *   'stations': by the organisation's nid, {label, url, edit_url, ahead,
+ *   empty (day labels), programmes (count), untagged (count), fresh
+ *   ([{nid, title}] new and untagged), update (the State entry or NULL),
+ *   level (ok|warn|fail|none), problems (strings)}; 'attention':
+ *   [{station (label), nid, text}]; 'run': the latest run's State entry
+ *   or []; 'days_ahead', 'days_full'.
+ */
+function epg_coverage(): array {
+  $days_ahead = 14;
+  $days_full = 7;
+  $thin = 3;
+  $stale = 36 * 3600;
+  $tz = new \DateTimeZone(\Drupal::config('system.date')->get('timezone.default') ?: 'Europe/London');
+  $today = epg_today($tz);
+  $now = \Drupal::time()->getRequestTime();
+  $stations = epg_stations();
+  $format = epg_programme_format_tid();
+  $formatter = \Drupal::service('date.formatter');
+  $result = ['stations' => [], 'attention' => [], 'run' => \Drupal::state()->get(EPG_STATE_RUN, []), 'days_ahead' => $days_ahead, 'days_full' => $days_full];
+  if (!$stations || !$format) {
+    return $result;
+  }
+  $from = $today->getTimestamp();
+  $to = $today->modify('+' . $days_ahead . ' days')->getTimestamp();
+  $days = [];
+  for ($i = 0; $i < $days_ahead; $i++) {
+    $days[] = $today->modify("+$i day");
+  }
+  // Every coming broadcast of every station's programmes in the window.
+  $rows = \Drupal::database()->query("SELECT w.entity_id AS nid, w.field_when_value AS start, o.field_organisers_target_id AS station
+    FROM {node__field_when} w
+    JOIN {node_field_data} n ON n.nid = w.entity_id AND n.default_langcode = 1 AND n.status = 1 AND n.type = 'event'
+    JOIN {node__field_format} f ON f.entity_id = w.entity_id AND f.field_format_target_id = :format
+    JOIN {node__field_organisers} o ON o.entity_id = w.entity_id AND o.field_organisers_target_id IN (:stations[])
+    WHERE w.field_when_value >= :from AND w.field_when_value < :to", [':format' => $format, ':stations[]' => array_keys($stations), ':from' => $from, ':to' => $to])->fetchAll();
+  $per_day = [];
+  $programmes = [];
+  foreach ($rows as $row) {
+    // Day boundaries by the clock, not 86400s, across a DST change.
+    $index = min($days_ahead - 1, max(0, (int) floor(((int) $row->start - $from) / 86400)));
+    $at = (new \DateTimeImmutable('@' . (int) $row->start))->setTimezone($tz)->setTime(0, 0);
+    foreach ($days as $i => $day) {
+      if ($day == $at) {
+        $index = $i;
+        break;
+      }
+    }
+    $per_day[(int) $row->station][$index] = ($per_day[(int) $row->station][$index] ?? 0) + 1;
+    $programmes[(int) $row->station][(int) $row->nid] = TRUE;
+  }
+  // Programmes with coming dates and no topic.
+  $untagged = \Drupal::database()->query("SELECT DISTINCT n.nid, n.title, o.field_organisers_target_id AS station
+    FROM {node_field_data} n
+    JOIN {node__field_format} f ON f.entity_id = n.nid AND f.field_format_target_id = :format
+    JOIN {node__field_organisers} o ON o.entity_id = n.nid AND o.field_organisers_target_id IN (:stations[])
+    JOIN {node__field_when} w ON w.entity_id = n.nid AND w.field_when_value >= :from
+    LEFT JOIN {node__field_primary_topic} t ON t.entity_id = n.nid
+    WHERE n.default_langcode = 1 AND n.status = 1 AND n.type = 'event' AND t.entity_id IS NULL
+    ORDER BY n.title", [':format' => $format, ':stations[]' => array_keys($stations), ':from' => $from])->fetchAll();
+  $to_tag = [];
+  foreach ($untagged as $u) {
+    $to_tag[(int) $u->station][] = $u;
+  }
+  $updates = \Drupal::state()->get(EPG_STATE_UPDATES, []);
+
+  foreach ($stations as $nid => $station) {
+    $counts = $per_day[$nid] ?? [];
+    $ahead = count(array_filter($counts));
+    $empty = [];
+    for ($i = 0; $i < $days_full; $i++) {
+      if (empty($counts[$i])) {
+        $empty[] = $days[$i]->format('D j M');
+      }
+    }
+    $update = $updates[$nid] ?? NULL;
+    $level = $update['level'] ?? 'none';
+    $problems = [];
+    if ($update && $level === 'fail') {
+      $problems[] = t('the latest update failed: @note', ['@note' => $update['note']]);
+    }
+    elseif ($update && $level === 'warn') {
+      $problems[] = t('the latest update needs a look: @note', ['@note' => $update['note']]);
+    }
+    if ($update && $now - (int) $update['time'] > $stale) {
+      $problems[] = t('not updated for @ago', ['@ago' => $formatter->formatTimeDiffSince((int) $update['time'], ['granularity' => 1])]);
+    }
+    if ($ahead > 0 && $ahead < $thin) {
+      $problems[] = \Drupal::translation()->formatPlural($ahead, 'only one day of programmes ahead', 'only @count days of programmes ahead');
+    }
+    elseif ($ahead === 0) {
+      $problems[] = t('no programmes ahead at all');
+    }
+    elseif ($empty) {
+      $problems[] = t('nothing listed for @days', ['@days' => implode(', ', $empty)]);
+    }
+    // Most programmes carry no topic by choice (Rob tags the ones worth a
+    // section); what needs an editor is a show that has just arrived.
+    $fresh = [];
+    foreach ($to_tag[$nid] ?? [] as $u) {
+      if (in_array($u->title, $update['new'] ?? [], TRUE)) {
+        $fresh[] = ['nid' => (int) $u->nid, 'title' => $u->title];
+      }
+    }
+    if ($fresh) {
+      $problems[] = \Drupal::translation()->formatPlural(count($fresh), 'one new programme to tag: @list', '@count new programmes to tag: @list', ['@list' => implode(', ', array_column($fresh, 'title'))]);
+    }
+    $problems = array_map('strval', $problems);
+    $result['stations'][$nid] = [
+      'label' => $station['label'],
+      'url' => $station['url'],
+      'ahead' => $ahead,
+      'empty' => $empty,
+      'programmes' => count($programmes[$nid] ?? []),
+      'untagged' => count($to_tag[$nid] ?? []),
+      'fresh' => $fresh,
+      'update' => $update,
+      'level' => $level,
+      'problems' => $problems,
+    ];
+    foreach ($problems as $problem) {
+      $result['attention'][] = ['station' => $station['label'], 'nid' => $nid, 'text' => $problem];
+    }
+  }
+  return $result;
+}
+
+/**
+ * The coverage report as plain text, for the email: the attention list,
+ * the latest run, then a line per station.
+ */
+function epg_coverage_text(array $coverage): string {
+  $formatter = \Drupal::service('date.formatter');
+  $lines = [];
+  if ($coverage['attention']) {
+    $lines[] = count($coverage['attention']) === 1 ? 'One thing needs attention:' : count($coverage['attention']) . ' things need attention:';
+    foreach ($coverage['attention'] as $item) {
+      $lines[] = '- ' . $item['station'] . ': ' . $item['text'];
+    }
+  }
+  else {
+    $lines[] = 'Nothing needs attention.';
+  }
+  $lines[] = '';
+  if ($coverage['run']) {
+    $run = $coverage['run'];
+    $outcomes = implode(', ', array_map(static fn($code, $n) => $n . ' ' . $code, array_keys($run['outcomes'] ?? []), $run['outcomes'] ?? []));
+    $lines[] = 'Latest update run: started ' . $formatter->format((int) $run['started'], 'custom', 'l j F H:i') . ', took ' . $formatter->formatInterval(max(1, (int) $run['finished'] - (int) $run['started']), 2) . '; ' . $outcomes . '.';
+    $lines[] = '';
+  }
+  $lines[] = 'Station: days ahead of ' . $coverage['days_ahead'] . ' | empty days in the next ' . $coverage['days_full'] . ' | programmes | untagged | latest update';
+  foreach ($coverage['stations'] as $s) {
+    $update = $s['update'];
+    $lines[] = sprintf('%s: %d | %s | %d | %d | %s', $s['label'], $s['ahead'], $s['empty'] ? implode(', ', $s['empty']) : 'none', $s['programmes'], $s['untagged'], $update ? $formatter->format((int) $update['time'], 'custom', 'D j M H:i') . ' ' . $update['level'] . ': ' . $update['note'] : 'no update recorded');
+  }
+  $lines[] = '';
+  $lines[] = 'The full report: ' . \Drupal\Core\Url::fromRoute('epg.coverage', [], ['absolute' => TRUE])->toString();
+  return implode("\n", $lines);
+}
+
+/**
+ * Emails the coverage report when it is worth sending: when something
+ * needs attention that was not in the last email sent, or on a Monday (the
+ * week's digest, whatever it says), or when $force. The schedule update
+ * calls this at the end of a run. Goes to $settings['epg_coverage_mail'],
+ * or the site's email address. Returns what was done, for the caller's
+ * log.
+ */
+function epg_coverage_notify(bool $force = FALSE): string {
+  $to = (string) (\Drupal\Core\Site\Settings::get('epg_coverage_mail') ?: \Drupal::config('system.site')->get('mail'));
+  if ($to === '') {
+    return 'no address to send the coverage report to';
+  }
+  $coverage = epg_coverage();
+  $tz = new \DateTimeZone(\Drupal::config('system.date')->get('timezone.default') ?: 'Europe/London');
+  $now = (new \DateTimeImmutable('@' . \Drupal::time()->getRequestTime()))->setTimezone($tz);
+  $attention = array_map(static fn($a) => $a['station'] . ': ' . $a['text'], $coverage['attention']);
+  $last = \Drupal::state()->get(EPG_STATE_NOTIFIED, []);
+  $weekly = (int) $now->format('N') === 1 && $now->format('Y-m-d') !== ($last['day'] ?? '');
+  $changed = array_diff($attention, $last['attention'] ?? []);
+  if (!$force && !$weekly && !$changed) {
+    return $attention ? 'coverage report not sent: nothing new needs attention' : 'coverage report not sent: nothing needs attention';
+  }
+  $count = count($coverage['attention']);
+  $subject = $count ? ($count === 1 ? 'Local radio guide: one thing needs attention' : "Local radio guide: $count things need attention") : 'Local radio guide: all in order';
+  $sent = \Drupal::service('plugin.manager.mail')->mail('epg', 'coverage', $to, \Drupal::languageManager()->getDefaultLanguage()->getId(), ['subject' => $subject, 'body' => epg_coverage_text($coverage)]);
+  if (empty($sent['result'])) {
+    return 'coverage report could not be sent to ' . $to;
+  }
+  \Drupal::state()->set(EPG_STATE_NOTIFIED, ['day' => $now->format('Y-m-d'), 'attention' => $attention]);
+  return 'coverage report sent to ' . $to . ' (' . ($force ? 'asked for' : ($weekly ? "the week's digest" : count($changed) . ' new')) . ')';
+}
+
+/**
+ * Implements hook_mail().
+ */
+function epg_mail(string $key, array &$message, array $params): void {
+  if ($key === 'coverage') {
+    $message['subject'] = $params['subject'];
+    $message['body'][] = $params['body'];
+  }
+}

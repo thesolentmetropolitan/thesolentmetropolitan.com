@@ -13,3 +13,8 @@ on-air:
   css:
     component:
       css/on-air.css: {}
+coverage:
+  version: 1.0
+  css:
+    component:
+      css/coverage.css: {}
