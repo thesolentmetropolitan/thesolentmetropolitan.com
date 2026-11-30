@@ -97,13 +97,26 @@
               <ol class="epg__programmes" style="--lanes: {{ station.lanes }};">
                 {% for p in station.programmes %}
                   <li class="epg__programme{% if p.is_now %} is-now{% endif %}{% if p.duration_min < 30 %} epg__programme--short{% endif %}" style="--s: {{ p.start_min }}; --d: {{ p.duration_min }}; --lane: {{ p.lane }};" data-nid="{{ p.nid }}" data-start="{{ p.start }}" data-end="{{ p.end }}">
-                    <a class="epg__programme-link" href="{{ p.url }}">
-                      <span class="epg__time">{{ p.times ?: p.time }}</span>
-                      <span class="epg__title">{{ p.title }}</span>
-                      {% if p.topics %}<span class="epg__topics">{{ p.topics|join(' · ') }}</span>{% endif %}
-                      {% if p.note %}<span class="epg__note">{{ p.note }}</span>{% endif %}
-                      <span class="epg__on-now" aria-hidden="true">{{ 'On now'|t }}</span>
-                    </a>
+                    {# The cell's words: the programme's link and, when it is on
+                       air, "On now" with the station's live link beside it
+                       (Rob, 30 Nov 2026: the way to hear what is on, at the
+                       reader's fingertips), outside the programme's own link
+                       as a link cannot hold another. The cell as a whole is
+                       what stays in view as the day scrolls past. #}
+                    <span class="epg__cell">
+                      <a class="epg__programme-link" href="{{ p.url }}">
+                        <span class="epg__time">{{ p.times ?: p.time }}</span>
+                        <span class="epg__title">{{ p.title }}</span>
+                        {% if p.topics %}<span class="epg__topics">{{ p.topics|join(' · ') }}</span>{% endif %}
+                        {% if p.note %}<span class="epg__note">{{ p.note }}</span>{% endif %}
+                      </a>
+                      {% if p.is_now %}
+                        <span class="epg__now-bar">
+                          <span class="epg__on-now" aria-hidden="true">{{ 'On now'|t }}</span>
+                          {% if station.stream %}<a class="epg__live-now" href="{{ station.stream }}" target="_blank" rel="noopener noreferrer">{# Phosphor play-circle. #}<svg class="epg__live-now-icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M176,128a12,12,0,0,1-5.17,9.87l-52,36A12,12,0,0,1,100,164V92a12,12,0,0,1,18.83-9.87l52,36A12,12,0,0,1,176,128Zm60,0A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-24,0a84,84,0,1,0-84,84A84.09,84.09,0,0,0,212,128Z"/></svg>{{ station.kind == 'tv' ? 'Watch live'|t : 'Listen live'|t }}<span class="visually-hidden"> ({{ 'opens in a new tab'|t }})</span></a>{% endif %}
+                        </span>
+                      {% endif %}
+                    </span>
                   </li>
                 {% endfor %}
                 {% for g in station.gaps %}
