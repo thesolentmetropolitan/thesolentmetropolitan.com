@@ -1,4 +1,5 @@
-/* On air now (EPG): every station as a card in one swipeable row, made
+/* The region's local radio stations (EPG, the on_air paragraph): every
+   station as a card in one swipeable row, made
    by the Swiper formatter module ("Stations row": a card and a half on a
    phone, two and a half from 800px, four from 1000px, arrows from 800px),
    on the off-white band, each card white with the blue top line of the
@@ -20,16 +21,6 @@
 
 .slnt-on-air__more {
   margin: 0.8rem 0 0;
-}
-
-.slnt-on-air__heading-dot {
-  display: inline-block;
-  width: 0.55em;
-  height: 0.55em;
-  border-radius: 50%;
-  background: var(--magenta, #c5007a);
-  margin-right: 0.35em;
-  vertical-align: 0.1em;
 }
 
 /* "View the Local radio guide ›": into Explore, so the Explore orange.

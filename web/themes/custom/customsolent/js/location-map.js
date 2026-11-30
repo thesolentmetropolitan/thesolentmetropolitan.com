@@ -45,6 +45,29 @@
           (children[parent] = children[parent] || []).push(p);
         });
 
+        // The tree of places scrolls inside its box: fades at its top and
+        // foot say there is more (location-map.css), kept right as it
+        // scrolls, resizes, and as the choice of places shows and hides
+        // items.
+        var tree = root.querySelector('.slnt-location-map__tree');
+        var treeFades = function () {
+          if (!tree) {
+            return;
+          }
+          var overflow = tree.scrollHeight > tree.clientHeight + 2;
+          tree.classList.toggle('has-overflow', overflow);
+          tree.classList.toggle('scrolled-down', overflow && tree.scrollTop > 8);
+          tree.classList.toggle('scrolled-to-bottom', !overflow || tree.scrollHeight - tree.scrollTop - tree.clientHeight < 8);
+        };
+        if (tree) {
+          tree.addEventListener('scroll', treeFades, { passive: true });
+          window.addEventListener('resize', treeFades);
+          if (window.MutationObserver) {
+            new MutationObserver(treeFades).observe(tree, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'style'] });
+          }
+          treeFades();
+        }
+
         var map = L.map(canvas, { scrollWheelZoom: false });
         L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
           maxZoom: 19,
