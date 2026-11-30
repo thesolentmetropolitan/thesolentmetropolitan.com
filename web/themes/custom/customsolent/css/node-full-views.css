@@ -41,6 +41,9 @@
   font-weight: 700;
   line-height: 1.15;
   color: var(--solent-blue, #2c4f6e);
+  /* No padding under it (fonts.css gives every h1 0.5em): the kind of
+     page sits tight beneath (Rob, 30 Nov 2026). */
+  padding-bottom: 0;
   margin-bottom: 0.5rem;
 }
 
@@ -474,13 +477,12 @@
   color: var(--text-mid, #555);
 }
 
-/* How to tune in to a station, under its name: "Listen on 95 FM, online"
-   (EPG; the kicker above the name says what the station is). */
+/* A station's "Listen on 95 FM, online", under the kind (EPG). */
 .slnt-node-full__station {
   font-family: 'Atkinson Hyperlegible Next', sans-serif;
   font-size: 1rem;
   color: var(--text-mid, #444);
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.9rem;
 }
 
 /* Venue(s) after a map pin, one per line. */
@@ -514,6 +516,19 @@
 
 .slnt-node-full__venues li {
   margin: 0 0 0.15rem 0;
+}
+
+/* The venue under its map on an event page: the name and "(view on
+   Locations page, bigger map)" one link, so the words and the map read as
+   one; the address under it. */
+.slnt-node-full__where-row--map {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+}
+
+.slnt-node-full__venue-more {
+  font-weight: 400;
+  color: var(--text-mid, #444);
 }
 
 .slnt-node-full__venue-area {
@@ -640,21 +655,97 @@
   background: var(--magenta, #c5007a);
 }
 
-/* Listen live, first among the buttons of a programme on air now: the
-   Explore orange the guide uses for it. */
-.layout-content .slnt-node-full__cta a.slnt-node-full__cta-link--live,
-.slnt-node-full__cta a.slnt-node-full__cta-link--live {
-  background: var(--explore, #BC4A08);
-  border-color: var(--explore, #BC4A08);
+/* (Listen live was in the Explore orange until 30 Nov 2026; Rob: that
+   colour means Explore, so the button is the same blue as the others.) */
+
+/* ── The kind of page, under its title (components/kind-label) ──
+   "SERIES", "COLLABORATION", "RADIO STATION", "PROGRAMME", "ARTICLE": the
+   kicker's capitals in the site blue, with the kind's icon, but plain
+   text (Rob, 30 Nov 2026: fewer things to click at the top; the listing
+   is reached from the foot). */
+.slnt-node-full__kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-family: 'Atkinson Hyperlegible Next', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--solent-blue, #2c4f6e);
 }
 
-.layout-content .slnt-node-full__cta a.slnt-node-full__cta-link--live:hover,
-.layout-content .slnt-node-full__cta a.slnt-node-full__cta-link--live:focus-visible,
-.slnt-node-full__cta a.slnt-node-full__cta-link--live:hover,
-.slnt-node-full__cta a.slnt-node-full__cta-link--live:focus-visible {
-  background: #9a3c06;
-  border-color: #9a3c06;
-  color: #fff;
+.slnt-node-full__kind-icon {
+  display: inline-flex;
+}
+
+.slnt-node-full__kind-icon svg {
+  display: block;
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.slnt-node-full__kind-sep {
+  font-weight: 400;
+  color: var(--text-mid, #444);
+}
+
+/* "EVENT:" opening the format line. */
+.slnt-format-line__kind {
+  color: var(--solent-blue, #2c4f6e);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+/* The kind on a line of its own tight under the title (a station, a
+   programme, a series, a collaboration; an event's "EVENT: Workshop"
+   format line the same), so it is read with the name; what follows (how
+   to tune in, the dates) starts further down (Rob, 30 Nov 2026). */
+.slnt-node-full__kind-line,
+.slnt-format-line--full.slnt-format-line--kind {
+  margin: -0.3rem 0 1.1rem;
+}
+
+/* ── The ways on at the foot (components/more-links) ──
+   "View all events", "View all series", "Local radio guide" then
+   "Organisations": one a line, the section headings' size with a caret,
+   in the Explore orange since every one leads into Explore, BELOW the
+   topics (Rob, 30 Nov 2026: the topics are this page's own; the listing
+   is more general, so it comes after them). Doubled selectors beat
+   `.layout-content a` (magenta). */
+.slnt-node-full__more {
+  margin: 0 0 1.6rem;
+}
+
+.layout-content .slnt-node-full__more-link,
+.slnt-node-full__more-link {
+  display: flex;
+  align-items: center;
+  gap: 0.2em;
+  width: max-content;
+  max-width: 100%;
+  font-family: 'Atkinson Hyperlegible Next', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--explore, #BC4A08);
+  text-decoration: none;
+  margin: 0 0 0.5rem;
+}
+
+.layout-content .slnt-node-full__more-link:hover,
+.layout-content .slnt-node-full__more-link:focus-visible,
+.slnt-node-full__more-link:hover,
+.slnt-node-full__more-link:focus-visible {
+  color: var(--explore, #BC4A08);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+.slnt-node-full__more-link svg {
+  width: 0.75em;
+  height: 0.75em;
+  flex-shrink: 0;
 }
 
 /* "See also" (the Related field, both ways): a section of its own,

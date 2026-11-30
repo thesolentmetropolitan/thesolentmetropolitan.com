@@ -1,0 +1,21 @@
+{#
+/**
+ * @file
+ * The way on from a page, at its foot above the topics: "View all series",
+ * "Local radio guide" then "Organisations", one link a line, in the voice
+ * of the section headings ("Past events", "Includes") with a caret, so it
+ * reads as a link (Rob, 30 Nov 2026: the kind of page is no longer a link
+ * at the top; this is where the listing is reached from).
+ *
+ * Variables:
+ *   - links: list of {label, url}
+ *   - heading: the accessible name of the group ("More")
+ */
+#}
+{% if links is not empty %}
+  <nav class="slnt-node-full__more" aria-label="{{ heading|default('More'|t) }}">
+    {% for link in links %}
+      <a class="slnt-node-full__more-link" href="{{ link.url }}">{{ link.label }}{# Phosphor caret-right. #}<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></a>
+    {% endfor %}
+  </nav>
+{% endif %}

@@ -46,34 +46,29 @@
 <article{{ attributes.addClass(classes) }}{% if primary_topic_menu_path is defined and primary_topic_menu_path %} data-primary-topic-path="{{ primary_topic_menu_path }}"{% endif %}>
   <div class="slnt-node-full__header">
 
-    {# A station says what it is and links to the guide, as a programme's
-       page does; any other organisation gets the topic trail kicker. #}
-    {% if station %}
-      <div class="slnt-node-full__type-kicker">
-        <a href="{{ station.guide_url }}" class="slnt-node-full__type-link">
-          <span class="slnt-node-full__type-icon" aria-hidden="true">
-            {# Phosphor radio. #}
-            <svg viewBox="0 0 256 256" fill="currentColor"><path d="M216,76H77.17L201.46,38.26a12,12,0,1,0-6.92-23l-152,46A12,12,0,0,0,40,76H40A20,20,0,0,0,20,96V200a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V96A20,20,0,0,0,216,76Zm-4,120H44V100H212ZM88,120a32,32,0,1,0,32,32A32,32,0,0,0,88,120Zm0,40a8,8,0,1,1,8-8A8,8,0,0,1,88,160Zm56-24a12,12,0,0,1,12-12h24a12,12,0,0,1,0,24H156A12,12,0,0,1,144,136Zm0,40a12,12,0,0,1,12-12h24a12,12,0,0,1,0,24H156A12,12,0,0,1,144,176Z"/></svg>
-          </span>
-          <span>{{ station.kind_label }}<span class="visually-hidden">: {{ 'the local radio guide'|t }}</span></span>
-        </a>
-      </div>
-    {% elseif topic_trail_ancestors is not empty %}
-      {% include '@customsolent/components/topic-trail.html.twig' with {
-        ancestors: topic_trail_ancestors,
-        current_label: null,
-        current_as_heading: false,
-      } only %}
-    {% endif %}
+    {# (Until 30 Nov 2026 the topic trail kicker stood here: it repeated the
+       navigation above and the topics at the foot. A station says what it
+       is under its name.) #}
 
     {# Title — organisation name. #}
         <h1 class="slnt-node-full__title">{{ label }}</h1>
 
-    {# A station: how to tune in, "Listen on 95 FM, online", the word
-       "online" the link to the stream, in a new tab (EPG). Its kicker has
-       said what it is, so no format line either. #}
+    {# A station: what it is, close under its name (a name like Express FM
+       does not say it), then on its own line how to tune in, "Listen on
+       95 FM, online", the word "online" the link to the stream, in a new
+       tab (EPG). No format line: the kind says it. Any other organisation
+       says "Organisation" there, with the people icon the cards use for
+       an organiser. #}
+    {% if not station %}
+      <div class="slnt-node-full__kind-line">
+        {% include '@customsolent/components/kind-label.html.twig' with { label: 'Organisation'|t, icon: 'users', after: '' } only %}
+      </div>
+    {% endif %}
     {% if station %}
-      {% if station.tune_in %}
+        <div class="slnt-node-full__kind-line">
+          {% include '@customsolent/components/kind-label.html.twig' with { label: station.kind_label, icon: 'radio', after: '' } only %}
+        </div>
+        {% if station.tune_in %}
         <div class="slnt-node-full__station">
           {%- if station.tune_in_parts[1] and station.live_url -%}
             {{ station.tune_in_parts[0] }}<a class="slnt-node-full__station-online" href="{{ station.live_url }}" target="_blank" rel="noopener noreferrer">{{ station.tune_in_parts[1] }}<svg class="slnt-node-full__cta-icon slnt-node-full__cta-icon--external" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M228,104a12,12,0,0,1-24,0V69l-59.51,59.51a12,12,0,0,1-17-17L187,52H152a12,12,0,0,1,0-24h64a12,12,0,0,1,12,12Zm-44,24a12,12,0,0,0-12,12v64H52V84h64a12,12,0,0,0,0-24H48A20,20,0,0,0,28,80V208a20,20,0,0,0,20,20H176a20,20,0,0,0,20-20V140A12,12,0,0,0,184,128Z"/></svg><span class="visually-hidden"> ({{ 'opens in a new tab'|t }})</span></a>{{ station.tune_in_parts[2] }}
@@ -81,7 +76,7 @@
             {{ station.tune_in }}
           {%- endif -%}
         </div>
-      {% endif %}
+        {% endif %}
     {% else %}
       {# What it puts on, when that is the point of it (issue 485). #}
       {% include '@customsolent/components/format-line.html.twig' with { format_labels: format_labels, setting_label: setting_label, setting_key: setting_key, variant: 'full' } only %}
@@ -279,8 +274,14 @@
   {% if station %}{{ includes_block }}{% endif %}
 
   {# Every topic, primary first, each as its full chain: why the item
-     appears where it does. #}
+     appears where it does; then, for a station, the ways on below them:
+     the guide and the organisations listing (a station is one). #}
   {% include '@customsolent/components/topics-list.html.twig' with { related_topic_chains: related_topic_chains|default([]) } only %}
+  {% if station %}
+    {% include '@customsolent/components/more-links.html.twig' with { links: [{ label: 'Local radio guide'|t, url: station.guide_url }, { label: 'Organisations'|t, url: station.organisations_url }] } only %}
+  {% elseif listing_url %}
+    {% include '@customsolent/components/more-links.html.twig' with { links: [{ label: 'View all organisations'|t, url: listing_url }] } only %}
+  {% endif %}
 
   {# Collaborations this organisation is part of (reverse lookup). #}
   {% include '@customsolent/components/collaborations-block.html.twig' with {

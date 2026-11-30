@@ -167,6 +167,11 @@ function customsolent_preprocess_node(array &$variables): void {
   if (!$node) {
     return;
   }
+  // The way to the listing this page belongs to, printed at the foot of
+  // its page below the topics ("View all articles", "View all
+  // organisations"; events, series and collaborations have their own).
+  $listing = ['article' => '/explore/articles', 'organisation' => '/explore/organisations'][$node->bundle()] ?? '';
+  $variables['listing_url'] = $listing ? \Drupal\Core\Url::fromUserInput($listing)->toString() : '';
 
   // Topic trail (any node with a primary topic).
   if ($node->hasField('field_primary_topic') && !$node->get('field_primary_topic')->isEmpty()) {
@@ -284,6 +289,7 @@ function customsolent_preprocess_node(array &$variables): void {
         // The guide with this station's row ringed (the script reads the
         // fragment, as it does a programme's #epg-p-…).
         'find_url' => \Drupal\Core\Url::fromRoute('epg.guide', [], ['fragment' => 'epg-s-' . $node->id()])->toString(),
+        'organisations_url' => \Drupal\Core\Url::fromUserInput('/explore/organisations')->toString(),
         'day_label' => $today->format('l'),
       ];
       usort($variables['node_links'], fn(array $a, array $b) => ($a['kind'] === 'web') <=> ($b['kind'] === 'web'));
@@ -842,6 +848,8 @@ function _customsolent_preprocess_event_shared_extras($node, array &$variables):
   // the topic kicker for the way to the guide.
   $variables['is_programme'] = \Drupal::moduleHandler()->moduleExists('epg') && epg_is_programme($node);
   $variables['guide_url'] = $variables['is_programme'] ? \Drupal\Core\Url::fromRoute('epg.guide')->toString() : '';
+  // The way to all events, at the foot of an event's page below its topics.
+  $variables['events_url'] = \Drupal\Core\Url::fromUserInput('/explore/events')->toString();
   $now = \Drupal::time()->getRequestTime();
   // Over once its LAST date has ended (a regular event holds one item per
   // instance). Read by the page (badge by the date, no outward link) and
