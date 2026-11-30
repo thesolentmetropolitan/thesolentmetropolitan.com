@@ -310,12 +310,20 @@
     border-radius: 16px 16px 0 0;
     z-index: 101;
     transform: translateY(100%);
-    transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+    /* Closed, the sheet is invisible as well as slid off the bottom: no
+       sheet can show for an instant as a page loads (Rob saw one slide
+       away on switching Grid / Map, 30 Nov 2026), and its links are out
+       of the tab order. The visibility change waits for the slide down
+       to end, and happens at once on opening. */
+    visibility: hidden;
+    transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 0.35s;
     max-height: 85vh;
     box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
   }
   .slnt-filter-panel.is-open {
     transform: translateY(0);
+    visibility: visible;
+    transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 0s;
   }
   /* While a finger drags the sheet down (js/filter-panel.js) it follows
      the finger directly; the slide transition would lag behind it. */

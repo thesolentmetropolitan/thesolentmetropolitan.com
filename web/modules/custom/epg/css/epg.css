@@ -572,8 +572,11 @@
   flex-direction: column;
   align-items: flex-start;
   /* Nothing runs out of its cell: a word longer than a short programme
-     is cut with an ellipsis (Rob, 30 Nov 2026). */
-  overflow: hidden;
+     is cut with an ellipsis (Rob, 30 Nov 2026). Clip, not hidden: a
+     hidden overflow makes the cell the scroller its words stick to, and
+     they would sit 11rem into the cell instead of staying in view as the
+     day scrolls (the regression of 30 Nov). */
+  overflow: clip;
 }
 
 /* A long programme's words stay in view as the day scrolls past: the
@@ -881,7 +884,9 @@
   padding: 0.35rem 0.5rem;
   background: var(--warm-grey, #f5f3f0);
   border-radius: 0.35rem;
-  overflow: hidden;
+  /* Clip, not hidden, so the words stick to the page, not the cell (see
+     the timeline). */
+  overflow: clip;
 }
 
 /* As in the timeline: a long programme's words stay in view as the page
