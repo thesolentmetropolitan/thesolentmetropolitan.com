@@ -2111,7 +2111,7 @@ taxonomies:
       description__format: basic_html
       weight: '20'
       parent: '0'
-      uuid: 94221fbd-452e-4e94-bb6e-9d1b8fd62f23
+      uuid: a0a92945-367b-4c4b-9f80-071a2eb90e69
       field_plural_label:
         -
           value: 'New Releases'
@@ -2127,7 +2127,7 @@ taxonomies:
       description__format: basic_html
       weight: '21'
       parent: '0'
-      uuid: 8d446fb0-567f-4f04-84a3-bb8a360c9784
+      uuid: e8e51cc7-3b60-431c-9453-e9850f68a4d3
       field_plural_label:
         -
           value: 'On location'
@@ -8151,7 +8151,7 @@ taxonomies:
       description__format: basic_html
       weight: '0'
       parent: '40'
-      uuid: fd56d015-e636-4fec-9a1f-080c3dcb265b
+      uuid: 8d11cdb0-4719-47c7-83c6-70aded6fc5d2
       field_reader_summary:
         -
           value: 'Quizzes: pub quiz nights, music quizzes, radio quizzes and mystery-year features around the Solent.'
@@ -8177,7 +8177,7 @@ taxonomies:
       description__format: basic_html
       weight: '0'
       parent: '41'
-      uuid: c73f964f-904c-4723-978d-6367a2628282
+      uuid: 0a87551f-6a7a-4523-814d-fbc1231f911f
       field_reader_summary:
         -
           value: 'Looking back: nostalgia shows, memory cafés, old photographs and the way we lived around the Solent.'
@@ -8274,6 +8274,19 @@ taxonomies:
           value: 'Ambient, drone, sound art and experimental electronics: listening music and the people making it around the Solent.'
     -
       vid: topic
+      tid: '445'
+      langcode: en
+      name: 'Culture / Music / Americana'
+      description__value: '<p>Americana: the roots music where country, folk and blues meet (alt-country, roots rock, singer-songwriters in the American tradition, bluegrass played that way), and the radio shows and nights built on it. Mainstream and classic country is Country; traditional British and Irish folk is Folk; blues as blues is Blues. Add the neighbour as related when a show plays both.</p>'
+      description__format: basic_html
+      weight: '0'
+      parent: '44'
+      uuid: 9e884cb2-6a6a-4470-b89d-349713e5851f
+      field_reader_summary:
+        -
+          value: 'Americana: the roots blend of country, folk and blues, on the radio and on stage around the Solent.'
+    -
+      vid: topic
       tid: '350'
       langcode: en
       name: 'Culture / Music / Bassline'
@@ -8307,7 +8320,7 @@ taxonomies:
       description__format: basic_html
       weight: '0'
       parent: '44'
-      uuid: a396802e-3126-4e64-917d-565eceb1e24e
+      uuid: 670089e4-bc94-4eca-8e23-62b0b549c339
       field_reader_summary:
         -
           value: 'Chillout, downtempo and lounge electronica: the late-night and wind-down shows and sessions around the Solent.'
@@ -8342,7 +8355,7 @@ taxonomies:
       tid: '353'
       langcode: en
       name: 'Culture / Music / Country'
-      description__value: '<p>Country in the wide sense: country, Americana, bluegrass, alt-country, roots rock and line-dance nights. Traditional British and Irish folk is Folk; Latin American music is Latin.</p>'
+      description__value: '<p>Country in the wide sense: country, bluegrass, alt-country, roots rock and line-dance nights. The roots blend of country, folk and blues is Americana; traditional British and Irish folk is Folk; Latin American music is Latin.</p>'
       description__format: basic_html
       weight: '0'
       parent: '44'
@@ -8424,7 +8437,7 @@ taxonomies:
       description__format: basic_html
       weight: '0'
       parent: '44'
-      uuid: 4bd6ca9f-51a4-42be-838e-f98b608b66c8
+      uuid: da6c6af0-1b73-4377-8252-c7f47bc45d7f
       field_reader_summary:
         -
           value: 'Easy listening, lounge, crooners and the great American songbook around the Solent, on air and on stage.'
@@ -8446,7 +8459,7 @@ taxonomies:
       tid: '358'
       langcode: en
       name: 'Culture / Music / Folk'
-      description__value: '<p>Traditional and contemporary folk: folk clubs, sessions, singer-songwriters in the folk tradition, sea shanties, ceilidh bands. Country has its own term; music from other traditions is World, Latin American music Latin.</p>'
+      description__value: '<p>Traditional and contemporary folk: folk clubs, sessions, singer-songwriters in the folk tradition, sea shanties, ceilidh bands. Country has its own term, as does Americana (the American roots blend); music from other traditions is World, Latin American music Latin.</p>'
       description__format: basic_html
       weight: '0'
       parent: '44'
@@ -8606,7 +8619,7 @@ taxonomies:
       description__format: basic_html
       weight: '0'
       parent: '44'
-      uuid: 520644d2-49f5-469e-a48e-787a2b326c2d
+      uuid: ebcbe33b-4a90-4f6a-8d34-3bafbd98488f
       field_reader_summary:
         -
           value: 'Show songs and cast recordings: musicals on the radio, in concert and in singalongs around the Solent.'
@@ -8619,7 +8632,7 @@ taxonomies:
       description__format: basic_html
       weight: '0'
       parent: '44'
-      uuid: c271069e-9ff7-41ae-959d-907fbb8f99c4
+      uuid: 5f9210bb-c32a-4cc4-81b9-d847255592b2
       field_reader_summary:
         -
           value: 'New wave and post-punk: the late-70s and 80s sound, on the radio and on stage around the Solent.'
