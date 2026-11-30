@@ -887,7 +887,9 @@ function epg_coverage(): array {
     if ($fresh) {
       $problems[] = \Drupal::translation()->formatPlural(count($fresh), 'one new programme to tag: @list', '@count new programmes to tag: @list', ['@list' => implode(', ', array_column($fresh, 'title'))]);
     }
-    $problems = array_map('strval', $problems);
+    // Plain text (t() escapes its placeholders; the page and the email
+    // each escape for themselves).
+    $problems = array_map(static fn($p) => \Drupal\Component\Render\PlainTextOutput::renderFromHtml((string) $p), $problems);
     $result['stations'][$nid] = [
       'label' => $station['label'],
       'url' => $station['url'],
