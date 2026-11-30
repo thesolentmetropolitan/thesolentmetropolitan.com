@@ -1,0 +1,6 @@
+epg.coverage:
+  title: 'Local radio guide'
+  description: 'How far ahead each station is listed, empty days, programmes without a topic, and how the latest schedule update went.'
+  parent: system.admin_reports
+  route_name: epg.coverage
+  weight: 10

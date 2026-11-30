@@ -21,3 +21,15 @@ epg.programme_home:
     listing: '/explore/local-radio-guide'
   requirements:
     _access: 'TRUE'
+# The coverage report for editors: how far ahead each station's listings
+# run, which days are empty, which programmes have no topic yet, and how
+# the latest schedule update went.
+epg.coverage:
+  path: '/admin/reports/local-radio-guide'
+  defaults:
+    _controller: '\Drupal\epg\Controller\CoverageController::report'
+    _title: 'Local radio guide: coverage'
+  requirements:
+    _permission: 'access site reports'
+  options:
+    _admin_route: TRUE

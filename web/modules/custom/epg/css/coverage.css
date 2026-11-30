@@ -1,0 +1,59 @@
+/**
+ * The coverage report (admin/reports/local-radio-guide).
+ */
+.epg-coverage__attention {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #d66a00;
+  background: #fff6ec;
+}
+.epg-coverage__attention--none {
+  border-left-color: #2a8a3e;
+  background: #eef8f0;
+}
+.epg-coverage__attention ul {
+  margin: 0.25rem 0 0;
+}
+.epg-coverage__run {
+  margin: 0 0 1rem;
+  color: #555;
+}
+.epg-coverage__level {
+  display: inline-block;
+  padding: 0.1em 0.5em;
+  border-radius: 4px;
+  font-size: 0.85em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.epg-coverage__level--ok {
+  background: #e3f3e6;
+  color: #1d6b2e;
+}
+.epg-coverage__level--warn {
+  background: #fdebd3;
+  color: #8a4b00;
+}
+.epg-coverage__level--fail {
+  background: #fbdcdc;
+  color: #9b1c1c;
+}
+.epg-coverage__level--none {
+  background: #eee;
+  color: #555;
+}
+.epg-coverage__note {
+  display: block;
+  margin-top: 0.2em;
+  font-size: 0.9em;
+  color: #444;
+}
+.epg-coverage__days {
+  font-variant-numeric: tabular-nums;
+}
+.epg-coverage__empty {
+  color: #9b1c1c;
+}
+.epg-coverage table td {
+  vertical-align: top;
+}
