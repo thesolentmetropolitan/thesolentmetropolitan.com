@@ -81,9 +81,9 @@
     </div>
   {% endif %}
 
-  {# The way to all collaborations, then the topics. #}
-  {% include '@customsolent/components/more-links.html.twig' with { links: [{ label: 'View all collaborations'|t, url: type_home_url }] } only %}
+  {# The topics, then the way to all collaborations below them. #}
   {% include '@customsolent/components/topics-list.html.twig' with { related_topic_chains: related_topic_chains|default([]) } only %}
+  {% include '@customsolent/components/more-links.html.twig' with { links: [{ label: 'View all collaborations'|t, url: type_home_url }] } only %}
 
   {{ collab_cache }}
 

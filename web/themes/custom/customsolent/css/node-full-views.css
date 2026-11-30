@@ -515,6 +515,19 @@
   margin: 0 0 0.15rem 0;
 }
 
+/* The venue under its map on an event page: the name and "(view on
+   Locations page, bigger map)" one link, so the words and the map read as
+   one; the address under it. */
+.slnt-node-full__where-row--map {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+}
+
+.slnt-node-full__venue-more {
+  font-weight: 400;
+  color: var(--text-mid, #444);
+}
+
 .slnt-node-full__venue-area {
   color: var(--text-mid, #666);
 }
@@ -681,20 +694,24 @@
   letter-spacing: 0.04em;
 }
 
-/* The kind on a line of its own close under the title (a station, a
-   programme, a series, a collaboration), so it is read with the name;
-   what follows (how to tune in, the dates) starts a little further down. */
-.slnt-node-full__kind-line {
-  margin: -0.15rem 0 0.9rem;
+/* The kind on a line of its own tight under the title (a station, a
+   programme, a series, a collaboration; an event's "EVENT: Workshop"
+   format line the same), so it is read with the name; what follows (how
+   to tune in, the dates) starts further down (Rob, 30 Nov 2026). */
+.slnt-node-full__kind-line,
+.slnt-format-line--full.slnt-format-line--kind {
+  margin: -0.3rem 0 1.1rem;
 }
 
 /* ── The ways on at the foot (components/more-links) ──
-   "View all series", "Local radio guide" then "Organisations": one a line,
-   the section headings' size with a caret, in the Explore orange since
-   every one leads into Explore (Rob, 30 Nov 2026), above the topics.
-   Doubled selectors beat `.layout-content a` (magenta). */
+   "View all events", "View all series", "Local radio guide" then
+   "Organisations": one a line, the section headings' size with a caret,
+   in the Explore orange since every one leads into Explore, BELOW the
+   topics (Rob, 30 Nov 2026: the topics are this page's own; the listing
+   is more general, so it comes after them). Doubled selectors beat
+   `.layout-content a` (magenta). */
 .slnt-node-full__more {
-  margin: 2.4rem 0 0;
+  margin: 0 0 1.6rem;
 }
 
 .layout-content .slnt-node-full__more-link,

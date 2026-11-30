@@ -269,16 +269,16 @@
     related_items_cache: related_items_cache|default([]),
   } only %}
 
-  {# A station's child organisations, at the foot, then the ways on: the
-     guide and the organisations listing (a station is one). #}
-  {% if station %}
-    {{ includes_block }}
-    {% include '@customsolent/components/more-links.html.twig' with { links: [{ label: 'Local radio guide'|t, url: station.guide_url }, { label: 'Organisations'|t, url: station.organisations_url }] } only %}
-  {% endif %}
+  {# A station's child organisations, at the foot. #}
+  {% if station %}{{ includes_block }}{% endif %}
 
   {# Every topic, primary first, each as its full chain: why the item
-     appears where it does. #}
+     appears where it does; then, for a station, the ways on below them:
+     the guide and the organisations listing (a station is one). #}
   {% include '@customsolent/components/topics-list.html.twig' with { related_topic_chains: related_topic_chains|default([]) } only %}
+  {% if station %}
+    {% include '@customsolent/components/more-links.html.twig' with { links: [{ label: 'Local radio guide'|t, url: station.guide_url }, { label: 'Organisations'|t, url: station.organisations_url }] } only %}
+  {% endif %}
 
   {# Collaborations this organisation is part of (reverse lookup). #}
   {% include '@customsolent/components/collaborations-block.html.twig' with {

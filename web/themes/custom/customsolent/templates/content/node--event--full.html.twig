@@ -157,10 +157,15 @@
 
     {# Location(s) — field_where (Location terms), after a map pin. Plain
        text: one venue on a line, or a list when the event runs at several
-       places at once. #}
+       places at once. When the venue is on the map, the row sits under the
+       map instead (where_under_map), each name a link that says where it
+       leads: "(view on Locations page, bigger map)" (Rob, 30 Nov 2026). #}
     {% set _where = content.field_where|render %}
+    {% set where_under_map = venue_pegs is not empty %}
+    {% set where_more = 'view on Locations page, bigger map'|t %}
+    {% set where_block %}
     {% if where_list is not empty %}
-      <div class="slnt-node-full__where-row">
+      <div class="slnt-node-full__where-row{% if where_under_map %} slnt-node-full__where-row--map{% endif %}">
         <span class="slnt-node-full__where-icon" aria-hidden="true">
           {# Phosphor map-pin — matches the cards. #}
           <svg viewBox="0 0 256 256" fill="currentColor"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>
@@ -168,16 +173,18 @@
         {% if where_list|length > 1 %}
           <ul class="slnt-node-full__where slnt-node-full__venues">
             {% for venue in where_list %}
-              <li>{% if venue.url %}<a class="slnt-node-full__venue-link" href="{{ venue.url }}">{{ venue.name }}</a>{% else %}{{ venue.name }}{% endif %}{% if venue.area %}<span class="slnt-node-full__venue-area">, {{ venue.area }}</span>{% endif %}
+              <li>{% if venue.url %}<a class="slnt-node-full__venue-link" href="{{ venue.url }}">{{ venue.name }}{% if where_under_map %} <span class="slnt-node-full__venue-more">({{ where_more }})</span>{% endif %}</a>{% else %}{{ venue.name }}{% endif %}{% if venue.area %}<span class="slnt-node-full__venue-area">, {{ venue.area }}</span>{% endif %}
                 {% include '@customsolent/components/venue-address.html.twig' with { place: venue } only %}</li>
             {% endfor %}
           </ul>
         {% else %}
-          <div class="slnt-node-full__where">{% if where_list[0].url %}<a class="slnt-node-full__venue-link" href="{{ where_list[0].url }}">{{ where_list[0].name }}</a>{% else %}{{ where_list[0].name }}{% endif %}
+          <div class="slnt-node-full__where">{% if where_list[0].url %}<a class="slnt-node-full__venue-link" href="{{ where_list[0].url }}">{{ where_list[0].name }}{% if where_under_map %} <span class="slnt-node-full__venue-more">({{ where_more }})</span>{% endif %}</a>{% else %}{{ where_list[0].name }}{% endif %}
             {% include '@customsolent/components/venue-address.html.twig' with { place: where_list[0] } only %}</div>
         {% endif %}
       </div>
     {% endif %}
+    {% endset %}
+    {% if not where_under_map %}{{ where_block }}{% endif %}
 
     {# Organiser(s) — the organisation(s) running it. A programme's station
        has been read with its date above. #}
@@ -197,6 +204,8 @@
         <div class="slnt-venue-map__canvas"></div>
         <script type="application/json" class="slnt-venue-map__data">{{ venue_pegs_json|raw }}</script>
       </div>
+      {# The venue, under its map, so the words and the map read as one. #}
+      {{ where_block }}
     </div>
   {% endif %}
   </div>
@@ -263,12 +272,16 @@
     </section>
   {% endif %}
 
-  {# A programme: the way to the guide, then every topic, primary first,
-     each as its full chain: why the item appears where it does. #}
-  {% if is_programme and guide_url %}
-    {% include '@customsolent/components/more-links.html.twig' with { links: [{ label: 'Local radio guide'|t, url: guide_url }] } only %}
-  {% endif %}
+  {# Every topic, primary first, each as its full chain: why the item
+     appears where it does; then, below them (a more general way on than
+     the topics, which are this event's), the listing: the guide for a
+     programme, all events otherwise. #}
   {% include '@customsolent/components/topics-list.html.twig' with { related_topic_chains: related_topic_chains|default([]) } only %}
+  {% if is_programme %}
+    {% if guide_url %}{% include '@customsolent/components/more-links.html.twig' with { links: [{ label: 'Local radio guide'|t, url: guide_url }] } only %}{% endif %}
+  {% elseif events_url %}
+    {% include '@customsolent/components/more-links.html.twig' with { links: [{ label: 'View all events'|t, url: events_url }] } only %}
+  {% endif %}
 
   {# What this event is related to, both ways (the Related field). #}
   {% include '@customsolent/components/see-also-block.html.twig' with {
