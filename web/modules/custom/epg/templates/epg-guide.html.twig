@@ -31,9 +31,10 @@
  * A station's gaps (nothing listed for a stretch of the day, or the whole
  * day) are drawn as filler blocks in the timeline and the columns, with a
  * note the script keeps in view as the day scrolls and a link to the next
- * programme listed. The note says what OUR listings hold, not what the
- * station is doing: a gap can be a sustaining service, or a schedule the
- * site has not read (Rob, 30 Nov 2026) (on this day, or a day to come: the link leads to the
+ * programme listed, and the station's Listen live link. The note says
+ * what the site HAS, not what the station is doing: a gap can be a
+ * sustaining service, or a schedule the site could not read (Rob's
+ * wording, 30 Nov 2026) (on this day, or a day to come: the link leads to the
  * guide for that day and rings its cell, as a programme page does); the
  * list view, where the times say it, leaves them out and says when a
  * station has nothing.
@@ -106,12 +107,12 @@
                   </li>
                 {% endfor %}
                 {% for g in station.gaps %}
-                  <li class="epg__gap{% if g.duration_min < 60 %} epg__gap--short{% endif %}{% if g.duration_min < 30 %} epg__gap--tiny{% endif %}" style="--s: {{ g.start_min }}; --d: {{ g.duration_min }};"><span class="epg__gap-text"><span class="epg__gap-main">{{ 'No programme in our listings at this time'|t }}</span><span class="epg__gap-sub">{{ 'The station may still be on air'|t }}</span>{% if g.next %}<span class="epg__gap-next">{{ 'Next'|t }}: <a class="epg__gap-next-link" href="{{ g.next.url }}">{{ g.next.title }}</a> <span class="epg__gap-next-when">{{ g.next.when }}</span></span>{% endif %}</span></li>
+                  <li class="epg__gap{% if g.duration_min < 60 %} epg__gap--short{% endif %}{% if g.duration_min < 30 %} epg__gap--tiny{% endif %}" style="--s: {{ g.start_min }}; --d: {{ g.duration_min }};"><span class="epg__gap-text"><span class="epg__gap-main">{{ 'No scheduled show info available to us at this time'|t }}</span>{% if station.stream %}<span class="epg__gap-live"><a class="epg__gap-live-link" href="{{ station.stream }}" target="_blank" rel="noopener noreferrer">{{ station.kind == 'tv' ? 'Watch live'|t : 'Listen live'|t }}<svg class="epg__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M228,104a12,12,0,0,1-24,0V69l-59.51,59.51a12,12,0,0,1-17-17L187,52H152a12,12,0,0,1,0-24h64a12,12,0,0,1,12,12Zm-44,24a12,12,0,0,0-12,12v64H52V84h64a12,12,0,0,0,0-24H48A20,20,0,0,0,28,80V208a20,20,0,0,0,20,20H176a20,20,0,0,0,20-20V140A12,12,0,0,0,184,128Z"/></svg><span class="visually-hidden"> ({{ 'opens in a new tab'|t }})</span></a></span>{% endif %}{% if g.next %}<span class="epg__gap-next">{{ 'Next'|t }}: <a class="epg__gap-next-link" href="{{ g.next.url }}">{{ g.next.title }}</a> <span class="epg__gap-next-when">{{ g.next.when }}</span></span>{% endif %}</span></li>
                 {% endfor %}
               </ol>
             {% endif %}
             {% if not station.programmes %}
-              <p class="epg__none">{{ 'No programmes in our listings for this day.'|t }}</p>
+              <p class="epg__none">{{ 'No scheduled show info available to us for this day.'|t }}</p>
             {% endif %}
           </section>
         {% endfor %}
