@@ -29,14 +29,8 @@
 <article{{ attributes.addClass(classes) }}{% if primary_topic_menu_path is defined and primary_topic_menu_path %} data-primary-topic-path="{{ primary_topic_menu_path }}"{% endif %}>
   <div class="slnt-article__header">
 
-    {# Topic trail kicker — clickable ancestor terms above the article title. #}
-    {% if topic_trail_ancestors is not empty %}
-      {% include '@customsolent/components/topic-trail.html.twig' with {
-        ancestors: topic_trail_ancestors,
-        current_label: null,
-        current_as_heading: false,
-      } only %}
-    {% endif %}
+    {# (The topic trail kicker stood above the title until 30 Nov 2026: it
+       repeated the navigation above and the topics at the foot.) #}
 
     {# Title #}
     <h1 class="slnt-article__title">{{ label }}</h1>
@@ -46,9 +40,10 @@
       <p class="slnt-article__standfirst">{{ content.field_standfirst }}</p>
     {% endif %}
 
-    {# Byline + date. Authors render as Person chips (compact view mode:
-       portrait thumb + name, linking to /people/…) when set. #}
+    {# "ARTICLE · By … · date". Authors render as Person chips (compact
+       view mode: portrait thumb + name, linking to /people/…) when set. #}
     <div class="slnt-article__byline">
+      {% include '@customsolent/components/kind-label.html.twig' with { label: 'Article'|t, icon: '', after: '·' } only %}
       {% if content.field_author|render|striptags|trim %}
         <span class="slnt-article__byline-label">{{ 'By'|t }}</span>
         {{ content.field_author }}

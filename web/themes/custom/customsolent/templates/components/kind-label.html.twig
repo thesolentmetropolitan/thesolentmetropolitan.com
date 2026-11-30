@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * What kind of page this is, under its title: "SERIES", "COLLABORATION",
+ * "RADIO STATION", "EVENT", "ARTICLE". Plain text, not a link (Rob, 30 Nov
+ * 2026: once a reader is on the page there are enough things to click; the
+ * way to the listing is a link at the foot, components/more-links). The
+ * kicker's voice (small capitals in the site blue), with the kind's icon
+ * where it has one.
+ *
+ * Variables:
+ *   - label: the kind, as words ("Radio station")
+ *   - icon:  'layers' (series), 'users' (collaboration), 'radio' (station),
+ *            or empty for none
+ *   - after: what follows on the line, ':' or '·' or empty
+ */
+#}
+<span class="slnt-node-full__kind">
+  {%- if icon == 'layers' -%}
+    <span class="slnt-node-full__kind-icon" aria-hidden="true">{# Feather "layers" (MIT), the series icon on cards. #}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg></span>
+  {%- elseif icon == 'users' -%}
+    <span class="slnt-node-full__kind-icon" aria-hidden="true">{# Feather "users" (MIT), the collaboration icon on cards. #}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+  {%- elseif icon == 'radio' -%}
+    <span class="slnt-node-full__kind-icon" aria-hidden="true">{# Phosphor radio. #}<svg viewBox="0 0 256 256" fill="currentColor"><path d="M216,76H77.17L201.46,38.26a12,12,0,1,0-6.92-23l-152,46A12,12,0,0,0,40,76H40A20,20,0,0,0,20,96V200a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V96A20,20,0,0,0,216,76Zm-4,120H44V100H212ZM88,120a32,32,0,1,0,32,32A32,32,0,0,0,88,120Zm0,40a8,8,0,1,1,8-8A8,8,0,0,1,88,160Zm56-24a12,12,0,0,1,12-12h24a12,12,0,0,1,0,24H156A12,12,0,0,1,144,136Zm0,40a12,12,0,0,1,12-12h24a12,12,0,0,1,0,24H156A12,12,0,0,1,144,176Z"/></svg></span>
+  {%- endif -%}
+  <span class="slnt-node-full__kind-text">{{ label }}{% if after == ':' %}:{% endif %}</span>
+  {%- if after == '·' %}<span class="slnt-node-full__kind-sep" aria-hidden="true"> · </span>{% endif -%}
+</span>

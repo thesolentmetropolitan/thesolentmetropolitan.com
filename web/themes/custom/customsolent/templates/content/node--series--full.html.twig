@@ -40,35 +40,20 @@
 <article{{ attributes.addClass(classes) }}{% if primary_topic_menu_path is defined and primary_topic_menu_path %} data-primary-topic-path="{{ primary_topic_menu_path }}"{% endif %}>
   <div class="slnt-node-full__header">
 
-    {# Kind-of-page kicker: "Series", linking back to /explore/series. (The
-       status badge sat beside it until 17 Nov 2026; it now prefixes the
-       dates below, which is what it is about.) #}
-    <div class="slnt-node-full__type-kicker">
-      <a href="{{ type_home_url }}" class="slnt-node-full__type-link">
-        <span class="slnt-node-full__type-icon" aria-hidden="true">
-          {# Feather "layers" (MIT) — the series icon on cards. #}
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
-        </span>
-        <span>{{ 'Series'|t }}<span class="visually-hidden">: {{ 'all series'|t }}</span></span>
-      </a>
-    </div>
-
-    {# Topic trail kicker — clickable, section-coloured ancestor terms. #}
-    {% if topic_trail_ancestors is not empty %}
-      {% include '@customsolent/components/topic-trail.html.twig' with {
-        ancestors: topic_trail_ancestors,
-        current_label: null,
-        current_as_heading: false,
-      } only %}
-    {% endif %}
+    {# (Until 30 Nov 2026 a "Series" kicker linking to /explore/series and
+       the topic trail stood above the title. "Series" now opens the dates
+       line below, plain; the way to all series is at the foot.) #}
 
     <h1 class="slnt-node-full__title">{{ label }}</h1>
 
     {# Format and setting, above the date range as on the cards (issue 485). #}
     {% include '@customsolent/components/format-line.html.twig' with { format_labels: format_labels, setting_label: setting_label, setting_key: setting_key, variant: 'full', show_indoor: true } only %}
 
-    {% if series_range or series_status_label %}
-      <div class="slnt-node-full__when slnt-series-full__dates">
+    {# "SERIES · [calendar] NOW ON 1 Dec – 24 Dec": the kind of page, then
+       its status and dates, on one line. #}
+    <div class="slnt-node-full__when slnt-series-full__dates">
+      {% include '@customsolent/components/kind-label.html.twig' with { label: 'Series'|t, icon: 'layers', after: (series_range or series_status_label) ? '·' : '' } only %}
+      {% if series_range or series_status_label %}
         <span class="slnt-series-full__icon" aria-hidden="true">
           <svg viewBox="0 0 256 256" fill="currentColor"><path d="M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52a12,12,0,0,0,24,0h72a12,12,0,0,0,24,0h16V76H52V52ZM52,204V100H204V204Zm92-76a16,16,0,1,1-16-16A16,16,0,0,1,144,128Zm48,0a16,16,0,1,1-16-16A16,16,0,0,1,192,128ZM96,176a16,16,0,1,1-16-16A16,16,0,0,1,96,176Zm48,0a16,16,0,1,1-16-16A16,16,0,0,1,144,176Zm48,0a16,16,0,1,1-16-16A16,16,0,0,1,192,176Z"/></svg>
         </span>
@@ -76,8 +61,8 @@
           {%- if series_status_label %}<span class="slnt-series-full__status slnt-series-full__status--{{ series_status }}">{{ series_status_label }}</span> {% endif -%}
           {{ series_range }}
         </span>
-      </div>
-    {% endif %}
+      {% endif %}
+    </div>
 
     {# Where — the series' home venue(s), when it has one (issue 435): the
        event page's line, each place a link to its page. #}
@@ -174,7 +159,8 @@
     </section>
   {% endif %}
 
-  {# Related topics, each as its full chain (the primary is the kicker). #}
+  {# The way to all series, then the topics. #}
+  {% include '@customsolent/components/more-links.html.twig' with { links: [{ label: 'View all series'|t, url: type_home_url }] } only %}
   {% include '@customsolent/components/topics-list.html.twig' with { related_topic_chains: related_topic_chains|default([]) } only %}
 
   {{ series_cache }}

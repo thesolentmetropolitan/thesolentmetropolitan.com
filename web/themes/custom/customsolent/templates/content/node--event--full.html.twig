@@ -62,9 +62,10 @@
        date below, where it is read with the date. #}
     {{ event_when_cache }}{{ where_cache }}
 
-        {# A programme (EPG) says what it is and links to the guide, as the
-       series page does; any other event gets the topic trail kicker,
-       clickable, section-coloured ancestor terms. #}
+        {# A programme (EPG) says what it is and links to the guide. Any
+       other event says what it is on the format line under the title
+       ("EVENT: Workshop · Online"); the topic trail that stood here until
+       30 Nov 2026 repeated the navigation and the topics at the foot. #}
     {% if is_programme %}
       <div class="slnt-node-full__type-kicker">
         <a href="{{ guide_url }}" class="slnt-node-full__type-link">
@@ -75,21 +76,16 @@
           <span>{{ 'Programme'|t }}<span class="visually-hidden">: {{ 'the local radio guide'|t }}</span></span>
         </a>
       </div>
-    {% elseif topic_trail_ancestors is not empty %}
-      {% include '@customsolent/components/topic-trail.html.twig' with {
-        ancestors: topic_trail_ancestors,
-        current_label: null,
-        current_as_heading: false,
-      } only %}
     {% endif %}
 
     {# Title #}
     <h1 class="slnt-node-full__title">{{ label }}</h1>
 
-    {# Format and setting, "Workshop · Online", above the date as on the cards (issue 485). #}
-    {# A programme's kicker already says what it is: no format line. #}
+    {# "EVENT: Workshop · Online": the kind of page, then the format and
+       setting, above the date as on the cards (issue 485). A programme's
+       kicker already says what it is: no format line. #}
     {% if not is_programme %}
-      {% include '@customsolent/components/format-line.html.twig' with { format_labels: format_labels, setting_label: setting_label, setting_key: setting_key, extra_labels: facet_labels|default([]), variant: 'full', show_indoor: true } only %}
+      {% include '@customsolent/components/format-line.html.twig' with { kind: 'Event'|t, format_labels: format_labels, setting_label: setting_label, setting_key: setting_key, extra_labels: facet_labels|default([]), variant: 'full', show_indoor: true } only %}
     {% endif %}
 
     {# A programme's station, read on from its date: " on Unity 101". #}

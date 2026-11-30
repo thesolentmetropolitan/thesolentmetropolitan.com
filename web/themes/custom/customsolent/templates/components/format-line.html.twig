@@ -13,13 +13,19 @@
  *                  series, full
  *   - show_indoor: print "Indoor" too (the page does; cards leave it out,
  *                  since most events are indoors and the word adds nothing)
+ *   - kind:        the kind of page, printed first with a colon ("EVENT:
+ *                  Workshop · Online"), so the line says what the page is
+ *                  now that no kicker does (Rob, 30 Nov 2026). With a
+ *                  kind the line is printed even when there is no format.
  */
 #}
 {% set _show_setting = setting_label and (show_indoor|default(false) or setting_key != 'indoor') %}
 {% set _extra = extra_labels|default([]) %}
-{% if format_labels is not empty or _show_setting or _extra is not empty %}
+{% set _kind = kind|default('') %}
+{% if format_labels is not empty or _show_setting or _extra is not empty or _kind %}
   <div class="slnt-format-line slnt-format-line--{{ variant|default('compact') }}">
-    <span class="visually-hidden">{{ 'Format'|t }}: </span>
+    {% if _kind %}<span class="slnt-format-line__kind">{{ _kind }}{% if format_labels is not empty or _show_setting or _extra is not empty %}:{% endif %}</span> {% endif %}
+    {% if format_labels is not empty or _show_setting %}<span class="visually-hidden">{{ 'Format'|t }}: </span>{% endif %}
     {%- for f in format_labels -%}
       <span class="slnt-format-line__format">{{ f }}</span>{% if not loop.last %}<span class="slnt-format-line__sep" aria-hidden="true"> · </span>{% endif %}
     {%- endfor -%}

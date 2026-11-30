@@ -29,27 +29,14 @@
 <article{{ attributes.addClass(classes) }}{% if primary_topic_menu_path is defined and primary_topic_menu_path %} data-primary-topic-path="{{ primary_topic_menu_path }}"{% endif %}>
   <div class="slnt-node-full__header">
 
-    {# Kind-of-page kicker: "Collaboration", linking back to
-       /explore/collaborations. #}
-    <div class="slnt-node-full__type-kicker">
-      <a href="{{ type_home_url }}" class="slnt-node-full__type-link">
-        <span class="slnt-node-full__type-icon" aria-hidden="true">
-          {# Feather "users" (MIT) — the collaboration icon on cards. #}
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        </span>
-        <span>{{ 'Collaboration'|t }}<span class="visually-hidden">: {{ 'all collaborations'|t }}</span></span>
-      </a>
-    </div>
-
-    {% if topic_trail_ancestors is not empty %}
-      {% include '@customsolent/components/topic-trail.html.twig' with {
-        ancestors: topic_trail_ancestors,
-        current_label: null,
-        current_as_heading: false,
-      } only %}
-    {% endif %}
+    {# (Until 30 Nov 2026 a "Collaboration" kicker linking to the listing
+       and the topic trail stood above the title. The kind now sits under
+       the title, plain; the way to all collaborations is at the foot.) #}
 
     <h1 class="slnt-node-full__title">{{ label }}</h1>
+    <div class="slnt-collab-full__kind">
+      {% include '@customsolent/components/kind-label.html.twig' with { label: 'Collaboration'|t, icon: 'users', after: '' } only %}
+    </div>
 
   </div>
 
@@ -94,7 +81,8 @@
     </div>
   {% endif %}
 
-  {# Related topics, each as its full chain (the primary is the kicker). #}
+  {# The way to all collaborations, then the topics. #}
+  {% include '@customsolent/components/more-links.html.twig' with { links: [{ label: 'View all collaborations'|t, url: type_home_url }] } only %}
   {% include '@customsolent/components/topics-list.html.twig' with { related_topic_chains: related_topic_chains|default([]) } only %}
 
   {{ collab_cache }}

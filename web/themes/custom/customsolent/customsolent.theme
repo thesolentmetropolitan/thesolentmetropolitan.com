@@ -284,6 +284,7 @@ function customsolent_preprocess_node(array &$variables): void {
         // The guide with this station's row ringed (the script reads the
         // fragment, as it does a programme's #epg-p-…).
         'find_url' => \Drupal\Core\Url::fromRoute('epg.guide', [], ['fragment' => 'epg-s-' . $node->id()])->toString(),
+        'organisations_url' => \Drupal\Core\Url::fromUserInput('/explore/organisations')->toString(),
         'day_label' => $today->format('l'),
       ];
       usort($variables['node_links'], fn(array $a, array $b) => ($a['kind'] === 'web') <=> ($b['kind'] === 'web'));

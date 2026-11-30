@@ -474,8 +474,8 @@
   color: var(--text-mid, #555);
 }
 
-/* How to tune in to a station, under its name: "Listen on 95 FM, online"
-   (EPG; the kicker above the name says what the station is). */
+/* A station under its name: "RADIO STATION · Listen on 95 FM, online"
+   (EPG). */
 .slnt-node-full__station {
   font-family: 'Atkinson Hyperlegible Next', sans-serif;
   font-size: 1rem;
@@ -655,6 +655,96 @@
   background: #9a3c06;
   border-color: #9a3c06;
   color: #fff;
+}
+
+/* ── The kind of page, under its title (components/kind-label) ──
+   "SERIES", "COLLABORATION", "RADIO STATION", "ARTICLE": the kicker's
+   capitals in the site blue, with the kind's icon, but plain text (Rob,
+   30 Nov 2026: fewer things to click at the top; the listing is reached
+   from the foot). */
+.slnt-node-full__kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-family: 'Atkinson Hyperlegible Next', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--solent-blue, #2c4f6e);
+}
+
+.slnt-node-full__kind-icon {
+  display: inline-flex;
+}
+
+.slnt-node-full__kind-icon svg {
+  display: block;
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.slnt-node-full__kind-sep {
+  font-weight: 400;
+  color: var(--text-mid, #444);
+}
+
+/* "EVENT:" opening the format line. */
+.slnt-format-line__kind {
+  color: var(--solent-blue, #2c4f6e);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+/* The kind on a station's line, before "Listen on …", and under a
+   collaboration's title. */
+.slnt-node-full__station .slnt-node-full__kind {
+  vertical-align: 0.05em;
+}
+
+.slnt-collab-full__kind {
+  margin: 0 0 0.6rem;
+}
+
+/* ── The ways on at the foot (components/more-links) ──
+   "View all series", "Local radio guide" then "Organisations": one a line,
+   the section headings' voice with a caret, above the topics. Doubled
+   selectors beat `.layout-content a` (magenta). */
+.slnt-node-full__more {
+  margin: 2.4rem 0 0;
+}
+
+.layout-content .slnt-node-full__more-link,
+.slnt-node-full__more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  font-family: 'Atkinson Hyperlegible Next', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--solent-blue, #2c4f6e);
+  text-decoration: none;
+  margin: 0 0 0.5rem;
+}
+
+.slnt-node-full__more-link + .slnt-node-full__more-link {
+  display: flex;
+}
+
+.layout-content .slnt-node-full__more-link:hover,
+.layout-content .slnt-node-full__more-link:focus-visible,
+.slnt-node-full__more-link:hover,
+.slnt-node-full__more-link:focus-visible {
+  color: var(--solent-blue, #2c4f6e);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+.slnt-node-full__more-link svg {
+  width: 0.75em;
+  height: 0.75em;
+  flex-shrink: 0;
 }
 
 /* "See also" (the Related field, both ways): a section of its own,
