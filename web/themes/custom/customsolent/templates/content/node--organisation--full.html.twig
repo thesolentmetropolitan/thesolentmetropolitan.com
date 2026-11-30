@@ -56,7 +56,14 @@
     {# A station: what it is, close under its name (a name like Express FM
        does not say it), then on its own line how to tune in, "Listen on
        95 FM, online", the word "online" the link to the stream, in a new
-       tab (EPG). No format line: the kind says it. #}
+       tab (EPG). No format line: the kind says it. Any other organisation
+       says "Organisation" there, with the people icon the cards use for
+       an organiser. #}
+    {% if not station %}
+      <div class="slnt-node-full__kind-line">
+        {% include '@customsolent/components/kind-label.html.twig' with { label: 'Organisation'|t, icon: 'users', after: '' } only %}
+      </div>
+    {% endif %}
     {% if station %}
         <div class="slnt-node-full__kind-line">
           {% include '@customsolent/components/kind-label.html.twig' with { label: station.kind_label, icon: 'radio', after: '' } only %}
