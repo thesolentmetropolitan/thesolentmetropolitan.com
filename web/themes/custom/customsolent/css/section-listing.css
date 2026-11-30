@@ -310,15 +310,21 @@
     border-radius: 16px 16px 0 0;
     z-index: 101;
     transform: translateY(100%);
-    /* Closed, the sheet is invisible as well as slid off the bottom: no
-       sheet can show for an instant as a page loads (Rob saw one slide
-       away on switching Grid / Map, 30 Nov 2026), and its links are out
-       of the tab order. The visibility change waits for the slide down
-       to end, and happens at once on opening. */
+    /* Closed, the sheet is invisible as well as slid off the bottom, and
+       its links are out of the tab order. */
     visibility: hidden;
-    transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 0.35s;
     max-height: 85vh;
     box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+  }
+  /* The slide is only there once a sheet has been opened (the script
+     marks the sheets on the first opening): a sheet that has never been
+     opened has no transition, so nothing can slide away as a page loads,
+     whatever the browser's first styling of it was (Rob saw a sheet
+     slide down on switching Grid / Map, 30 Nov 2026). The visibility
+     change waits for the slide down to end, and happens at once on
+     opening. */
+  .slnt-filter-panel.is-armed {
+    transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 0.35s;
   }
   .slnt-filter-panel.is-open {
     transform: translateY(0);

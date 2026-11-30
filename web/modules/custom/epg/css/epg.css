@@ -605,8 +605,10 @@
 }
 
 /* A short programme (under half an hour) in the timeline: hovering or
-   focusing it pops the whole block out over its neighbours, as in the
-   columns, so its cut words can be read. */
+   focusing it pops the whole cell out over its neighbours, as in the
+   columns, so its cut words can be read. The cell, not the link: the
+   cell holds On now and the live link too, and they pop out with the
+   words (Rob, 30 Nov 2026: hovered, a live short programme lost them). */
 .epg[data-view="timeline"] .epg__programme--short {
   position: relative;
 }
@@ -617,10 +619,16 @@
   z-index: 4;
 }
 
-.epg[data-view="timeline"] .epg__programme--short:hover .epg__programme-link,
-.epg[data-view="timeline"] .epg__programme--short:focus-within .epg__programme-link {
-  /* Over the cell it belongs to: anchored at the cell's own top left
-     corner, at least as wide as the cell, growing rightwards over the
+.epg[data-view="timeline"] .epg__programme--short .epg__cell {
+  /* The short cell's words are not sticky (nothing to keep in view in a
+     cell this narrow), so the popped-out cell anchors to its block. */
+  position: static;
+}
+
+.epg[data-view="timeline"] .epg__programme--short:hover .epg__cell,
+.epg[data-view="timeline"] .epg__programme--short:focus-within .epg__cell {
+  /* Over the block it belongs to: anchored at the block's own top left
+     corner, at least as wide as the block, growing rightwards over the
      neighbours. */
   position: absolute;
   top: 0;
@@ -628,17 +636,9 @@
   width: max-content;
   min-width: 100%;
   max-width: 18rem;
-  padding: 0.35rem 0.5rem;
-  box-sizing: border-box;
   background: var(--solent-blue-pale, #e8eef3);
   border-radius: 0.35rem;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-}
-
-.epg[data-view="timeline"] .epg__programme--short .epg__cell {
-  /* The short cell's words are not sticky (nothing to keep in view in a
-     cell this narrow), so the popped-out link anchors to the cell. */
-  position: static;
 }
 
 .epg[data-view="timeline"] .epg__programme--short:hover .epg__title,
@@ -954,21 +954,26 @@
   z-index: 4;
 }
 
-.epg[data-view="vertical"] .epg__programme--short:hover .epg__programme-link,
-.epg[data-view="vertical"] .epg__programme--short:focus-within .epg__programme-link {
-  /* Over the cell it belongs to: anchored at the cell's own top left
-     corner, as wide as the cell, growing downwards over the neighbours. */
-  display: block;
+.epg[data-view="vertical"] .epg__programme--short:hover .epg__cell,
+.epg[data-view="vertical"] .epg__programme--short:focus-within .epg__cell {
+  /* Over the block it belongs to: anchored at the block's own top left
+     corner, as wide as the block, growing downwards over the neighbours.
+     The cell, not the link, so On now and the live link pop out too. */
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  margin: 0;
-  font-size: inherit;
   padding: 0.35rem 0.5rem;
   background: var(--solent-blue-pale, #e8eef3);
   border-radius: 0.35rem;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.epg[data-view="vertical"] .epg__programme--short:hover .epg__programme-link,
+.epg[data-view="vertical"] .epg__programme--short:focus-within .epg__programme-link {
+  display: block;
+  margin: 0;
+  font-size: inherit;
 }
 
 .epg[data-view="vertical"] .epg__programme--short:hover .epg__title,
@@ -984,6 +989,11 @@
 .epg[data-view="vertical"] .epg__programme--short:focus-within .epg__topics,
 .epg[data-view="vertical"] .epg__programme--short:focus-within .epg__note {
   display: block;
+}
+
+.epg[data-view="vertical"] .epg__programme--short:hover .epg__now-bar,
+.epg[data-view="vertical"] .epg__programme--short:focus-within .epg__now-bar {
+  display: flex;
 }
 
 .epg[data-view="vertical"] .epg__programme--short:hover .epg__programme-link::after,
