@@ -59,18 +59,23 @@
     {# Title — organisation name. #}
         <h1 class="slnt-node-full__title">{{ label }}</h1>
 
-    {# A station: what it is and how to tune in on one line, "RADIO STATION
-       · Listen on 95 FM, online", the word "online" the link to the
-       stream, in a new tab (EPG). No format line: the kind says it. #}
+    {# A station: what it is, close under its name (a name like Express FM
+       does not say it), then on its own line how to tune in, "Listen on
+       95 FM, online", the word "online" the link to the stream, in a new
+       tab (EPG). No format line: the kind says it. #}
     {% if station %}
+        <div class="slnt-node-full__kind-line">
+          {% include '@customsolent/components/kind-label.html.twig' with { label: station.kind_label, icon: 'radio', after: '' } only %}
+        </div>
+        {% if station.tune_in %}
         <div class="slnt-node-full__station">
-          {% include '@customsolent/components/kind-label.html.twig' with { label: station.kind_label, icon: 'radio', after: station.tune_in ? '·' : '' } only %}
           {%- if station.tune_in_parts[1] and station.live_url -%}
             {{ station.tune_in_parts[0] }}<a class="slnt-node-full__station-online" href="{{ station.live_url }}" target="_blank" rel="noopener noreferrer">{{ station.tune_in_parts[1] }}<svg class="slnt-node-full__cta-icon slnt-node-full__cta-icon--external" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M228,104a12,12,0,0,1-24,0V69l-59.51,59.51a12,12,0,0,1-17-17L187,52H152a12,12,0,0,1,0-24h64a12,12,0,0,1,12,12Zm-44,24a12,12,0,0,0-12,12v64H52V84h64a12,12,0,0,0,0-24H48A20,20,0,0,0,28,80V208a20,20,0,0,0,20,20H176a20,20,0,0,0,20-20V140A12,12,0,0,0,184,128Z"/></svg><span class="visually-hidden"> ({{ 'opens in a new tab'|t }})</span></a>{{ station.tune_in_parts[2] }}
           {%- else -%}
             {{ station.tune_in }}
           {%- endif -%}
         </div>
+        {% endif %}
     {% else %}
       {# What it puts on, when that is the point of it (issue 485). #}
       {% include '@customsolent/components/format-line.html.twig' with { format_labels: format_labels, setting_label: setting_label, setting_key: setting_key, variant: 'full' } only %}

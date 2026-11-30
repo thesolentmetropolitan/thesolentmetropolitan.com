@@ -62,24 +62,20 @@
        date below, where it is read with the date. #}
     {{ event_when_cache }}{{ where_cache }}
 
-        {# A programme (EPG) says what it is and links to the guide. Any
-       other event says what it is on the format line under the title
-       ("EVENT: Workshop · Online"); the topic trail that stood here until
-       30 Nov 2026 repeated the navigation and the topics at the foot. #}
-    {% if is_programme %}
-      <div class="slnt-node-full__type-kicker">
-        <a href="{{ guide_url }}" class="slnt-node-full__type-link">
-          <span class="slnt-node-full__type-icon" aria-hidden="true">
-            {# Phosphor radio. #}
-            <svg viewBox="0 0 256 256" fill="currentColor"><path d="M216,76H77.17L201.46,38.26a12,12,0,1,0-6.92-23l-152,46A12,12,0,0,0,40,76H40A20,20,0,0,0,20,96V200a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V96A20,20,0,0,0,216,76Zm-4,120H44V100H212ZM88,120a32,32,0,1,0,32,32A32,32,0,0,0,88,120Zm0,40a8,8,0,1,1,8-8A8,8,0,0,1,88,160Zm56-24a12,12,0,0,1,12-12h24a12,12,0,0,1,0,24H156A12,12,0,0,1,144,136Zm0,40a12,12,0,0,1,12-12h24a12,12,0,0,1,0,24H156A12,12,0,0,1,144,176Z"/></svg>
-          </span>
-          <span>{{ 'Programme'|t }}<span class="visually-hidden">: {{ 'the local radio guide'|t }}</span></span>
-        </a>
-      </div>
-    {% endif %}
+        {# (Until 30 Nov 2026 a topic trail stood here, and on a programme a
+       "Programme" kicker linking to the guide: both repeated the
+       navigation and the topics at the foot. The kind of page is now said
+       under the title, plain, and the guide is reached from the foot.) #}
 
     {# Title #}
     <h1 class="slnt-node-full__title">{{ label }}</h1>
+
+    {# A programme (EPG) says what it is close under its title. #}
+    {% if is_programme %}
+      <div class="slnt-node-full__kind-line">
+        {% include '@customsolent/components/kind-label.html.twig' with { label: 'Programme'|t, icon: 'radio', after: '' } only %}
+      </div>
+    {% endif %}
 
     {# "EVENT: Workshop · Online": the kind of page, then the format and
        setting, above the date as on the cards (issue 485). A programme's
@@ -267,8 +263,11 @@
     </section>
   {% endif %}
 
-  {# Every topic, primary first, each as its full chain: why the item
-     appears where it does. #}
+  {# A programme: the way to the guide, then every topic, primary first,
+     each as its full chain: why the item appears where it does. #}
+  {% if is_programme and guide_url %}
+    {% include '@customsolent/components/more-links.html.twig' with { links: [{ label: 'Local radio guide'|t, url: guide_url }] } only %}
+  {% endif %}
   {% include '@customsolent/components/topics-list.html.twig' with { related_topic_chains: related_topic_chains|default([]) } only %}
 
   {# What this event is related to, both ways (the Related field). #}

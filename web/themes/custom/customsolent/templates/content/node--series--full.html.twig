@@ -46,14 +46,17 @@
 
     <h1 class="slnt-node-full__title">{{ label }}</h1>
 
+    {# "SERIES", close under the title. #}
+    <div class="slnt-node-full__kind-line">
+      {% include '@customsolent/components/kind-label.html.twig' with { label: 'Series'|t, icon: 'layers', after: '' } only %}
+    </div>
+
     {# Format and setting, above the date range as on the cards (issue 485). #}
     {% include '@customsolent/components/format-line.html.twig' with { format_labels: format_labels, setting_label: setting_label, setting_key: setting_key, variant: 'full', show_indoor: true } only %}
 
-    {# "SERIES · [calendar] NOW ON 1 Dec – 24 Dec": the kind of page, then
-       its status and dates, on one line. #}
-    <div class="slnt-node-full__when slnt-series-full__dates">
-      {% include '@customsolent/components/kind-label.html.twig' with { label: 'Series'|t, icon: 'layers', after: (series_range or series_status_label) ? '·' : '' } only %}
-      {% if series_range or series_status_label %}
+    {# "[calendar] NOW ON 1 Dec – 24 Dec": the status and dates. #}
+    {% if series_range or series_status_label %}
+      <div class="slnt-node-full__when slnt-series-full__dates">
         <span class="slnt-series-full__icon" aria-hidden="true">
           <svg viewBox="0 0 256 256" fill="currentColor"><path d="M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52a12,12,0,0,0,24,0h72a12,12,0,0,0,24,0h16V76H52V52ZM52,204V100H204V204Zm92-76a16,16,0,1,1-16-16A16,16,0,0,1,144,128Zm48,0a16,16,0,1,1-16-16A16,16,0,0,1,192,128ZM96,176a16,16,0,1,1-16-16A16,16,0,0,1,96,176Zm48,0a16,16,0,1,1-16-16A16,16,0,0,1,144,176Zm48,0a16,16,0,1,1-16-16A16,16,0,0,1,192,176Z"/></svg>
         </span>
@@ -61,8 +64,8 @@
           {%- if series_status_label %}<span class="slnt-series-full__status slnt-series-full__status--{{ series_status }}">{{ series_status_label }}</span> {% endif -%}
           {{ series_range }}
         </span>
-      {% endif %}
-    </div>
+      </div>
+    {% endif %}
 
     {# Where — the series' home venue(s), when it has one (issue 435): the
        event page's line, each place a link to its page. #}
