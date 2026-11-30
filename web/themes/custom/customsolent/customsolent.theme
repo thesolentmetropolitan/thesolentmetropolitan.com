@@ -1208,10 +1208,12 @@ function _customsolent_station_tune_in(array $info): string {
     return '';
   }
   $verb = ($info['kind'] ?? 'radio') === 'tv' ? t('Watch') : t('Listen');
+  // Plain text: the template escapes it once. (t() escapes its
+  // placeholders, so an "&" in the line came out as "&amp;amp;".)
   if (preg_match('/^(\d|DAB|Freeview)/i', $line)) {
-    return (string) t('@verb on @line', ['@verb' => $verb, '@line' => $line]);
+    return \Drupal\Component\Render\PlainTextOutput::renderFromHtml((string) t('@verb on @line', ['@verb' => $verb, '@line' => $line]));
   }
-  return (string) t('@verb @line', ['@verb' => $verb, '@line' => mb_strtolower(mb_substr($line, 0, 1)) . mb_substr($line, 1)]);
+  return \Drupal\Component\Render\PlainTextOutput::renderFromHtml((string) t('@verb @line', ['@verb' => $verb, '@line' => mb_strtolower(mb_substr($line, 0, 1)) . mb_substr($line, 1)]));
 }
 
 /**

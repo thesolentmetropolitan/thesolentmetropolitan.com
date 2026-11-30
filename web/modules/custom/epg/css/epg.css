@@ -596,7 +596,7 @@
   padding: 0.2rem 0.4rem;
 }
 
-.epg[data-view="vertical"] .epg__gap--short .epg__gap-sub,
+.epg[data-view="vertical"] .epg__gap--short .epg__gap-live,
 .epg[data-view="vertical"] .epg__gap--tiny .epg__gap-main {
   display: none;
 }
@@ -625,13 +625,30 @@
   display: block;
 }
 
-.epg__gap-sub {
+.epg__gap-live {
   display: block;
-  margin-top: 0.2rem;
-  font-size: 0.65rem;
+  margin-top: 0.35rem;
+}
+
+.epg__gap-live-link,
+.epg__gap .epg__gap-live-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  color: var(--explore, #e07a00);
+}
+
+.epg__gap .epg__gap-live-link:hover,
+.epg__gap .epg__gap-live-link:focus-visible {
+  color: var(--solent-blue, #2c4f6e);
+}
+
+.epg__ext {
+  width: 0.85em;
+  height: 0.85em;
+  flex: none;
 }
 
 /* What follows the gap: the next programme listed, a link to its cell in
@@ -642,13 +659,14 @@
   margin-top: 0.35rem;
 }
 
-.epg__gap-next-link {
+.epg__gap-next-link,
+.epg__gap .epg__gap-next-link {
   font-weight: 700;
   color: var(--solent-blue, #2c4f6e);
 }
 
-.epg__gap-next-link:hover,
-.epg__gap-next-link:focus-visible {
+.epg__gap .epg__gap-next-link:hover,
+.epg__gap .epg__gap-next-link:focus-visible {
   color: var(--explore, #e07a00);
 }
 
