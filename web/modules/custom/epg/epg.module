@@ -168,6 +168,11 @@ function epg_views_query_alter(ViewExecutable $view, QueryPluginBase $query): vo
  */
 function epg_theme(): array {
   return [
+    // A station's card in the On air now row (the theme's paragraph
+    // preprocess builds the row with the Swiper formatter module).
+    'epg_station_card' => [
+      'variables' => ['station' => NULL, 'programme' => NULL, 'next' => NULL],
+    ],
     'epg_guide' => [
       'variables' => [
         // A render array printed above the guide (a site's banner for the
@@ -680,19 +685,52 @@ function epg_on_air(): array {
   $now = \Drupal::time()->getRequestTime();
   $schedule = epg_schedule(epg_today($tz));
   $items = [];
+  $stations = [];
   $next = $schedule['window_end'];
   foreach ($schedule['stations'] as $station) {
+    $on = NULL;
+    $coming = NULL;
     foreach ($station['programmes'] as $p) {
       if ($p['start'] <= $now && $now < $p['end']) {
         $items[] = ['station' => $station, 'programme' => $p];
+        $on = $on ?? $p;
         $next = min($next, $p['end']);
       }
       elseif ($p['start'] > $now) {
         $next = min($next, $p['start']);
+        if ($coming === NULL || $p['start'] < $coming['start']) {
+          $coming = $p;
+        }
       }
     }
+    // Every station, for the row of cards: what is on, or what is next
+    // today when nothing is listed now.
+    $stations[] = ['station' => $station, 'programme' => $on, 'next' => $coming];
   }
-  return ['items' => $items, 'next' => $next, 'tags' => $schedule['tags']];
+  usort($stations, static fn(array $a, array $b) => strnatcasecmp($a['station']['label'], $b['station']['label']));
+  return ['items' => $items, 'stations' => $stations, 'next' => $next, 'tags' => $schedule['tags']];
+}
+
+/**
+ * Implements hook_swiper_formatter_settings_alter().
+ *
+ * The row of station cards (On air now): a trackpad's sideways scroll
+ * moves the row but a scroll down the page is left alone, and the arrows
+ * say what they do.
+ */
+function epg_swiper_formatter_settings_alter(string $id, array &$settings, array $output): void {
+  if ($id !== 'on-air-stations') {
+    return;
+  }
+  if (!empty($settings['mousewheel'])) {
+    $settings['mousewheel'] = ['forceToAxis' => TRUE];
+  }
+  $settings['a11y'] = [
+    'enabled' => TRUE,
+    'containerMessage' => (string) t('Local radio stations'),
+    'prevSlideMessage' => (string) t('Earlier stations'),
+    'nextSlideMessage' => (string) t('More stations'),
+  ];
 }
 
 /**

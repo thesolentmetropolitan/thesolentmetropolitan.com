@@ -1,5 +1,8 @@
-/* On air now (EPG): a row of small cards, one per station with a
-   programme on at this moment, and the way to the guide. */
+/* On air now (EPG): every station as a card in one swipeable row, made
+   by the Swiper formatter module ("Stations row": a card and a half on a
+   phone, two and a half from 800px, four from 1000px, arrows from 800px),
+   on the off-white band, each card white with the blue top line of the
+   event cards; beside the heading the way to the guide. */
 .slnt-on-air {
   max-width: var(--container-max, 1200px);
   margin: 0 auto 2rem;
@@ -15,6 +18,10 @@
   margin: 0 0 0.8rem;
 }
 
+.slnt-on-air__more {
+  margin: 0.8rem 0 0;
+}
+
 .slnt-on-air__heading-dot {
   display: inline-block;
   width: 0.55em;
@@ -25,64 +32,228 @@
   vertical-align: 0.1em;
 }
 
-.slnt-on-air__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-  gap: 0.75rem;
-}
-
-.slnt-on-air__item {
-  background: var(--warm-grey, #f5f3f0);
-  border-radius: 0.5rem;
-  padding: 0.75rem 0.9rem;
-}
-
-.slnt-on-air__station {
-  display: block;
-  font-size: 0.8rem;
+/* "View the Local radio guide ›": into Explore, so the Explore orange.
+   Doubled selectors beat `.layout-content a` (magenta). */
+.layout-content .slnt-on-air__guide,
+.slnt-on-air__guide {
+  font-family: 'Atkinson Hyperlegible Next', sans-serif;
+  font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-mid, #555);
-}
-
-.slnt-on-air__programme {
-  display: block;
-  font-weight: 700;
-  margin: 0.15rem 0;
-}
-
-.slnt-on-air__times,
-.slnt-on-air__topics {
-  display: block;
-  font-size: 0.8rem;
-  color: var(--text-mid, #555);
-}
-
-.slnt-on-air__live {
-  display: inline-block;
-  margin-top: 0.35rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--explore, #e07a00);
-}
-
-.layout-content .slnt-on-air a,
-.layout-content .slnt-on-air a:hover {
+  color: var(--explore, #BC4A08);
   text-decoration: none;
 }
 
-.slnt-on-air__programme a:hover,
-.slnt-on-air__programme a:focus-visible {
-  color: var(--explore, #e07a00);
+.layout-content .slnt-on-air__guide:hover,
+.layout-content .slnt-on-air__guide:focus-visible,
+.slnt-on-air__guide:hover,
+.slnt-on-air__guide:focus-visible {
+  color: var(--explore, #BC4A08);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
 }
 
-.slnt-on-air__more,
+.slnt-on-air__guide svg {
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 0.15em;
+  vertical-align: -0.05em;
+}
+
+/* The row (the theme's swiper-formatter--stations.html.twig): the clipped
+   container with the cards, and from 800px the arrows either side of it
+   in the row's margins (Swiper positions them against the nearest
+   positioned ancestor, the row). On a phone there are no arrows: a card
+   and a half shows and the row swipes. */
+.slnt-on-air__row {
+  position: relative;
+}
+
+.slnt-on-air .swiper-container {
+  margin: 0;
+}
+
+@media (min-width: 800px) {
+  .slnt-on-air__row {
+    padding: 0 2.75rem;
+  }
+
+  .slnt-on-air__row > .swiper-button-prev {
+    left: 0;
+  }
+
+  .slnt-on-air__row > .swiper-button-next {
+    right: 0;
+  }
+}
+
+/* No arrows on a phone (the row swipes). They stay in the markup at every
+   width, and Swiper keeps marking them disabled at either end of the row,
+   which is what the shaded edges below read. */
+@media (max-width: 799px) {
+  .slnt-on-air__row > .swiper-button-prev,
+  .slnt-on-air__row > .swiper-button-next {
+    display: none;
+  }
+}
+
+/* The shaded edges, as the guide has them: a grey fade on the side there
+   is more beyond, over the cards' edge. Shown while that side's arrow is
+   not disabled (Swiper disables the arrow at the start and the end); the
+   fade is a sibling of the arrows, so :has() on the row does it with no
+   script. */
+.slnt-on-air__row::before,
+.slnt-on-air__row::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.5rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms;
+  z-index: 2;
+}
+
+.slnt-on-air__row::before {
+  left: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.slnt-on-air__row::after {
+  right: 0;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+@media (min-width: 800px) {
+  .slnt-on-air__row::before {
+    left: 2.75rem;
+  }
+
+  .slnt-on-air__row::after {
+    right: 2.75rem;
+  }
+}
+
+.slnt-on-air__row:has(> .swiper-button-prev:not(.swiper-button-disabled, .swiper-button-lock))::before,
+.slnt-on-air__row:has(> .swiper-button-next:not(.swiper-button-disabled, .swiper-button-lock))::after {
+  opacity: 1;
+}
+
+/* The arrows above the fades. */
+.slnt-on-air__row > .swiper-button-prev,
+.slnt-on-air__row > .swiper-button-next {
+  z-index: 3;
+}
+
+/* The arrows: the site blue, a little smaller than Swiper's 44px. */
+.slnt-on-air__row > .swiper-button-prev,
+.slnt-on-air__row > .swiper-button-next {
+  --swiper-navigation-size: 2rem;
+  color: var(--solent-blue, #2c4f6e);
+}
+
+.slnt-on-air__row > .swiper-button-prev:focus-visible,
+.slnt-on-air__row > .swiper-button-next:focus-visible {
+  outline: 3px solid var(--explore, #BC4A08);
+  outline-offset: 2px;
+}
+
+/* Cards the same height across the row. */
+.slnt-on-air .swiper-slide {
+  height: auto;
+  display: flex;
+}
+
+.slnt-station-card {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-top: 1px solid var(--solent-blue, #2c4f6e);
+  padding: 0.7rem 0.8rem 0.8rem;
+  box-sizing: border-box;
+}
+
+.slnt-station-card__name {
+  font-family: 'Atkinson Hyperlegible Next', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.slnt-station-card__frequency {
+  font-size: 0.8rem;
+  color: var(--text-mid, #555);
+  margin: 0.1rem 0 0.6rem;
+}
+
+.slnt-station-card__programme {
+  font-weight: 700;
+  margin: 0;
+}
+
+.slnt-station-card__on,
+.slnt-station-card__next {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--magenta, #c5007a);
+  margin-right: 0.2em;
+}
+
+.slnt-station-card__next {
+  color: var(--text-mid, #555);
+}
+
+.slnt-station-card__times,
+.slnt-station-card__topics,
+.slnt-station-card__none {
+  font-size: 0.8rem;
+  color: var(--text-mid, #555);
+  margin: 0.1rem 0 0;
+}
+
+.slnt-station-card__topics {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--solent-blue, #2c4f6e);
+}
+
+/* Listen live at the foot of every card, the same blue as the buttons. */
+.slnt-station-card__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  margin-top: auto;
+  padding-top: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--solent-blue, #2c4f6e);
+}
+
+.slnt-station-card__ext {
+  width: 0.8em;
+  height: 0.8em;
+}
+
+.layout-content .slnt-on-air .slnt-station-card a,
+.slnt-on-air .slnt-station-card a {
+  text-decoration: none;
+}
+
+.layout-content .slnt-on-air .slnt-station-card a:hover,
+.layout-content .slnt-on-air .slnt-station-card a:focus-visible,
+.slnt-on-air .slnt-station-card a:hover,
+.slnt-on-air .slnt-station-card a:focus-visible {
+  color: var(--explore, #BC4A08);
+  text-decoration: underline;
+}
+
 .slnt-on-air__none {
-  margin: 0.75rem 0 0;
-  font-size: 0.9rem;
   color: var(--text-mid, #555);
 }

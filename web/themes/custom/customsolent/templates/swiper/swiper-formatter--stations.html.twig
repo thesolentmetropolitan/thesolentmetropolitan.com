@@ -1,0 +1,32 @@
+{#
+/**
+ * @file
+ * The Swiper formatter module's "Stations row" template (On air now),
+ * overriding the module's swiper-formatter.html.twig for that template
+ * only (the suggestion swiper_formatter__<template id>).
+ *
+ * Why an override: Swiper clips the row at its container and wants the
+ * slide wrapper as that container's direct child, so there is no room
+ * inside it for the arrows without a slide showing beneath them. Here the
+ * arrows sit in a row element around the container, in the margins the
+ * CSS gives it from 800px; the module names them by class
+ * (.on-air-stations-prev / -next) so Swiper finds them wherever they are.
+ * No pagination or scrollbar on this template.
+ *
+ * Variables: as the module's template (attributes, content,
+ * content_attributes, navigation_attributes, settings).
+ */
+#}
+{%- if content is not empty -%}
+  <div class="slnt-on-air__row">
+    <div{{ attributes.addClass(settings.slidesPerView > 1 or settings.has_breakpoint_slides_per_view > 1 ? 'slides-multiple' : 'slide-single') }}>
+      <div{{ content_attributes }}>
+        {{ content }}
+      </div>
+    </div>
+    {%- if settings.navigation.enabled or settings.has_breakpoint_navigation -%}
+      <div{{ navigation_attributes.prev }}></div>
+      <div{{ navigation_attributes.next }}></div>
+    {%- endif -%}
+  </div>
+{%- endif -%}
