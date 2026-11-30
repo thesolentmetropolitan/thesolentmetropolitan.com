@@ -29,6 +29,9 @@
  * the venue(s) with a point on a map beside the header; a programme
  * (is_programme) that is on air gets an "On now" pill and a Listen live
  * button (programme_on_air, programme_live_url, programme_live_label).
+ * The header, the map, the standfirst and the buttons share one grid
+ * (.slnt-event-full__top): on a desktop the map runs down the right while
+ * the rest stacks on the left; on a phone they come in markup order.
  * A programme's station follows its date on the same line ("Every Friday
  * 12pm - 2pm on Unity 101 Community Radio") rather than standing as an
  * organiser line, and the way to its next broadcast in the guide
@@ -208,11 +211,13 @@
       {{ where_block }}
     </div>
   {% endif %}
-  </div>
 
-  {# Standfirst — only if populated. #}
+  {# Standfirst — only if populated. In the top grid with the header, so
+     that on a desktop it follows the details in the left column while the
+     map runs down the right (the map spans the rows); on a phone it
+     follows the map, as the markup has it. The buttons likewise. #}
   {% if content.field_standfirst|render|striptags|trim %}
-    <div class="slnt-node-full__standfirst">{{ content.field_standfirst }}</div>
+    <div class="slnt-node-full__standfirst slnt-event-full__standfirst">{{ content.field_standfirst }}</div>
   {% endif %}
 
   {# Outward links — tickets, the organiser's event page, or its social
@@ -224,7 +229,7 @@
      the guide (programme_guide_url, which rings the cell on that day),
      then the programme's own page. #}
   {% if (node_links is not empty and not is_past_event) or (programme_on_air and programme_live_url) or programme_guide_url %}
-    <div class="slnt-node-full__cta slnt-node-full__cta--row">
+    <div class="slnt-node-full__cta slnt-node-full__cta--row slnt-event-full__cta">
       {% if programme_on_air and programme_live_url %}
         <a href="{{ programme_live_url }}" class="slnt-node-full__cta-link slnt-node-full__cta-link--live" target="_blank" rel="noopener noreferrer">
           {# Phosphor broadcast. #}
@@ -253,6 +258,7 @@
       {% endfor %}
     </div>
   {% endif %}
+  </div>
 
   {{ content|without('field_when', 'field_where', 'field_standfirst', 'field_urls', 'field_image',
      'field_primary_topic', 'field_related_topics', 'field_related_content', 'field_organisers', 'field_arrival', 'links') }}

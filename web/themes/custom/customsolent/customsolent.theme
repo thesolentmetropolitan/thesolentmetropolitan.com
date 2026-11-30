@@ -167,6 +167,11 @@ function customsolent_preprocess_node(array &$variables): void {
   if (!$node) {
     return;
   }
+  // The way to the listing this page belongs to, printed at the foot of
+  // its page below the topics ("View all articles", "View all
+  // organisations"; events, series and collaborations have their own).
+  $listing = ['article' => '/explore/articles', 'organisation' => '/explore/organisations'][$node->bundle()] ?? '';
+  $variables['listing_url'] = $listing ? \Drupal\Core\Url::fromUserInput($listing)->toString() : '';
 
   // Topic trail (any node with a primary topic).
   if ($node->hasField('field_primary_topic') && !$node->get('field_primary_topic')->isEmpty()) {

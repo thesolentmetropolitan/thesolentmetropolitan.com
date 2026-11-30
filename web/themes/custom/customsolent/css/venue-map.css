@@ -3,16 +3,29 @@
    script has drawn the map (is-ready), so a reader without it sees no
    empty grey block. */
 
+/* The header, the map, the standfirst and the buttons in one grid: one
+   column on a phone (markup order: details, map, standfirst, buttons);
+   on a desktop the map takes the right column and spans the rows, the
+   last row taking whatever height is left, so the standfirst follows the
+   details with no gap however tall the map (Rob, 30 Nov 2026). */
 .slnt-event-full__top {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1rem 2rem;
+  gap: 0 2rem;
   align-items: start;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0;
 }
 
 .slnt-event-full__top .slnt-node-full__header {
-  margin-bottom: 0;
+  margin-bottom: 1.5rem;
+}
+
+.slnt-event-full__top .slnt-event-full__map {
+  margin-bottom: 1.5rem;
+}
+
+.slnt-event-full__top .slnt-event-full__cta {
+  margin: 0 0 1.5rem;
 }
 
 .slnt-venue-map {
@@ -45,7 +58,13 @@
 @media (min-width: 1000px) {
   .slnt-event-full--mapped .slnt-event-full__top {
     grid-template-columns: minmax(0, 1fr) minmax(280px, 34%);
+    grid-template-rows: auto auto minmax(0, 1fr);
   }
+
+  .slnt-event-full--mapped .slnt-event-full__top > .slnt-node-full__header { grid-column: 1; grid-row: 1; }
+  .slnt-event-full--mapped .slnt-event-full__top > .slnt-event-full__standfirst { grid-column: 1; grid-row: 2; }
+  .slnt-event-full--mapped .slnt-event-full__top > .slnt-event-full__cta { grid-column: 1; grid-row: 3; }
+  .slnt-event-full--mapped .slnt-event-full__top > .slnt-event-full__map { grid-column: 2; grid-row: 1 / span 3; }
 
   .slnt-event-full--mapped .slnt-venue-map__canvas {
     height: 260px;

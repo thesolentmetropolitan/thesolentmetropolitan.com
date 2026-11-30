@@ -41,6 +41,9 @@
   font-weight: 700;
   line-height: 1.15;
   color: var(--solent-blue, #2c4f6e);
+  /* No padding under it (fonts.css gives every h1 0.5em): the kind of
+     page sits tight beneath (Rob, 30 Nov 2026). */
+  padding-bottom: 0;
   margin-bottom: 0.5rem;
 }
 

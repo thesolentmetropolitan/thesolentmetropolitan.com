@@ -46,15 +46,9 @@
 <article{{ attributes.addClass(classes) }}{% if primary_topic_menu_path is defined and primary_topic_menu_path %} data-primary-topic-path="{{ primary_topic_menu_path }}"{% endif %}>
   <div class="slnt-node-full__header">
 
-    {# A station says what it is under its name ("RADIO STATION · Listen on
-       95 FM, online"); any other organisation gets the topic trail kicker. #}
-    {% if not station and topic_trail_ancestors is not empty %}
-      {% include '@customsolent/components/topic-trail.html.twig' with {
-        ancestors: topic_trail_ancestors,
-        current_label: null,
-        current_as_heading: false,
-      } only %}
-    {% endif %}
+    {# (Until 30 Nov 2026 the topic trail kicker stood here: it repeated the
+       navigation above and the topics at the foot. A station says what it
+       is under its name.) #}
 
     {# Title — organisation name. #}
         <h1 class="slnt-node-full__title">{{ label }}</h1>
@@ -278,6 +272,8 @@
   {% include '@customsolent/components/topics-list.html.twig' with { related_topic_chains: related_topic_chains|default([]) } only %}
   {% if station %}
     {% include '@customsolent/components/more-links.html.twig' with { links: [{ label: 'Local radio guide'|t, url: station.guide_url }, { label: 'Organisations'|t, url: station.organisations_url }] } only %}
+  {% elseif listing_url %}
+    {% include '@customsolent/components/more-links.html.twig' with { links: [{ label: 'View all organisations'|t, url: listing_url }] } only %}
   {% endif %}
 
   {# Collaborations this organisation is part of (reverse lookup). #}
