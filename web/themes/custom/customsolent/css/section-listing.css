@@ -1098,24 +1098,46 @@ a.slnt-section-strip__item {
   margin: 0 0 0.75rem;
 }
 
+/* The options follow the sidebar filter's pills (.slnt-filter-item):
+   4px corners, blue outline and text at rest, the magenta-dark fill with
+   white text when chosen, the blue fill on hover (Rob, 30 Nov 2026).
+   Doubled selectors beat `.layout-content a` / `a:hover`. */
+.layout-content .slnt-view-switch__option,
 .slnt-view-switch__option {
-  font-size: 0.8rem;
+  font-family: 'Atkinson Hyperlegible Next', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
   line-height: 1.2;
-  padding: 0.3em 0.8em;
-  border: 1px solid var(--explore, #e07a00);
-  border-radius: 999px;
-  color: var(--explore, #e07a00);
+  padding: 0.4em 0.9em;
+  border: 1px solid var(--solent-blue, #2c4f6e);
+  border-radius: 4px;
+  color: var(--solent-blue, #2c4f6e);
+  background: transparent;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.layout-content .slnt-view-switch__option[aria-current="true"],
+.slnt-view-switch__option[aria-current="true"] {
+  background: var(--magenta-dark, #a30065);
+  border-color: var(--magenta-dark, #a30065);
+  color: #fff;
+  font-weight: 600;
+}
+
+.layout-content .slnt-view-switch__option:hover,
+.layout-content .slnt-view-switch__option:focus-visible,
+.slnt-view-switch__option:hover,
+.slnt-view-switch__option:focus-visible {
+  background: var(--solent-blue, #2c4f6e);
+  border-color: var(--solent-blue, #2c4f6e);
+  color: #f5b0d8;
   text-decoration: none;
 }
 
-.slnt-view-switch__option[aria-current="true"] {
-  background: var(--explore, #e07a00);
+.layout-content .slnt-view-switch__option[aria-current="true"]:hover,
+.slnt-view-switch__option[aria-current="true"]:hover {
   color: #fff;
-}
-
-.slnt-view-switch__option:hover,
-.slnt-view-switch__option:focus-visible {
-  text-decoration: underline;
 }
 
 .slnt-place-filter {

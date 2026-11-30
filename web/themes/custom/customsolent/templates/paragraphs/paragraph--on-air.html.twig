@@ -1,7 +1,8 @@
 {#
 /**
  * @file
- * On air now (EPG): every station as a card in one swipeable row (the
+ * The region's local radio stations (EPG; the paragraph type is still
+ * on_air): every station as a card in one swipeable row (the
  * Swiper formatter module's "Stations row" template: a card and a half on
  * a phone, four with arrows on a desktop), each card saying what is on
  * now or next, and under the row the way to the Local radio guide.
@@ -15,7 +16,7 @@
  */
 #}
 <section{{ attributes.addClass('slnt-on-air') }} aria-labelledby="on-air-heading">
-  <h2 id="on-air-heading" class="slnt-on-air__heading"><span class="slnt-on-air__heading-dot" aria-hidden="true"></span>{{ 'On air now'|t }}</h2>
+  <h2 id="on-air-heading" class="slnt-on-air__heading">{{ "The region's local radio stations"|t }}</h2>
   {% if stations_swiper %}
     {{ stations_swiper }}
   {% else %}

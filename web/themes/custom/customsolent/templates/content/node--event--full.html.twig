@@ -168,19 +168,18 @@
     {% set where_more = 'view on Locations page, bigger map'|t %}
     {% set where_block %}
     {% if where_list is not empty %}
-      <div class="slnt-node-full__where-row{% if where_under_map %} slnt-node-full__where-row--map{% endif %}">
-        <span class="slnt-node-full__where-icon" aria-hidden="true">
-          {# Phosphor map-pin — matches the cards. #}
-          <svg viewBox="0 0 256 256" fill="currentColor"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>
-        </span>
+      {# Phosphor map-pin — matches the cards; one before each venue. #}
+      {% set pin %}<span class="slnt-node-full__where-icon" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg></span>{% endset %}
+      <div class="slnt-node-full__where-row{% if where_under_map %} slnt-node-full__where-row--map{% endif %}{% if where_list|length > 1 %} slnt-node-full__where-row--several{% endif %}">
         {% if where_list|length > 1 %}
           <ul class="slnt-node-full__where slnt-node-full__venues">
             {% for venue in where_list %}
-              <li>{% if venue.url %}<a class="slnt-node-full__venue-link" href="{{ venue.url }}">{{ venue.name }}{% if where_under_map %} <span class="slnt-node-full__venue-more">({{ where_more }})</span>{% endif %}</a>{% else %}{{ venue.name }}{% endif %}{% if venue.area %}<span class="slnt-node-full__venue-area">, {{ venue.area }}</span>{% endif %}
-                {% include '@customsolent/components/venue-address.html.twig' with { place: venue } only %}</li>
+              <li>{{ pin }}<span class="slnt-node-full__venue">{% if venue.url %}<a class="slnt-node-full__venue-link" href="{{ venue.url }}">{{ venue.name }}{% if where_under_map %} <span class="slnt-node-full__venue-more">({{ where_more }})</span>{% endif %}</a>{% else %}{{ venue.name }}{% endif %}{% if venue.area %}<span class="slnt-node-full__venue-area">, {{ venue.area }}</span>{% endif %}
+                {% include '@customsolent/components/venue-address.html.twig' with { place: venue } only %}</span></li>
             {% endfor %}
           </ul>
         {% else %}
+          {{ pin }}
           <div class="slnt-node-full__where">{% if where_list[0].url %}<a class="slnt-node-full__venue-link" href="{{ where_list[0].url }}">{{ where_list[0].name }}{% if where_under_map %} <span class="slnt-node-full__venue-more">({{ where_more }})</span>{% endif %}</a>{% else %}{{ where_list[0].name }}{% endif %}
             {% include '@customsolent/components/venue-address.html.twig' with { place: where_list[0] } only %}</div>
         {% endif %}

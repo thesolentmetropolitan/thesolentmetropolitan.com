@@ -514,8 +514,16 @@
   padding: 0;
 }
 
+/* Several venues at once: a pin before each, a little air between. */
 .slnt-node-full__venues li {
-  margin: 0 0 0.15rem 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4em;
+  margin: 0 0 0.5rem 0;
+}
+
+.slnt-node-full__where-row--several {
+  display: block;
 }
 
 /* The venue under its map on an event page: the name and "(view on
