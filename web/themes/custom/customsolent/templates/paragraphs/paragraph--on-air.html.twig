@@ -4,7 +4,7 @@
  * On air now (EPG): every station as a card in one swipeable row (the
  * Swiper formatter module's "Stations row" template: a card and a half on
  * a phone, four with arrows on a desktop), each card saying what is on
- * now or next, and beside the heading the way to the Local radio guide.
+ * now or next, and under the row the way to the Local radio guide.
  * No fields: the paragraph draws itself from the stations' schedules
  * (customsolent_preprocess_paragraph__on_air).
  *
@@ -15,13 +15,13 @@
  */
 #}
 <section{{ attributes.addClass('slnt-on-air') }} aria-labelledby="on-air-heading">
-  <div class="slnt-on-air__head">
-    <h2 id="on-air-heading" class="slnt-on-air__heading"><span class="slnt-on-air__heading-dot" aria-hidden="true"></span>{{ 'On air now'|t }}</h2>
-    <a class="slnt-on-air__guide" href="{{ guide_url }}">{{ 'View the Local radio guide'|t }}{# Phosphor caret-right. #}<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></a>
-  </div>
+  <h2 id="on-air-heading" class="slnt-on-air__heading"><span class="slnt-on-air__heading-dot" aria-hidden="true"></span>{{ 'On air now'|t }}</h2>
   {% if stations_swiper %}
     {{ stations_swiper }}
   {% else %}
     <p class="slnt-on-air__none">{{ 'No stations are in the guide yet.'|t }}</p>
   {% endif %}
+  {# The way on, after the row (Rob, 30 Nov 2026: beside the heading it
+     took from the row; here it reads as "and there is a guide too"). #}
+  <p class="slnt-on-air__more"><a class="slnt-on-air__guide" href="{{ guide_url }}">{{ 'View the Local radio guide'|t }}{# Phosphor caret-right. #}<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></a></p>
 </section>

@@ -49,7 +49,7 @@ swiper_options:
     stopOnLastSlide: false
     waitForTransition: true
   navigation:
-    enabled: false
+    enabled: true
     hideOnClick: false
   pagination:
     enabled: false

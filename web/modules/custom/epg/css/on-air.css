@@ -10,20 +10,16 @@
   box-sizing: border-box;
 }
 
-.slnt-on-air__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.2rem 1.2rem;
-  margin: 0 0 0.8rem;
-}
-
 .slnt-on-air__heading {
   font-family: 'Atkinson Hyperlegible Next', sans-serif;
   font-size: 1.4rem;
   font-weight: 700;
   color: var(--solent-blue, #2c4f6e);
-  margin: 0;
+  margin: 0 0 0.8rem;
+}
+
+.slnt-on-air__more {
+  margin: 0.8rem 0 0;
 }
 
 .slnt-on-air__heading-dot {
@@ -91,13 +87,63 @@
   }
 }
 
-/* No arrows on a phone (the row swipes): Swiper hides them by a class on
-   its container, which they are outside of here. */
+/* No arrows on a phone (the row swipes). They stay in the markup at every
+   width, and Swiper keeps marking them disabled at either end of the row,
+   which is what the shaded edges below read. */
 @media (max-width: 799px) {
   .slnt-on-air__row > .swiper-button-prev,
   .slnt-on-air__row > .swiper-button-next {
     display: none;
   }
+}
+
+/* The shaded edges, as the guide has them: a grey fade on the side there
+   is more beyond, over the cards' edge. Shown while that side's arrow is
+   not disabled (Swiper disables the arrow at the start and the end); the
+   fade is a sibling of the arrows, so :has() on the row does it with no
+   script. */
+.slnt-on-air__row::before,
+.slnt-on-air__row::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.5rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms;
+  z-index: 2;
+}
+
+.slnt-on-air__row::before {
+  left: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.slnt-on-air__row::after {
+  right: 0;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+@media (min-width: 800px) {
+  .slnt-on-air__row::before {
+    left: 2.75rem;
+  }
+
+  .slnt-on-air__row::after {
+    right: 2.75rem;
+  }
+}
+
+.slnt-on-air__row:has(> .swiper-button-prev:not(.swiper-button-disabled, .swiper-button-lock))::before,
+.slnt-on-air__row:has(> .swiper-button-next:not(.swiper-button-disabled, .swiper-button-lock))::after {
+  opacity: 1;
+}
+
+/* The arrows above the fades. */
+.slnt-on-air__row > .swiper-button-prev,
+.slnt-on-air__row > .swiper-button-next {
+  z-index: 3;
 }
 
 /* The arrows: the site blue, a little smaller than Swiper's 44px. */
