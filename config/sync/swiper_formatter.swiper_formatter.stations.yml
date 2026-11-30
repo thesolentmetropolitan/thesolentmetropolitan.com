@@ -1,0 +1,87 @@
+uuid: 145536ed-eeb9-4272-8b64-d6cd6b5538a4
+langcode: en
+status: true
+dependencies: {  }
+id: stations
+label: 'Stations row'
+description: 'The row of station cards in On air now: a card and a half on a phone, with the 800 and 1000 breakpoints (Stations row at 800, Stations row at 1000) above that.'
+breakpoint: false
+swiper_options:
+  source: package
+  autoHeight: false
+  width: null
+  height: null
+  breakpointsBase: window
+  observer: true
+  updateOnWindowResize: true
+  resizeObserver: true
+  direction: horizontal
+  effect: slide
+  loop: false
+  rewind: false
+  centeredSlides: false
+  speed: 300
+  slidesPerView: 1.5
+  spaceBetween: 16
+  slidesPerGroup: 1
+  loopedSlides: 1
+  noSwipingSelector: '.no-swipe, button, input'
+  mousewheel: true
+  grabCursor: true
+  simulateTouch: true
+  allowTouchMove: true
+  cssMode: false
+  theme_color: '#2c4f6e'
+  grid:
+    enabled: false
+    rows: 1
+    fill: column
+  keyboard:
+    enabled: true
+    onlyInViewport: true
+    pageUpDown: false
+  autoplay:
+    enabled: false
+    delay: 4000
+    disableOnInteraction: true
+    pauseOnMouseEnter: false
+    reverseDirection: false
+    stopOnLastSlide: false
+    waitForTransition: true
+  navigation:
+    enabled: false
+    hideOnClick: false
+  pagination:
+    enabled: false
+    type: bullets
+    dynamicBullets: false
+    clickable: false
+  scrollbar:
+    enabled: false
+    draggable: false
+    dragSize: auto
+    hide: true
+    snapOnRelease: false
+  zoom:
+    enabled: false
+    limitToOriginalSize: false
+    maxRatio: 3
+    minRatio: 1
+    panOnMouseMove: false
+    toggle: true
+  breakpoints:
+    -
+      breakpoint: '800'
+      swiper_template: stations_800
+      weight: 0
+    -
+      breakpoint: '1000'
+      swiper_template: stations_1000
+      weight: 1
+  lazy:
+    enabled: false
+    checkInView: false
+    loadOnTransitionStart: false
+    loadPrevNext: false
+    loadPrevNextAmount: 1
+    scrollingElement: window

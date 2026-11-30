@@ -46,6 +46,7 @@
         "drupal/smtp": "^1.4",
         "drupal/structure_sync": "^2.0",
         "drupal/svg_image": "^3.2",
+        "drupal/swiper_formatter": "^3.1",
         "drupal/twig_tweak": "^3.4",
         "drupal/upgrade_status": "^4.3",
         "drupal/views_contextual_filters_or": "^1.5",
