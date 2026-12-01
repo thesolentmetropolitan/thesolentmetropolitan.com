@@ -88,22 +88,22 @@
   padding-left: var(--on-air-pad);
 }
 
-@media (min-width: 800px) {
-  .slnt-on-air__row > .swiper-button-prev {
-    left: 0.75rem;
-  }
-
-  .slnt-on-air__row > .swiper-button-next {
-    right: 0.75rem;
-  }
+.slnt-on-air__row > .swiper-button-prev {
+  left: 0.75rem;
 }
 
-/* No arrows on a phone (the row swipes). They stay in the markup at every
-   width, and Swiper keeps marking them disabled at either end of the row,
-   which is what the shaded edges below read. */
+.slnt-on-air__row > .swiper-button-next {
+  right: 0.75rem;
+}
+
+/* The arrows show on a phone too (Rob, 1 Dec 2026): Swiper disables the
+   back arrow at the start, so it appears once the row has been swiped
+   and says there is a way back; the forward arrow stays until the end.
+   The left fade is not shown on a phone: over a card that fills most of
+   a narrow screen it read as something wrong with the card. The right
+   fade stays, saying there is more. */
 @media (max-width: 799px) {
-  .slnt-on-air__row > .swiper-button-prev,
-  .slnt-on-air__row > .swiper-button-next {
+  .slnt-on-air__row::before {
     display: none;
   }
 }
