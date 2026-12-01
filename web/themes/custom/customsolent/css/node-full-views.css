@@ -722,7 +722,10 @@
    is more general, so it comes after them). Doubled selectors beat
    `.layout-content a` (magenta). */
 .slnt-node-full__more {
-  margin: 0 0 1.6rem;
+  /* Clear of the buttons above when there are no topics between (a
+     programme page, Rob, 1 Dec 2026); after the topics the two margins
+     collapse into one. */
+  margin: 1.6rem 0;
 }
 
 .layout-content .slnt-node-full__more-link,
@@ -847,4 +850,45 @@
   font-weight: 700;
   color: var(--solent-blue, #2c4f6e);
   margin-top: 0.2rem;
+}
+
+/* Beside "On now": the station's live link, the play icon and the words in
+   the Explore orange (Rob, 30 Nov 2026). Doubled selectors beat
+   .layout-content a. */
+.slnt-station-today__live,
+.layout-content .slnt-station-today__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  margin-left: 0.5em;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--explore, #e07a00);
+  text-decoration: none;
+  white-space: nowrap;
+  /* Middle, not baseline: an inline-flex box's baseline comes from its
+     first item, the play icon, which held the words 3px above On now
+     (Rob, 1 Dec 2026). */
+  vertical-align: middle;
+}
+
+.slnt-station-today__live:hover,
+.slnt-station-today__live:focus-visible,
+.layout-content .slnt-station-today__live:hover,
+.layout-content .slnt-station-today__live:focus-visible {
+  color: var(--solent-blue, #2c4f6e);
+  text-decoration: underline;
+}
+
+.slnt-station-today__live svg {
+  width: 1.3em;
+  height: 1.3em;
+  flex: none;
+}
+
+.slnt-station-today__live .slnt-station-today__ext {
+  width: 0.85em;
+  height: 0.85em;
 }

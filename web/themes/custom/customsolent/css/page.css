@@ -36,3 +36,12 @@
     */
   }
 }
+
+/* The content column is a query container, so a block deep inside it
+   (the stations row, css in the epg module) can measure the column's own
+   width in cqw units and run to its edges, whatever padding sits between
+   (an enclosure's). 100vw is never used for that: it counts the scroll
+   bar and leaves the page scrolling sideways. */
+.layout-content {
+  container-type: inline-size;
+}

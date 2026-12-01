@@ -40,6 +40,9 @@
     }
     function open(kind) {
       close();
+      // The first opening arms the slide (css: .is-armed): until then a
+      // sheet has no transition, so none can slide away as the page loads.
+      panels.forEach(function (p) { p.classList.add('is-armed'); });
       panels.forEach(function (p) { if (kindOf(p) === kind) p.classList.add('is-open'); });
       overlays.forEach(function (o) { o.classList.add('is-open'); });
       document.body.classList.add('slnt-filter-panel-open');

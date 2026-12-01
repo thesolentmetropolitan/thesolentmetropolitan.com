@@ -9,12 +9,30 @@
   --epg-tracks: 288;
   --epg-track-x: 2.6rem;   /* width of 5 minutes in the timeline */
   --epg-track-y: 0.55rem;  /* height of 5 minutes in the vertical view */
-  --epg-side: 11rem;       /* the station column in the timeline */
+  /* The station column in the timeline and the ruler in the columns carry
+     the page's left gutter, since the grid runs from the edge. */
+  --epg-side: calc(11rem + var(--align-floor, 1em));
+  --epg-ruler: calc(4rem + var(--align-floor, 1em));
   --epg-col: 14rem;        /* a station's column in the vertical view */
   --epg-line: var(--explore, #e07a00);
-  max-width: var(--container-max, 1200px);
-  margin: 0 auto 2rem;
-  padding: 0 var(--align-floor, 1em);
+  /* The page's gutter: the container's edge on a wide screen, the floor
+     on a narrow one (as the header and the hero banner are padded). */
+  --epg-pad: max(var(--align-floor, 1em), calc((100% - var(--container-max, 1200px)) / 2));
+  margin: 0 0 2rem;
+  box-sizing: border-box;
+}
+
+/* The timeline and the columns run from edge to edge of the window, as
+   the hero banner does (Rob, 30 Nov 2026: the day is a continuum, and the
+   shaded edge on the right says there is more; a television guide fills
+   the screen). The controls, the day's name and the list view keep to the
+   page's gutters. */
+.epg__controls,
+.epg__scroll-buttons,
+.epg__empty,
+.epg[data-view="list"] .epg__frame {
+  padding-left: var(--epg-pad);
+  padding-right: var(--epg-pad);
   box-sizing: border-box;
 }
 
@@ -252,9 +270,20 @@
 }
 
 .epg__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--explore, #e07a00) !important;
+}
+
+/* The play icon that leads every live link, and the arrow that trails
+   it (Rob, 1 Dec 2026: the same pair on every Listen live). */
+.epg__live-icon {
+  width: 1.3em;
+  height: 1.3em;
+  flex: none;
 }
 
 .epg__programmes {
@@ -309,6 +338,42 @@
   display: inline-block;
 }
 
+/* "On now" and, beside it, the station's live link (Rob, 30 Nov 2026):
+   the play icon and the words in the Explore orange, in the small
+   capitals of "On now". Doubled selectors beat the theme's link colour. */
+.epg__now-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2em 0.7em;
+}
+
+.epg__live-now,
+.epg .epg__live-now {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--explore, #e07a00);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.epg .epg__live-now:hover,
+.epg .epg__live-now:focus-visible {
+  color: var(--solent-blue, #2c4f6e);
+  text-decoration: underline;
+}
+
+.epg__live-now-icon {
+  width: 1.3em;
+  height: 1.3em;
+  flex: none;
+}
+
 .epg__none,
 .epg__empty {
   color: var(--text-mid, #555);
@@ -345,8 +410,13 @@
   border-top: 1px dotted var(--warm-grey, #e9e5df);
 }
 
-.epg[data-view="list"] .epg__programme-link {
+.epg[data-view="list"] .epg__programme-link,
+.epg[data-view="list"] .epg__cell {
   display: contents;
+}
+
+.epg[data-view="list"] .epg__now-bar {
+  grid-column: 2;
 }
 
 .epg[data-view="list"] .epg__programme.is-now {
@@ -426,12 +496,11 @@
 
 .epg__frame::after {
   right: 0;
-  border-radius: 0 0.5rem 0.5rem 0;
   background: linear-gradient(to left, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0) 100%);
 }
 
 .epg[data-view="vertical"] .epg__frame::before {
-  left: 4rem;
+  left: var(--epg-ruler);
 }
 
 .epg:not([data-view="list"]) .epg__frame.can-scroll-left::before,
@@ -442,8 +511,8 @@
 /* The timeline: a scrolling day across, stations down. */
 .epg[data-view="timeline"] .epg__scroller {
   overflow-x: auto;
-  border: 1px solid var(--warm-grey, #e9e5df);
-  border-radius: 0.5rem;
+  border-top: 1px solid var(--warm-grey, #e9e5df);
+  border-bottom: 1px solid var(--warm-grey, #e9e5df);
 }
 
 .epg[data-view="timeline"] .epg__grid {
@@ -488,7 +557,7 @@
 }
 
 .epg[data-view="timeline"] .epg__station-name {
-  padding: 0.5rem 0.6rem;
+  padding: 0.5rem 0.6rem 0.5rem calc(0.6rem + var(--align-floor, 1em));
 }
 
 .epg[data-view="timeline"] .epg__station {
@@ -511,17 +580,87 @@
   background: var(--warm-grey, #f5f3f0);
   border-radius: 0.35rem;
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  /* Nothing runs out of its cell: a word longer than a short programme
+     is cut with an ellipsis (Rob, 30 Nov 2026). Clip, not hidden: a
+     hidden overflow makes the cell the scroller its words stick to, and
+     they would sit 11rem into the cell instead of staying in view as the
+     day scrolls (the regression of 30 Nov). */
+  overflow: clip;
 }
 
 /* A long programme's words stay in view as the day scrolls past: the
-   link sticks to the left edge of the scroller, inside its block. */
-.epg[data-view="timeline"] .epg__programme-link {
+   cell's words stick to the left edge of the scroller, inside its block. */
+.epg[data-view="timeline"] .epg__cell {
+  display: block;
   position: sticky;
   left: var(--epg-side);
   max-width: 100%;
   min-width: 0;
   padding: 0.35rem 0.5rem;
   box-sizing: border-box;
+}
+
+.epg[data-view="timeline"] .epg__programme-link {
+  display: block;
+  min-width: 0;
+}
+
+.epg[data-view="timeline"] .epg__time,
+.epg[data-view="timeline"] .epg__topics {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* A short programme (under half an hour) in the timeline: hovering or
+   focusing it pops the whole cell out over its neighbours, as in the
+   columns, so its cut words can be read. The cell, not the link: the
+   cell holds On now and the live link too, and they pop out with the
+   words (Rob, 30 Nov 2026: hovered, a live short programme lost them). */
+.epg[data-view="timeline"] .epg__programme--short {
+  position: relative;
+}
+
+.epg[data-view="timeline"] .epg__programme--short:hover,
+.epg[data-view="timeline"] .epg__programme--short:focus-within {
+  overflow: visible;
+  z-index: 4;
+}
+
+.epg[data-view="timeline"] .epg__programme--short .epg__cell {
+  /* The short cell's words are not sticky (nothing to keep in view in a
+     cell this narrow), so the popped-out cell anchors to its block. */
+  position: static;
+}
+
+.epg[data-view="timeline"] .epg__programme--short:hover .epg__cell,
+.epg[data-view="timeline"] .epg__programme--short:focus-within .epg__cell {
+  /* Over the block it belongs to: anchored at the block's own top left
+     corner, at least as wide as the block, growing rightwards over the
+     neighbours. */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  min-width: 100%;
+  max-width: 18rem;
+  background: var(--solent-blue-pale, #e8eef3);
+  border-radius: 0.35rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.epg[data-view="timeline"] .epg__programme--short:hover .epg__title,
+.epg[data-view="timeline"] .epg__programme--short:hover .epg__note,
+.epg[data-view="timeline"] .epg__programme--short:hover .epg__time,
+.epg[data-view="timeline"] .epg__programme--short:hover .epg__topics,
+.epg[data-view="timeline"] .epg__programme--short:focus-within .epg__title,
+.epg[data-view="timeline"] .epg__programme--short:focus-within .epg__note,
+.epg[data-view="timeline"] .epg__programme--short:focus-within .epg__time,
+.epg[data-view="timeline"] .epg__programme--short:focus-within .epg__topics {
+  white-space: normal;
 }
 
 .epg[data-view="timeline"] .epg__programme.is-now {
@@ -684,8 +823,8 @@
 /* The vertical view: stations across, the day down. */
 .epg[data-view="vertical"] .epg__scroller {
   overflow-x: auto;
-  border: 1px solid var(--warm-grey, #e9e5df);
-  border-radius: 0.5rem;
+  border-top: 1px solid var(--warm-grey, #e9e5df);
+  border-bottom: 1px solid var(--warm-grey, #e9e5df);
 }
 
 /* Each station a fixed column (a flexible one under width: max-content
@@ -693,7 +832,7 @@
 .epg[data-view="vertical"] .epg__grid {
   position: relative;
   display: grid;
-  grid-template-columns: 4rem repeat(var(--stations), var(--epg-col));
+  grid-template-columns: var(--epg-ruler) repeat(var(--stations), var(--epg-col));
   grid-template-rows: auto repeat(var(--epg-tracks), var(--epg-track-y));
   width: max-content;
   min-width: 100%;
@@ -721,7 +860,7 @@
   grid-row: calc(var(--s) / var(--epg-step) + 2) / span calc(var(--d) / var(--epg-step));
   font-size: 0.75rem;
   color: var(--text-mid, #555);
-  padding: 0.2rem 0.4rem;
+  padding: 0.2rem 0.4rem 0.2rem calc(0.4rem + var(--align-floor, 1em));
   border-top: 1px solid var(--warm-grey, #e9e5df);
 }
 
@@ -756,14 +895,21 @@
   padding: 0.35rem 0.5rem;
   background: var(--warm-grey, #f5f3f0);
   border-radius: 0.35rem;
-  overflow: hidden;
+  /* Clip, not hidden, so the words stick to the page, not the cell (see
+     the timeline). */
+  overflow: clip;
 }
 
 /* As in the timeline: a long programme's words stay in view as the page
    scrolls, sticking under the menu bar inside their block. */
-.epg[data-view="vertical"] .epg__programme-link {
+.epg[data-view="vertical"] .epg__cell {
+  display: block;
   position: sticky;
   top: 3.5rem;
+}
+
+.epg[data-view="vertical"] .epg__programme-link {
+  display: block;
 }
 
 /* A short programme (under half an hour) has room for one line: its
@@ -772,6 +918,10 @@
 .epg[data-view="vertical"] .epg__programme--short {
   padding: 0.1rem 0.5rem;
   position: relative;
+}
+
+.epg[data-view="vertical"] .epg__programme--short .epg__cell {
+  position: static;
 }
 
 .epg[data-view="vertical"] .epg__programme--short .epg__programme-link {
@@ -795,7 +945,7 @@
 .epg[data-view="vertical"] .epg__programme--short .epg__time,
 .epg[data-view="vertical"] .epg__programme--short .epg__topics,
 .epg[data-view="vertical"] .epg__programme--short .epg__note,
-.epg[data-view="vertical"] .epg__programme--short .epg__on-now {
+.epg[data-view="vertical"] .epg__programme--short .epg__now-bar {
   display: none;
 }
 
@@ -815,21 +965,26 @@
   z-index: 4;
 }
 
-.epg[data-view="vertical"] .epg__programme--short:hover .epg__programme-link,
-.epg[data-view="vertical"] .epg__programme--short:focus-within .epg__programme-link {
-  /* Over the cell it belongs to: anchored at the cell's own top left
-     corner, as wide as the cell, growing downwards over the neighbours. */
-  display: block;
+.epg[data-view="vertical"] .epg__programme--short:hover .epg__cell,
+.epg[data-view="vertical"] .epg__programme--short:focus-within .epg__cell {
+  /* Over the block it belongs to: anchored at the block's own top left
+     corner, as wide as the block, growing downwards over the neighbours.
+     The cell, not the link, so On now and the live link pop out too. */
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  margin: 0;
-  font-size: inherit;
   padding: 0.35rem 0.5rem;
   background: var(--solent-blue-pale, #e8eef3);
   border-radius: 0.35rem;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.epg[data-view="vertical"] .epg__programme--short:hover .epg__programme-link,
+.epg[data-view="vertical"] .epg__programme--short:focus-within .epg__programme-link {
+  display: block;
+  margin: 0;
+  font-size: inherit;
 }
 
 .epg[data-view="vertical"] .epg__programme--short:hover .epg__title,
@@ -847,9 +1002,9 @@
   display: block;
 }
 
-.epg[data-view="vertical"] .epg__programme--short.is-now:hover .epg__on-now,
-.epg[data-view="vertical"] .epg__programme--short.is-now:focus-within .epg__on-now {
-  display: inline-block;
+.epg[data-view="vertical"] .epg__programme--short:hover .epg__now-bar,
+.epg[data-view="vertical"] .epg__programme--short:focus-within .epg__now-bar {
+  display: flex;
 }
 
 .epg[data-view="vertical"] .epg__programme--short:hover .epg__programme-link::after,
@@ -860,6 +1015,10 @@
 .epg[data-view="vertical"] .epg__programme.is-now {
   background: var(--solent-blue-pale, #e8eef3);
   box-shadow: inset 0 0 0 2px var(--magenta, #c5007a);
+}
+
+.epg[data-view="vertical"] .epg__now-bar {
+  margin-top: 0.25rem;
 }
 
 

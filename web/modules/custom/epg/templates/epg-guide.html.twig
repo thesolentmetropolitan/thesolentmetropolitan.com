@@ -91,23 +91,36 @@
             <h3 class="epg__station-name" id="epg-station-{{ station.nid }}">
               <a href="{{ station.url }}">{{ station.label }}</a>
               {% if station.frequency %}<span class="epg__frequency">{{ station.frequency }}</span>{% endif %}
-              {% if station.stream %}<a class="epg__live" href="{{ station.stream }}" target="_blank" rel="noopener noreferrer">{{ station.kind == 'tv' ? 'Watch live'|t : 'Listen live'|t }}<span class="visually-hidden"> ({{ 'opens in a new tab'|t }})</span></a>{% endif %}
+              {% if station.stream %}<a class="epg__live" href="{{ station.stream }}" target="_blank" rel="noopener noreferrer">{% include '@epg/epg-icon-play.html.twig' with { class: 'epg__live-icon' } only %}{{ station.kind == 'tv' ? 'Watch live'|t : 'Listen live'|t }}{% include '@epg/epg-icon-ext.html.twig' with { class: 'epg__ext' } only %}</a>{% endif %}
             </h3>
             {% if station.programmes or station.gaps %}
               <ol class="epg__programmes" style="--lanes: {{ station.lanes }};">
                 {% for p in station.programmes %}
                   <li class="epg__programme{% if p.is_now %} is-now{% endif %}{% if p.duration_min < 30 %} epg__programme--short{% endif %}" style="--s: {{ p.start_min }}; --d: {{ p.duration_min }}; --lane: {{ p.lane }};" data-nid="{{ p.nid }}" data-start="{{ p.start }}" data-end="{{ p.end }}">
-                    <a class="epg__programme-link" href="{{ p.url }}">
-                      <span class="epg__time">{{ p.times ?: p.time }}</span>
-                      <span class="epg__title">{{ p.title }}</span>
-                      {% if p.topics %}<span class="epg__topics">{{ p.topics|join(' · ') }}</span>{% endif %}
-                      {% if p.note %}<span class="epg__note">{{ p.note }}</span>{% endif %}
-                      <span class="epg__on-now" aria-hidden="true">{{ 'On now'|t }}</span>
-                    </a>
+                    {# The cell's words: the programme's link and, when it is on
+                       air, "On now" with the station's live link beside it
+                       (Rob, 30 Nov 2026: the way to hear what is on, at the
+                       reader's fingertips), outside the programme's own link
+                       as a link cannot hold another. The cell as a whole is
+                       what stays in view as the day scrolls past. #}
+                    <span class="epg__cell">
+                      <a class="epg__programme-link" href="{{ p.url }}">
+                        <span class="epg__time">{{ p.times ?: p.time }}</span>
+                        <span class="epg__title">{{ p.title }}</span>
+                        {% if p.topics %}<span class="epg__topics">{{ p.topics|join(' · ') }}</span>{% endif %}
+                        {% if p.note %}<span class="epg__note">{{ p.note }}</span>{% endif %}
+                      </a>
+                      {% if p.is_now %}
+                        <span class="epg__now-bar">
+                          <span class="epg__on-now" aria-hidden="true">{{ 'On now'|t }}</span>
+                          {% if station.stream %}<a class="epg__live-now" href="{{ station.stream }}" target="_blank" rel="noopener noreferrer">{% include '@epg/epg-icon-play.html.twig' with { class: 'epg__live-now-icon' } only %}{{ station.kind == 'tv' ? 'Watch live'|t : 'Listen live'|t }}{% include '@epg/epg-icon-ext.html.twig' with { class: 'epg__ext' } only %}</a>{% endif %}
+                        </span>
+                      {% endif %}
+                    </span>
                   </li>
                 {% endfor %}
                 {% for g in station.gaps %}
-                  <li class="epg__gap{% if g.duration_min < 60 %} epg__gap--short{% endif %}{% if g.duration_min < 30 %} epg__gap--tiny{% endif %}" style="--s: {{ g.start_min }}; --d: {{ g.duration_min }};"><span class="epg__gap-text"><span class="epg__gap-main">{{ 'No scheduled show info available to us at this time'|t }}</span>{% if station.stream %}<span class="epg__gap-live"><a class="epg__gap-live-link" href="{{ station.stream }}" target="_blank" rel="noopener noreferrer">{{ station.kind == 'tv' ? 'Watch live'|t : 'Listen live'|t }}<svg class="epg__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M228,104a12,12,0,0,1-24,0V69l-59.51,59.51a12,12,0,0,1-17-17L187,52H152a12,12,0,0,1,0-24h64a12,12,0,0,1,12,12Zm-44,24a12,12,0,0,0-12,12v64H52V84h64a12,12,0,0,0,0-24H48A20,20,0,0,0,28,80V208a20,20,0,0,0,20,20H176a20,20,0,0,0,20-20V140A12,12,0,0,0,184,128Z"/></svg><span class="visually-hidden"> ({{ 'opens in a new tab'|t }})</span></a></span>{% endif %}{% if g.next %}<span class="epg__gap-next">{{ 'Next'|t }}: <a class="epg__gap-next-link" href="{{ g.next.url }}">{{ g.next.title }}</a> <span class="epg__gap-next-when">{{ g.next.when }}</span></span>{% endif %}</span></li>
+                  <li class="epg__gap{% if g.duration_min < 60 %} epg__gap--short{% endif %}{% if g.duration_min < 30 %} epg__gap--tiny{% endif %}" style="--s: {{ g.start_min }}; --d: {{ g.duration_min }};"><span class="epg__gap-text"><span class="epg__gap-main">{{ 'No scheduled show info available to us at this time'|t }}</span>{% if station.stream %}<span class="epg__gap-live"><a class="epg__gap-live-link" href="{{ station.stream }}" target="_blank" rel="noopener noreferrer">{% include '@epg/epg-icon-play.html.twig' with { class: 'epg__live-icon' } only %}{{ station.kind == 'tv' ? 'Watch live'|t : 'Listen live'|t }}{% include '@epg/epg-icon-ext.html.twig' with { class: 'epg__ext' } only %}</a></span>{% endif %}{% if g.next %}<span class="epg__gap-next">{{ 'Next'|t }}: <a class="epg__gap-next-link" href="{{ g.next.url }}">{{ g.next.title }}</a> <span class="epg__gap-next-when">{{ g.next.when }}</span></span>{% endif %}</span></li>
                 {% endfor %}
               </ol>
             {% endif %}

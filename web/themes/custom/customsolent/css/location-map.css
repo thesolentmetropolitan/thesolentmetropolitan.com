@@ -410,3 +410,13 @@
   color: var(--text-mid, #666);
   margin: 1rem 0;
 }
+
+/* The map keeps its stacking to itself. Leaflet's panes and controls carry
+   z-indexes of 400 and 1000, which otherwise count in the page's own
+   stacking and put the map over the sticky filter bar and the slide-up
+   filter sheet on a phone (Rob, 30 Nov 2026: the sheet could not be used
+   over a listing shown as a map). Isolated, the map is one layer at its
+   place in the flow and the sheet's 101 wins. */
+.leaflet-container {
+  isolation: isolate;
+}
