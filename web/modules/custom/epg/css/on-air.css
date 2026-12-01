@@ -276,6 +276,12 @@
   color: var(--solent-blue, #2c4f6e);
 }
 
+.slnt-station-card__play {
+  width: 1.3em;
+  height: 1.3em;
+  flex: none;
+}
+
 .slnt-station-card__ext {
   width: 0.8em;
   height: 0.8em;

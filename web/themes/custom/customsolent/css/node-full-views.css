@@ -722,7 +722,10 @@
    is more general, so it comes after them). Doubled selectors beat
    `.layout-content a` (magenta). */
 .slnt-node-full__more {
-  margin: 0 0 1.6rem;
+  /* Clear of the buttons above when there are no topics between (a
+     programme page, Rob, 1 Dec 2026); after the topics the two margins
+     collapse into one. */
+  margin: 1.6rem 0;
 }
 
 .layout-content .slnt-node-full__more-link,
@@ -880,4 +883,9 @@
   width: 1.3em;
   height: 1.3em;
   flex: none;
+}
+
+.slnt-station-today__live .slnt-station-today__ext {
+  width: 0.85em;
+  height: 0.85em;
 }

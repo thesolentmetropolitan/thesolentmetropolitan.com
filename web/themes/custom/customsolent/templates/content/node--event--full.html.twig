@@ -231,8 +231,7 @@
     <div class="slnt-node-full__cta slnt-node-full__cta--row slnt-event-full__cta">
       {% if programme_on_air and programme_live_url %}
         <a href="{{ programme_live_url }}" class="slnt-node-full__cta-link slnt-node-full__cta-link--live" target="_blank" rel="noopener noreferrer">
-          {# Phosphor broadcast. #}
-          <svg class="slnt-node-full__cta-icon slnt-node-full__cta-icon--kind" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,84a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,84Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,148ZM73.14,62.2A12,12,0,0,1,74,79.15,76,76,0,0,0,74,176.85a12,12,0,0,1-17.75,16.15,100,100,0,0,1,0-130A12,12,0,0,1,73.14,62.2Zm126.57,0a100,100,0,0,1,0,130A12,12,0,1,1,182,176.85a76,76,0,0,0,0-97.7A12,12,0,0,1,199.71,62.2ZM44,128a83.4,83.4,0,0,0,21.82,56.11A12,12,0,1,1,48.1,200.24a108,108,0,0,1,0-144.48A12,12,0,1,1,65.82,71.89,83.4,83.4,0,0,0,44,128Zm191.9,72.24A12,12,0,1,1,218.2,184.11a84,84,0,0,0,0-112.22A12,12,0,1,1,235.9,55.76a108,108,0,0,1,0,144.48Z"/></svg>
+          {% include '@epg/epg-icon-play.html.twig' with { class: 'slnt-node-full__cta-icon slnt-node-full__cta-icon--kind' } only %}
           <span>{{ programme_live_label }}</span>
           <svg class="slnt-node-full__cta-icon slnt-node-full__cta-icon--external" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M228,104a12,12,0,0,1-24,0V69l-59.51,59.51a12,12,0,0,1-17-17L187,52H152a12,12,0,0,1,0-24h64a12,12,0,0,1,12,12Zm-44,24a12,12,0,0,0-12,12v64H52V84h64a12,12,0,0,0,0-24H48A20,20,0,0,0,28,80V208a20,20,0,0,0,20,20H176a20,20,0,0,0,20-20V140A12,12,0,0,0,184,128Z"/></svg>
           <span class="visually-hidden">({{ 'opens in a new tab'|t }})</span>

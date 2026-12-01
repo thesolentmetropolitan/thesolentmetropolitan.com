@@ -25,6 +25,6 @@
     <p class="slnt-station-card__none">{{ 'No scheduled show info available to us just now.'|t }}</p>
   {% endif %}
   {% if station.stream %}
-    <a class="slnt-station-card__live" href="{{ station.stream }}" target="_blank" rel="noopener noreferrer">{{ station.kind == 'tv' ? 'Watch live'|t : 'Listen live'|t }}<svg class="slnt-station-card__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M228,104a12,12,0,0,1-24,0V69l-59.51,59.51a12,12,0,0,1-17-17L187,52H152a12,12,0,0,1,0-24h64a12,12,0,0,1,12,12Zm-44,24a12,12,0,0,0-12,12v64H52V84h64a12,12,0,0,0,0-24H48A20,20,0,0,0,28,80V208a20,20,0,0,0,20,20H176a20,20,0,0,0,20-20V140A12,12,0,0,0,184,128Z"/></svg><span class="visually-hidden"> ({{ 'opens in a new tab'|t }})</span></a>
+    <a class="slnt-station-card__live" href="{{ station.stream }}" target="_blank" rel="noopener noreferrer">{% include '@epg/epg-icon-play.html.twig' with { class: 'slnt-station-card__play' } only %}{{ station.kind == 'tv' ? 'Watch live'|t : 'Listen live'|t }}{% include '@epg/epg-icon-ext.html.twig' with { class: 'slnt-station-card__ext' } only %}</a>
   {% endif %}
 </article>

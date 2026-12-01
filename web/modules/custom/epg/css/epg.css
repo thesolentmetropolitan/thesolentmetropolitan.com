@@ -270,9 +270,20 @@
 }
 
 .epg__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--explore, #e07a00) !important;
+}
+
+/* The play icon that leads every live link, and the arrow that trails
+   it (Rob, 1 Dec 2026: the same pair on every Listen live). */
+.epg__live-icon {
+  width: 1.3em;
+  height: 1.3em;
+  flex: none;
 }
 
 .epg__programmes {
