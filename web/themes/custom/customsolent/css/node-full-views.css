@@ -868,7 +868,10 @@
   color: var(--explore, #e07a00);
   text-decoration: none;
   white-space: nowrap;
-  vertical-align: baseline;
+  /* Middle, not baseline: an inline-flex box's baseline comes from its
+     first item, the play icon, which held the words 3px above On now
+     (Rob, 1 Dec 2026). */
+  vertical-align: middle;
 }
 
 .slnt-station-today__live:hover,
