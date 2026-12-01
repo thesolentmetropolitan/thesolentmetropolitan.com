@@ -1124,6 +1124,15 @@
     --epg-col: 11rem;
   }
 
+  /* The station column is narrow on a phone: half the left margin and a
+     slimmer right one, so "Portsmouth" and "Southampton" fit without
+     overhanging (Rob, 1 Dec 2026); a word that still cannot fit breaks
+     rather than spills. */
+  .epg[data-view="timeline"] .epg__station-name {
+    padding: 0.5rem 0.3rem 0.5rem calc((0.6rem + var(--align-floor, 1em)) / 2);
+    overflow-wrap: anywhere;
+  }
+
   /* Room for "Yesterday" and "Tomorrow" either side of the day's name. */
   .epg__day-heading {
     font-size: 1.15rem;
