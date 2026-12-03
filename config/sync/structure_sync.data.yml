@@ -6255,6 +6255,75 @@ taxonomies:
           latlon: '50.8021,-1.2054'
     -
       vid: location
+      tid: '458'
+      langcode: en
+      name: Shanklin
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '180'
+      uuid: 47216cec-e97a-4ecf-a783-24587c62aba8
+      field_address: {  }
+      field_area:
+        -
+          value: '1'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.179576 50.627594)'
+          geo_type: Point
+          lat: 50.627594
+          lon: -1.179576
+          left: -1.179576
+          top: 50.627594
+          right: -1.179576
+          bottom: 50.627594
+          geohash: gcp0j0mp1gs3
+          latlon: '50.627594,-1.179576'
+    -
+      vid: location
+      tid: '459'
+      langcode: en
+      name: 'Shanklin Theatre'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '458'
+      uuid: 0fa64c3b-1172-4a60-a76a-e1c5b778b6c2
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Shanklin
+          dependent_locality: null
+          postal_code: 'PO37 6AJ'
+          sorting_code: null
+          address_line1: 'Prospect Road'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.1786528 50.6276535)'
+          geo_type: Point
+          lat: 50.6276535
+          lon: -1.1786528
+          left: -1.1786528
+          top: 50.6276535
+          right: -1.1786528
+          bottom: 50.6276535
+          geohash: gcp0j0mxrqsu8
+          latlon: '50.6276535,-1.1786528'
+    -
+      vid: location
       tid: '246'
       langcode: en
       name: Shirley
@@ -6892,6 +6961,48 @@ taxonomies:
           bottom: 50.898031
           geohash: gcp3e18yd0dv
           latlon: '50.898031,-0.921732'
+    -
+      vid: location
+      tid: '457'
+      langcode: en
+      name: 'Strings Bar & Venue'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '448'
+      uuid: 3485ac91-56e7-4209-9b4b-182b41b01957
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Newport
+          dependent_locality: null
+          postal_code: 'PO30 1RR'
+          sorting_code: null
+          address_line1: '9 Bowling Green Lane'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.294301 50.6978349)'
+          geo_type: Point
+          lat: 50.6978349
+          lon: -1.294301
+          left: -1.294301
+          top: 50.6978349
+          right: -1.294301
+          bottom: 50.6978349
+          geohash: gcp06t38297jp
+          latlon: '50.6978349,-1.294301'
     -
       vid: location
       tid: '235'
