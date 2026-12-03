@@ -2405,6 +2405,48 @@ taxonomies:
           latlon: '50.798046,-1.063888'
     -
       vid: location
+      tid: '449'
+      langcode: en
+      name: 'Apollo Theatre'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '448'
+      uuid: 4ff48d94-2e0e-4660-8270-5861c48ae1ef
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Newport
+          dependent_locality: null
+          postal_code: 'PO30 1JT'
+          sorting_code: null
+          address_line1: 'Pyle Street'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.2925498 50.6997901)'
+          geo_type: Point
+          lat: 50.6997901
+          lon: -1.2925498
+          left: -1.2925498
+          top: 50.6997901
+          right: -1.2925498
+          bottom: 50.6997901
+          geohash: gcp06tdg9mvh2
+          latlon: '50.6997901,-1.2925498'
+    -
+      vid: location
       tid: '301'
       langcode: en
       name: 'Aspex Portsmouth'
@@ -3249,6 +3291,33 @@ taxonomies:
           latlon: '50.844219826987,-1.0681977932852'
     -
       vid: location
+      tid: '454'
+      langcode: en
+      name: Cowes
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '180'
+      uuid: 23733629-f6d7-4014-b2af-155cf0e0bb2a
+      field_address: {  }
+      field_area:
+        -
+          value: '1'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.297911 50.762432)'
+          geo_type: Point
+          lat: 50.762432
+          lon: -1.297911
+          left: -1.297911
+          top: 50.762432
+          right: -1.297911
+          bottom: 50.762432
+          geohash: gcp0f3nbs7pm
+          latlon: '50.762432,-1.297911'
+    -
+      vid: location
       tid: '293'
       langcode: en
       name: 'Dennis Sciama Building'
@@ -3362,6 +3431,48 @@ taxonomies:
           bottom: 50.7931
           geohash: gcp0ynxe3
           latlon: '50.7931,-1.1322'
+    -
+      vid: location
+      tid: '451'
+      langcode: en
+      name: 'Dimbola Museum & Galleries'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '450'
+      uuid: fbcdec65-3198-4f10-8277-835397504f7c
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Freshwater
+          dependent_locality: null
+          postal_code: 'PO40 9QE'
+          sorting_code: null
+          address_line1: 'Terrace Lane'
+          address_line2: 'Freshwater Bay'
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.5153904 50.6724046)'
+          geo_type: Point
+          lat: 50.6724046
+          lon: -1.5153904
+          left: -1.5153904
+          top: 50.6724046
+          right: -1.5153904
+          bottom: 50.6724046
+          geohash: gcnbm88s0ug52
+          latlon: '50.6724046,-1.5153904'
     -
       vid: location
       tid: '383'
@@ -3933,6 +4044,33 @@ taxonomies:
           bottom: 50.8018
           geohash: gcp1p80jfjct
           latlon: '50.8018,-1.076572'
+    -
+      vid: location
+      tid: '450'
+      langcode: en
+      name: Freshwater
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '180'
+      uuid: e94227b4-2dd9-4118-859f-cc9ea9824184
+      field_address: {  }
+      field_area:
+        -
+          value: '1'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.526111 50.682863)'
+          geo_type: Point
+          lat: 50.682863
+          lon: -1.526111
+          left: -1.526111
+          top: 50.682863
+          right: -1.526111
+          bottom: 50.682863
+          geohash: gcnbm689p43n
+          latlon: '50.682863,-1.526111'
     -
       vid: location
       tid: '150'
@@ -4977,6 +5115,48 @@ taxonomies:
           latlon: '50.898013,-1.398619'
     -
       vid: location
+      tid: '452'
+      langcode: en
+      name: 'Medina Theatre'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '448'
+      uuid: 8665a62c-bb6d-40b4-b7cd-7283f7479eeb
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Newport
+          dependent_locality: null
+          postal_code: 'PO30 2EW'
+          sorting_code: null
+          address_line1: 'Fairlee Road'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.2833474 50.7109034)'
+          geo_type: Point
+          lat: 50.7109034
+          lon: -1.2833474
+          left: -1.2833474
+          top: 50.7109034
+          right: -1.2833474
+          bottom: 50.7109034
+          geohash: gcp06z9krvdcd
+          latlon: '50.7109034,-1.2833474'
+    -
+      vid: location
       tid: '247'
       langcode: en
       name: 'Network Eagle Lab'
@@ -5053,6 +5233,33 @@ taxonomies:
           bottom: 50.8732
           geohash: gcnckjhmf
           latlon: '50.8732,-1.5761'
+    -
+      vid: location
+      tid: '448'
+      langcode: en
+      name: Newport
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '180'
+      uuid: 896b5c48-4c5f-43e8-a19f-58e130eb766f
+      field_address: {  }
+      field_area:
+        -
+          value: '1'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.2952039 50.7003707)'
+          geo_type: Point
+          lat: 50.7003707
+          lon: -1.2952039
+          left: -1.2952039
+          top: 50.7003707
+          right: -1.2952039
+          bottom: 50.7003707
+          geohash: gcp06t8z5d1gx
+          latlon: '50.7003707,-1.2952039'
     -
       vid: location
       tid: '309'
@@ -5846,6 +6053,48 @@ taxonomies:
           bottom: 50.7975
           geohash: gcp0zpksc
           latlon: '50.7975,-1.0924'
+    -
+      vid: location
+      tid: '453'
+      langcode: en
+      name: 'Quay Arts'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '448'
+      uuid: 45c3bda7-516a-49b9-916d-d7f81d4f3cff
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Newport
+          dependent_locality: null
+          postal_code: 'PO30 5BD'
+          sorting_code: null
+          address_line1: '15 Sea Street'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.2922241 50.7019508)'
+          geo_type: Point
+          lat: 50.7019508
+          lon: -1.2922241
+          left: -1.2922241
+          top: 50.7019508
+          right: -1.2922241
+          bottom: 50.7019508
+          geohash: gcp06w502bxv7
+          latlon: '50.7019508,-1.2922241'
     -
       vid: location
       tid: '343'
@@ -7295,6 +7544,48 @@ taxonomies:
           latlon: '50.7972,-1.1049'
     -
       vid: location
+      tid: '455'
+      langcode: en
+      name: 'Trinity Theatre'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '454'
+      uuid: 8f7a259a-de0e-4c27-bb1f-9c11077ef5fa
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Cowes
+          dependent_locality: null
+          postal_code: 'PO31 7QR'
+          sorting_code: null
+          address_line1: 'The Grove'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.2998414 50.7650177)'
+          geo_type: Point
+          lat: 50.7650177
+          lon: -1.2998414
+          left: -1.2998414
+          top: 50.7650177
+          right: -1.2998414
+          bottom: 50.7650177
+          geohash: gcp0f3mrxt0n0
+          latlon: '50.7650177,-1.2998414'
+    -
+      vid: location
       tid: '197'
       langcode: en
       name: 'Turner Sims'
@@ -7582,6 +7873,48 @@ taxonomies:
           bottom: 50.594997
           geohash: gbzpud9chx09
           latlon: '50.594997,-1.205899'
+    -
+      vid: location
+      tid: '456'
+      langcode: en
+      name: 'Ventnor Exchange'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '181'
+      uuid: 319e0496-eff3-4d27-80d7-300565802af3
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Ventnor
+          dependent_locality: null
+          postal_code: 'PO38 1SW'
+          sorting_code: null
+          address_line1: '11 Church Street'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.2062181 50.5946855)'
+          geo_type: Point
+          lat: 50.5946855
+          lon: -1.2062181
+          left: -1.2062181
+          top: 50.5946855
+          right: -1.2062181
+          bottom: 50.5946855
+          geohash: gbzpud3xmhfwg
+          latlon: '50.5946855,-1.2062181'
     -
       vid: location
       tid: '276'
