@@ -8300,6 +8300,19 @@ taxonomies:
           value: 'Bassline and 4x4 garage nights and DJs across the Solent.'
     -
       vid: topic
+      tid: '447'
+      langcode: en
+      name: 'Culture / Music / Big Band & Swing'
+      description__value: "<p>Big band and swing: the dance bands of the 20s, 30s and 40s (Roy Fox, Debroy Somers, Glenn Miller), the swing era and the radio shows that replay it, and today's big bands and swing dances. Swing played as jazz, and anything from bebop on, is Jazz; crooners and light orchestras are Easy Listening; a show about the decade rather than the bands is Retro &amp; Decades. Add Jazz as related when a show has both.</p>"
+      description__format: basic_html
+      weight: '0'
+      parent: '44'
+      uuid: baf3f9c7-7651-4d93-99f1-a14eb0b696de
+      field_reader_summary:
+        -
+          value: 'Big band and swing: the dance bands of the 20s to the 40s and the bands that keep the sound alive, on the radio and at the dance.'
+    -
+      vid: topic
       tid: '351'
       langcode: en
       name: 'Culture / Music / Blues'
@@ -8433,7 +8446,7 @@ taxonomies:
       tid: '437'
       langcode: en
       name: 'Culture / Music / Easy Listening'
-      description__value: '<p>Easy listening: crooners and the American songbook, lounge and cocktail-hour music, light orchestral pop, the gentler end of the charts, and the radio shows and tea dances built on them. Downtempo and lounge electronica are Chillout; show songs are Musicals; swing played as jazz is Jazz.</p>'
+      description__value: '<p>Easy listening: crooners and the American songbook, lounge and cocktail-hour music, light orchestral pop, the gentler end of the charts, and the radio shows and tea dances built on them. Downtempo and lounge electronica are Chillout; show songs are Musicals; the dance bands and swing are Big Band &amp; Swing; swing played as jazz is Jazz.</p>'
       description__format: basic_html
       weight: '0'
       parent: '44'
@@ -8550,7 +8563,7 @@ taxonomies:
       tid: '364'
       langcode: en
       name: 'Culture / Music / Jazz'
-      description__value: '<p>Jazz in all its forms: clubs, concert series, jam sessions, big bands, swing, fusion and jazz-adjacent improvised music. Blues is Blues; soul is Soul; Latin jazz takes Jazz and Latin.</p>'
+      description__value: '<p>Jazz in all its forms: clubs, concert series, jam sessions, bebop to fusion and jazz-adjacent improvised music. The dance bands and the swing era as such are Big Band &amp; Swing (add Jazz as related when a show has both); blues is Blues; soul is Soul; Latin jazz takes Jazz and Latin.</p>'
       description__format: basic_html
       weight: '0'
       parent: '44'
@@ -8740,6 +8753,17 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Ska, 2 Tone and rocksteady bands and nights around the Solent.'
+    -
+      vid: topic
+      tid: '446'
+      langcode: en
+      name: 'Culture / Music / Soca'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '44'
+      uuid: 686fffb6-14b9-4bb3-87ba-0b47e4249dad
+      field_reader_summary: {  }
     -
       vid: topic
       tid: '359'
