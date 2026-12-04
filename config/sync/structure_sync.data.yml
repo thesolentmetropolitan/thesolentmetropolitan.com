@@ -3081,6 +3081,48 @@ taxonomies:
           latlon: '50.909662,-1.405142'
     -
       vid: location
+      tid: '471'
+      langcode: en
+      name: 'Central Hall Southampton'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '139'
+      uuid: 314cddac-cc13-4cab-84ac-62dee423fea7
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Southampton
+          dependent_locality: null
+          postal_code: 'SO14 1NF'
+          sorting_code: null
+          address_line1: 'St Mary Street'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.397203 50.9017308)'
+          geo_type: Point
+          lat: 50.9017308
+          lon: -1.397203
+          left: -1.397203
+          top: 50.9017308
+          right: -1.397203
+          bottom: 50.9017308
+          geohash: gcp184qs4f3gt
+          latlon: '50.9017308,-1.397203'
+    -
+      vid: location
       tid: '341'
       langcode: en
       name: Chichester
@@ -3207,6 +3249,37 @@ taxonomies:
           bottom: 50.782283
           geohash: gcp0zusu4pwt
           latlon: '50.782283,-1.059056'
+    -
+      vid: location
+      tid: '460'
+      langcode: en
+      name: 'Community Kettle'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '141'
+      uuid: 1016c9c5-2300-4a35-abba-bcc42fe3c582
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Cosham
+          dependent_locality: null
+          postal_code: ''
+          sorting_code: null
+          address_line1: '62 High Street'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point: {  }
     -
       vid: location
       tid: '222'
@@ -4046,6 +4119,48 @@ taxonomies:
           latlon: '50.8018,-1.076572'
     -
       vid: location
+      tid: '464'
+      langcode: en
+      name: 'Freemantle Baptist Church'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '139'
+      uuid: 4e6558fc-8ea0-4d27-925d-943c3b344aa0
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Southampton
+          dependent_locality: null
+          postal_code: ''
+          sorting_code: null
+          address_line1: 'Testwood Road'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.4357461 50.9135916)'
+          geo_type: Point
+          lat: 50.9135916
+          lon: -1.4357461
+          left: -1.4357461
+          top: 50.9135916
+          right: -1.4357461
+          bottom: 50.9135916
+          geohash: gcncxkd90tq5g
+          latlon: '50.9135916,-1.4357461'
+    -
+      vid: location
       tid: '450'
       langcode: en
       name: Freshwater
@@ -4214,6 +4329,48 @@ taxonomies:
           bottom: 50.7939
           geohash: gcp0yqtzu
           latlon: '50.7939,-1.1235'
+    -
+      vid: location
+      tid: '463'
+      langcode: en
+      name: 'Grow Room, Helch Market'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '147'
+      uuid: 9d0a77f6-1f50-4517-bbb6-ee8913cc7cc3
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Winchester
+          dependent_locality: null
+          postal_code: ''
+          sorting_code: null
+          address_line1: 'Helch Market'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.3131585 51.0631992)'
+          geo_type: Point
+          lat: 51.0631992
+          lon: -1.3131585
+          left: -1.3131585
+          top: 51.0631992
+          right: -1.3131585
+          bottom: 51.0631992
+          geohash: gcp46pgb9nq01
+          latlon: '51.0631992,-1.3131585'
     -
       vid: location
       tid: '156'
@@ -4950,6 +5107,48 @@ taxonomies:
           latlon: '50.831392,-1.070691'
     -
       vid: location
+      tid: '467'
+      langcode: en
+      name: 'LOST Bournemouth'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '342'
+      uuid: 0e96ef22-2796-434e-8f3d-30bb5fa7f810
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Bournemouth
+          dependent_locality: null
+          postal_code: ''
+          sorting_code: null
+          address_line1: ''
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.880805 50.7202206)'
+          geo_type: Point
+          lat: 50.7202206
+          lon: -1.880805
+          left: -1.880805
+          top: 50.7202206
+          right: -1.880805
+          bottom: 50.7202206
+          geohash: gcn8t1q6wn6jh
+          latlon: '50.7202206,-1.880805'
+    -
+      vid: location
       tid: '227'
       langcode: en
       name: 'Mansell Park'
@@ -5375,6 +5574,48 @@ taxonomies:
           bottom: 50.905725
           geohash: gcp18555r4fj
           latlon: '50.905725,-1.401827'
+    -
+      vid: location
+      tid: '466'
+      langcode: en
+      name: 'Panero Lounge'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '141'
+      uuid: 689effba-144a-461f-9f27-e175fa50a614
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Portsmouth
+          dependent_locality: null
+          postal_code: ''
+          sorting_code: null
+          address_line1: ''
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.088634 50.7856221)'
+          geo_type: Point
+          lat: 50.7856221
+          lon: -1.088634
+          left: -1.088634
+          top: 50.7856221
+          right: -1.088634
+          bottom: 50.7856221
+          geohash: gcp0zjpr8ypsh
+          latlon: '50.7856221,-1.088634'
     -
       vid: location
       tid: '206'
@@ -6437,6 +6678,48 @@ taxonomies:
           latlon: '50.908417,-1.405101'
     -
       vid: location
+      tid: '468'
+      langcode: en
+      name: Sobar
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '139'
+      uuid: 47958422-014c-425d-9eee-b34b2fb4c5f8
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Southampton
+          dependent_locality: null
+          postal_code: ''
+          sorting_code: null
+          address_line1: ''
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.3952631 50.9178473)'
+          geo_type: Point
+          lat: 50.9178473
+          lon: -1.3952631
+          left: -1.3952631
+          top: 50.9178473
+          right: -1.3952631
+          bottom: 50.9178473
+          geohash: gcp18m21bn8qj
+          latlon: '50.9178473,-1.3952631'
+    -
+      vid: location
       tid: '140'
       langcode: en
       name: Solent
@@ -6473,6 +6756,48 @@ taxonomies:
           bottom: 50.815
           geohash: gcp15d9f
           latlon: '50.815,-1.25'
+    -
+      vid: location
+      tid: '461'
+      langcode: en
+      name: 'Solent University'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '139'
+      uuid: 8f3d8d1e-0710-4c34-9f55-2dd4a79bdf2f
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Southampton
+          dependent_locality: null
+          postal_code: 'SO14 0YN'
+          sorting_code: null
+          address_line1: 'East Park Terrace'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.4005163 50.9086815)'
+          geo_type: Point
+          lat: 50.9086815
+          lon: -1.4005163
+          left: -1.4005163
+          top: 50.9086815
+          right: -1.4005163
+          bottom: 50.9086815
+          geohash: gcp185shtd565
+          latlon: '50.9086815,-1.4005163'
     -
       vid: location
       tid: '139'
@@ -6536,6 +6861,48 @@ taxonomies:
           bottom: 50.90851
           geohash: gcncxgxgxf
           latlon: '50.90851,-1.40626'
+    -
+      vid: location
+      tid: '470'
+      langcode: en
+      name: 'Southampton City Art Gallery'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '139'
+      uuid: 4042b94e-0034-42d1-8d38-4c2e48ccf667
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Southampton
+          dependent_locality: null
+          postal_code: 'SO14 7LP'
+          sorting_code: null
+          address_line1: 'Civic Centre, Commercial Road'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.4064592 50.9084072)'
+          geo_type: Point
+          lat: 50.9084072
+          lon: -1.4064592
+          left: -1.4064592
+          top: 50.9084072
+          right: -1.4064592
+          bottom: 50.9084072
+          geohash: gcncxgxfgnujb
+          latlon: '50.9084072,-1.4064592'
     -
       vid: location
       tid: '257'
@@ -6819,6 +7186,48 @@ taxonomies:
           bottom: 50.796922
           geohash: gcp0zpr38bxd
           latlon: '50.796922,-1.088634'
+    -
+      vid: location
+      tid: '469'
+      langcode: en
+      name: "St Mary's Church, Portchester Castle"
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '381'
+      uuid: bcd1caf3-a552-45bb-824c-f191d708c73b
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Portchester
+          dependent_locality: null
+          postal_code: 'PO16 9QW'
+          sorting_code: null
+          address_line1: 'Church Road'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.1133298 50.8366056)'
+          geo_type: Point
+          lat: 50.8366056
+          lon: -1.1133298
+          left: -1.1133298
+          top: 50.8366056
+          right: -1.1133298
+          bottom: 50.8366056
+          geohash: gcp1nwt29w1hs
+          latlon: '50.8366056,-1.1133298'
     -
       vid: location
       tid: '312'
@@ -7540,6 +7949,37 @@ taxonomies:
           latlon: '50.907238,-1.405298'
     -
       vid: location
+      tid: '465'
+      langcode: en
+      name: 'The Sugar Shack'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '141'
+      uuid: a8c43a59-3c3a-4d40-9391-667d386db4d7
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Portsmouth
+          dependent_locality: null
+          postal_code: ''
+          sorting_code: null
+          address_line1: ''
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point: {  }
+    -
+      vid: location
       tid: '148'
       langcode: en
       name: 'The Vault, Winchester'
@@ -7809,6 +8249,48 @@ taxonomies:
           bottom: 51.06269
           geohash: gcp43xtmtrmf
           latlon: '51.06269,-1.332889'
+    -
+      vid: location
+      tid: '462'
+      langcode: en
+      name: 'Unloc, Portsmouth Guildhall'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '141'
+      uuid: 1ff0422c-b3b5-47e3-b318-aece8f0d64e0
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Portsmouth
+          dependent_locality: null
+          postal_code: 'PO1 2AB'
+          sorting_code: null
+          address_line1: 'Guildhall Walk'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.0928974 50.7970316)'
+          geo_type: Point
+          lat: 50.7970316
+          lon: -1.0928974
+          left: -1.0928974
+          top: 50.7970316
+          right: -1.0928974
+          bottom: 50.7970316
+          geohash: gcp0zpk4jth8k
+          latlon: '50.7970316,-1.0928974'
     -
       vid: location
       tid: '316'
@@ -8326,6 +8808,48 @@ taxonomies:
           bottom: 51.061763
           geohash: gcp46pt276s8
           latlon: '51.061763,-1.311004'
+    -
+      vid: location
+      tid: '472'
+      langcode: en
+      name: 'Wood Mill Activities Centre'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '139'
+      uuid: a1bec3fb-077b-4504-95c8-73f4b690575b
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Southampton
+          dependent_locality: null
+          postal_code: 'SO18 2JR'
+          sorting_code: null
+          address_line1: 'Woodmill Lane'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.3711095 50.9328597)'
+          geo_type: Point
+          lat: 50.9328597
+          lon: -1.3711095
+          left: -1.3711095
+          top: 50.9328597
+          right: -1.3711095
+          bottom: 50.9328597
+          geohash: gcp1bb196v4ws
+          latlon: '50.9328597,-1.3711095'
     -
       vid: location
       tid: '168'
