@@ -1119,39 +1119,41 @@ function _customsolent_preprocess_event_rota(\Drupal\node\NodeInterface $node, a
   $variables['event_recurrence_text'] = $text;
   $variables['event_recurrence_times'] = $same_times;
   $variables['event_recurrence_lines'] = [$text . ($same_times !== '' ? ', ' . $same_times : '')];
-  $variables['event_next_dates'] = array_slice($variables['event_next_dates'] ?? [], 0, 1);
+  // A date in another year than this one says so ("Sat 16 Jan 2027"), on
+  // the cards and in the rota alike: a rota that runs from December into
+  // the new year must not leave the reader to work out which January.
+  $this_year = (new \DateTimeImmutable('@' . \Drupal::time()->getRequestTime()))->setTimezone(new \DateTimeZone($rota[0]['tz']))->format('Y');
+  $date_text = static function (array $row) use ($this_year): string {
+    $start = (new \DateTimeImmutable('@' . $row['start']))->setTimezone(new \DateTimeZone($row['tz']));
+    return $start->format('D j M') . ($start->format('Y') !== $this_year ? ' ' . $start->format('Y') : '');
+  };
+  $variables['event_next_dates'] = [$date_text($rota[0])];
 
   if (($variables['view_mode'] ?? '') !== 'full') {
     return;
   }
   foreach (array_slice($rota, 0, 8) as $i => $row) {
-    $tz = new \DateTimeZone($row['tz']);
-    $start = (new \DateTimeImmutable('@' . $row['start']))->setTimezone($tz);
-    // The venue of the date: a one-off move ("Moved to", on the event's
-    // changes to particular dates) first, then the sub-event's.
+    // The venue of the date is its sub-event's. (A "Moved to" venue among
+    // the event's changes to particular dates is for an ordinary event; on
+    // an event with sub-events the rows say where.) A note on the date
+    // ("Date to be confirmed") is printed with it.
     $x = customsolent_helpers_exception_for($node, $row['usual_start'] ?? $row['start'], $row['tz']);
-    $terms = [];
-    if ($x && $x['new_venue']) {
-      $terms = [$x['new_venue']];
-    }
-    elseif ($row['sub'] && !$row['sub']->get('field_where')->isEmpty()) {
-      $terms = $row['sub']->get('field_where')->referencedEntities();
-    }
     $venues = [];
-    foreach ($terms as $term) {
-      $variables['where_cache']['#cache']['tags'] = array_merge($variables['where_cache']['#cache']['tags'], _customsolent_location_cache_tags($term));
-      $venues[] = [
-        'name' => $term->getName(),
-        'area' => _customsolent_location_where($term)['area'],
-        'url' => customsolent_helpers_place_url($term),
-      ];
+    if ($row['sub'] && !$row['sub']->get('field_where')->isEmpty()) {
+      foreach ($row['sub']->get('field_where')->referencedEntities() as $term) {
+        $variables['where_cache']['#cache']['tags'] = array_merge($variables['where_cache']['#cache']['tags'], _customsolent_location_cache_tags($term));
+        $venues[] = [
+          'name' => $term->getName(),
+          'area' => _customsolent_location_where($term)['area'],
+          'url' => customsolent_helpers_place_url($term),
+        ];
+      }
     }
     $variables['event_rota'][] = [
-      // The year only when the date is far enough off to be mistaken for
-      // this year's.
-      'date' => $start->format('D j M') . ($row['start'] - \Drupal::time()->getRequestTime() > 300 * 86400 ? ' ' . $start->format('Y') : ''),
+      'date' => $date_text($row),
       'times' => $same_times === '' ? customsolent_helpers_times_text($row['start'], $row['end_entered'], $row['tz']) : '',
       'venues' => $venues,
+      'note' => $x ? $x['note'] : '',
       'next' => $i === 0,
     ];
   }

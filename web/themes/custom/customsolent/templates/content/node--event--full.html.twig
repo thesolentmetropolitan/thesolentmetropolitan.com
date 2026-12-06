@@ -272,6 +272,7 @@
               {%- for venue in row.venues -%}
                 {% if venue.url %}<a href="{{ venue.url }}">{{ venue.name }}</a>{% else %}{{ venue.name }}{% endif %}{% if venue.area %}<span class="slnt-event-rota__area">, {{ venue.area }}</span>{% endif %}{% if not loop.last %}; {% endif %}
               {%- endfor -%}
+              {% if row.note %}<span class="slnt-event-rota__note">{{ row.note }}</span>{% endif %}
             </span>
           </li>
         {% endfor %}

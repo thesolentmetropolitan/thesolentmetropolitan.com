@@ -389,6 +389,13 @@
   font-weight: 400;
 }
 
+.slnt-event-rota__note {
+  display: block;
+  color: var(--text-mid, #555);
+  font-weight: 400;
+  font-style: italic;
+}
+
 /* A station's panel (EPG): Today on the station and, on a desktop to its
    right, the stack of its links; on a phone one column, the links after
    the schedule (their order in the markup). Stands off from the standfirst as the
