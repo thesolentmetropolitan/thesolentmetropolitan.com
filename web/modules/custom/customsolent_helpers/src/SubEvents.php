@@ -193,14 +193,44 @@ final class SubEvents {
    * it), or NULL.
    */
   public function subEventFor(NodeInterface $container, int $start): ?NodeInterface {
+    return $this->subEventsFor($container, $start)[0] ?? NULL;
+  }
+
+  /**
+   * Every sub-event with a date starting at that moment, in the order
+   * entered: usually one, two when two venues are on the same morning.
+   *
+   * @return \Drupal\node\NodeInterface[]
+   */
+  public function subEventsFor(NodeInterface $container, int $start): array {
+    $found = [];
     foreach ($this->subEvents($container) as $sub) {
       foreach ($sub->get('field_when') as $item) {
         if ((int) $item->value === $start) {
-          return $sub;
+          $found[] = $sub;
+          break;
         }
       }
     }
-    return NULL;
+    return $found;
+  }
+
+  /**
+   * Ids of the containing events with a sub-event organised by the given
+   * organisation: an organiser of one venue's dates only (its own café
+   * under a shared name) is named on the sub-event, not on the event.
+   *
+   * @return int[]
+   */
+  public function containersOrganisedBy(int $organisation_nid): array {
+    if (!$this->enabled() || $organisation_nid <= 0) {
+      return [];
+    }
+    return array_map('intval', $this->database->query(
+      'SELECT DISTINCT s.entity_id FROM {' . self::TABLE . '} s
+       JOIN {node__field_organisers} o ON o.entity_id = s.field_sub_events_target_id AND o.deleted = 0
+       WHERE s.deleted = 0 AND o.field_organisers_target_id = :nid',
+      [':nid' => $organisation_nid])->fetchCol());
   }
 
   /**
@@ -235,6 +265,7 @@ final class SubEvents {
     $default_tz = \Drupal::config('system.date')->get('timezone.default') ?: 'Europe/London';
     $nid = (int) $container->id();
     $rows = [];
+    $taken = [];
     foreach ($container->get('field_when') as $item) {
       $start = (int) $item->value;
       if ($start <= 0) {
@@ -260,7 +291,12 @@ final class SubEvents {
       if ($break && $break['kind'] === 'closure') {
         continue;
       }
-      $rows[] = $instance + ['sub' => $this->subEventFor($container, $start)];
+      // Two sub-events on at the same moment (two venues the same
+      // morning) are two dates in the copy: the first goes to the first
+      // sub-event with that start, the second to the next.
+      $taken[$start] = ($taken[$start] ?? -1) + 1;
+      $owners = $this->subEventsFor($container, $start);
+      $rows[] = $instance + ['sub' => $owners[$taken[$start]] ?? ($owners[0] ?? NULL)];
     }
     usort($rows, static fn(array $a, array $b) => $a['start'] <=> $b['start']);
     return $limit ? array_slice($rows, 0, $limit) : $rows;
@@ -290,9 +326,34 @@ final class SubEvents {
    * any other event, or a containing event with no date to come, as it
    * is.
    */
-  public function displayed(NodeInterface $node): NodeInterface {
-    $next = $this->rota($node, 1)[0] ?? NULL;
-    return ($next && $next['sub']) ? $this->effective($node, $next['sub']) : $node;
+  public function displayed(NodeInterface $node, ?int $now = NULL): NodeInterface {
+    $rota = $this->rota($node, 4, $now);
+    $next = $rota[0] ?? NULL;
+    if (!$next || !$next['sub']) {
+      return $node;
+    }
+    $shown = $this->effective($node, $next['sub']);
+    // Two sub-events on at the next moment: the card is for both, so it
+    // names both venues and, where they differ, both organisers.
+    foreach (array_slice($rota, 1) as $row) {
+      if ($row['start'] !== $next['start'] || !$row['sub']) {
+        continue;
+      }
+      $also = $this->effective($node, $row['sub']);
+      foreach (['field_where', 'field_organisers'] as $name) {
+        if (!$shown->hasField($name)) {
+          continue;
+        }
+        $have = array_column($shown->get($name)->getValue(), 'target_id');
+        foreach ($also->get($name)->getValue() as $value) {
+          if (!in_array($value['target_id'], $have)) {
+            $shown->get($name)->appendItem($value);
+            $have[] = $value['target_id'];
+          }
+        }
+      }
+    }
+    return $shown;
   }
 
   /**

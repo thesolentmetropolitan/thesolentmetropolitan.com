@@ -339,11 +339,22 @@ class ContentRelations {
       ->condition('field_when.end_value', strtotime('today'), '>=')
       ->sort('field_when.value', 'ASC')
       ->execute();
-    if (!$ids) {
-      return [];
-    }
     // A recurring event matches once per future instance; keep each once.
-    return array_values($storage->loadMultiple(array_unique($ids)));
+    $events = $ids ? $storage->loadMultiple(array_unique($ids)) : [];
+    // An organisation that runs one venue's dates of an event with
+    // sub-events is named on that sub-event, which is never listed: the
+    // event it is part of stands for it here.
+    $extra = array_diff(customsolent_helpers_sub_events()->containersOrganisedBy($nid), array_keys($events));
+    if ($extra) {
+      foreach ($storage->loadMultiple($extra) as $container) {
+        if ($container->isPublished() && !customsolent_helpers_event_has_ended($container)) {
+          $events[(int) $container->id()] = $container;
+        }
+      }
+      $next = static fn(NodeInterface $event): int => customsolent_helpers_event_next_instance($event)['start'] ?? PHP_INT_MAX;
+      uasort($events, static fn(NodeInterface $a, NodeInterface $b) => $next($a) <=> $next($b));
+    }
+    return array_values($events);
   }
 
   /**

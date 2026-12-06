@@ -1093,7 +1093,7 @@ function _customsolent_preprocess_event_shared_extras($node, array &$variables):
  *     "Regular event" when it is all at one venue).
  *   - event_next_dates — the one next date: the venue printed under it is
  *     that date's, so the dates after it are left to the rota.
- *   - event_rota — the coming dates, up to eight, each {date, times,
+ *   - event_rota — the coming dates, up to ten, each {date, times,
  *     venues: [{name, area, url}], next: bool}; on the page only.
  *   - where_cache gains the sub-events' cache tags.
  */
@@ -1128,19 +1128,31 @@ function _customsolent_preprocess_event_rota(\Drupal\node\NodeInterface $node, a
     return $start->format('D j M') . ($start->format('Y') !== $this_year ? ' ' . $start->format('Y') : '');
   };
   $variables['event_next_dates'] = [$date_text($rota[0])];
+  // By the date at the top, only the notes of that date (and the dates it
+  // is not on): the notes of later dates are printed with them in the
+  // rota, where they cannot be read as being about the next one.
+  $next_prefix = (new \DateTimeImmutable('@' . ($rota[0]['usual_start'] ?? $rota[0]['start'])))->setTimezone(new \DateTimeZone($rota[0]['tz']))->format('D j M') . ': ';
+  $variables['event_break_notices'] = array_values(array_filter(
+    $variables['event_break_notices'] ?? [],
+    static fn($notice): bool => !preg_match('/^\\w{3} \\d{1,2} \\w{3}: /', (string) $notice) || str_starts_with((string) $notice, $next_prefix),
+  ));
 
   if (($variables['view_mode'] ?? '') !== 'full') {
     return;
   }
-  foreach (array_slice($rota, 0, 8) as $i => $row) {
+  $all_exceptions = customsolent_helpers_event_exceptions($node);
+  foreach (array_slice($rota, 0, 10) as $i => $row) {
     // The venue of the date is its sub-event's. (A "Moved to" venue among
     // the event's changes to particular dates is for an ordinary event; on
     // an event with sub-events the rows say where.) A note on the date
     // ("Date to be confirmed") is printed with it.
-    $x = customsolent_helpers_exception_for($node, $row['usual_start'] ?? $row['start'], $row['tz']);
+    // A note that names a venue ("At") is that venue's row's alone, so
+    // with two venues on the same morning each keeps its own.
     $venues = [];
+    $venue_tids = [];
     if ($row['sub'] && !$row['sub']->get('field_where')->isEmpty()) {
       foreach ($row['sub']->get('field_where')->referencedEntities() as $term) {
+        $venue_tids[] = (int) $term->id();
         $variables['where_cache']['#cache']['tags'] = array_merge($variables['where_cache']['#cache']['tags'], _customsolent_location_cache_tags($term));
         $venues[] = [
           'name' => $term->getName(),
@@ -1149,11 +1161,19 @@ function _customsolent_preprocess_event_rota(\Drupal\node\NodeInterface $node, a
         ];
       }
     }
+    $day = (new \DateTimeImmutable('@' . ($row['usual_start'] ?? $row['start'])))->setTimezone(new \DateTimeZone($row['tz']))->format('Y-m-d');
+    $note = '';
+    foreach ($all_exceptions[$day] ?? [] as $x_row) {
+      if ($x_row['note'] !== '' && ($x_row['venue'] === NULL || in_array($x_row['venue'], $venue_tids, TRUE))) {
+        $note = $x_row['note'];
+        break;
+      }
+    }
     $variables['event_rota'][] = [
       'date' => $date_text($row),
       'times' => $same_times === '' ? customsolent_helpers_times_text($row['start'], $row['end_entered'], $row['tz']) : '',
       'venues' => $venues,
-      'note' => $x ? $x['note'] : '',
+      'note' => $note,
       'next' => $i === 0,
     ];
   }
