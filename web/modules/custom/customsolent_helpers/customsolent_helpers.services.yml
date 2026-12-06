@@ -22,3 +22,14 @@ services:
     arguments: ['@datetime.time']
     tags:
       - { name: event_subscriber }
+  # Sub-events: one event at different venues on different dates. All of
+  # the logic; the hooks and the theme call it.
+  customsolent_helpers.sub_events:
+    class: Drupal\customsolent_helpers\SubEvents
+    arguments: ['@entity_type.manager', '@database']
+  # A sub-event's own address leads to its containing event.
+  customsolent_helpers.sub_event_redirect:
+    class: Drupal\customsolent_helpers\EventSubscriber\SubEventRedirectSubscriber
+    arguments: ['@customsolent_helpers.sub_events', '@current_route_match']
+    tags:
+      - { name: event_subscriber }

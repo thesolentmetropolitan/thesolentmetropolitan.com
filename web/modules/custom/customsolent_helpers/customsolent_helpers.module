@@ -947,6 +947,114 @@ function customsolent_helpers_node_presave(\Drupal\node\NodeInterface $node): vo
   if ($node->isNew()) {
     customsolent_helpers_own_recurrence_rules($node, TRUE);
   }
+  if ($node->bundle() === 'event') {
+    // A sub-event entered inline has no title field to fill in: it is
+    // filed under its containing event's title and venue, set here as the
+    // containing event is saved (the inline form saves the sub-events
+    // first, so a new one needs something to be saved with).
+    if (trim((string) $node->label()) === '') {
+      $node->setTitle((string) t('Sub-event'));
+    }
+    customsolent_helpers_sub_events()->syncTitles($node);
+  }
+}
+
+/**
+ * The sub-events service: one event at different venues on different
+ * dates (see \Drupal\customsolent_helpers\SubEvents).
+ */
+function customsolent_helpers_sub_events(): \Drupal\customsolent_helpers\SubEvents {
+  return \Drupal::service('customsolent_helpers.sub_events');
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_predelete() for node.
+ *
+ * An event's sub-events go with it.
+ */
+function customsolent_helpers_node_predelete(\Drupal\node\NodeInterface $node): void {
+  if ($node->bundle() === 'event') {
+    customsolent_helpers_sub_events()->deleteWith($node);
+  }
+}
+
+/**
+ * Implements hook_inline_entity_form_table_fields_alter().
+ *
+ * The rows of an event's "Dates and venues" are told apart by venue and
+ * dates, not by title (every sub-event is filed under the containing
+ * event's) or status.
+ */
+function customsolent_helpers_inline_entity_form_table_fields_alter(array &$fields, array $context): void {
+  if (($context['field_name'] ?? '') !== \Drupal\customsolent_helpers\SubEvents::FIELD) {
+    return;
+  }
+  $fields = [
+    'sub_event_where' => ['type' => 'callback', 'label' => t('Where'), 'weight' => 1, 'callback' => '_customsolent_helpers_sub_event_row_where'],
+    'sub_event_when' => ['type' => 'callback', 'label' => t('When'), 'weight' => 2, 'callback' => '_customsolent_helpers_sub_event_row_when'],
+  ];
+}
+
+/**
+ * Inline Entity Form table callback: a sub-event's venue.
+ */
+function _customsolent_helpers_sub_event_row_where(\Drupal\Core\Entity\EntityInterface $entity, array $variables): string {
+  return customsolent_helpers_sub_events()->rowWhere($entity);
+}
+
+/**
+ * Inline Entity Form table callback: a sub-event's dates.
+ */
+function _customsolent_helpers_sub_event_row_when(\Drupal\Core\Entity\EntityInterface $entity, array $variables): string {
+  return customsolent_helpers_sub_events()->rowWhen($entity);
+}
+
+/**
+ * Implements hook_query_TAG_alter() for node_access.
+ *
+ * Hides sub-events from every listing of nodes: each view (none turns
+ * query rewriting off) and each access-checked entity query carries this
+ * tag, so a listing made later is covered without knowing about
+ * sub-events. Readers meet only the containing event, which presents the
+ * sub-event whose date is next.
+ *
+ * Not on admin pages: editors find sub-events in the content list. A
+ * query is narrowed by its node table when that is the base table or
+ * inner-joined (site search reads the search index joined to nodes);
+ * nodes reached through an optional relationship are left alone.
+ */
+function customsolent_helpers_query_node_access_alter(\Drupal\Core\Database\Query\AlterableInterface $query): void {
+  if (!\Drupal::service('router.admin_context')->isAdminRoute()) {
+    _customsolent_helpers_exclude_sub_events($query);
+  }
+}
+
+/**
+ * Implements hook_query_TAG_alter() for simple_sitemap.
+ *
+ * The sitemap lists nodes with access checks off (it checks each one
+ * later), so the node access tag never reaches it. A sub-event's address
+ * only redirects; it has no place in the sitemap.
+ */
+function customsolent_helpers_query_simple_sitemap_alter(\Drupal\Core\Database\Query\AlterableInterface $query): void {
+  _customsolent_helpers_exclude_sub_events($query);
+}
+
+/**
+ * Narrows a select on the node tables to nodes that are not sub-events.
+ */
+function _customsolent_helpers_exclude_sub_events(\Drupal\Core\Database\Query\AlterableInterface $query): void {
+  $sub_events = customsolent_helpers_sub_events();
+  if (!$query instanceof \Drupal\Core\Database\Query\SelectInterface || !$sub_events->enabled()) {
+    return;
+  }
+  foreach ($query->getTables() as $alias => $info) {
+    if (in_array($info['table'], ['node', 'node_field_data'], TRUE)
+      && (empty($info['join type']) || strtoupper((string) $info['join type']) === 'INNER')) {
+      $sub_events->exclude($query, "$alias.nid");
+      return;
+    }
+  }
 }
 
 /**
@@ -2210,7 +2318,7 @@ function customsolent_helpers_place_panel(array $place): array {
         FROM {node__field_when} w
         JOIN {node_field_data} n ON n.nid = w.entity_id AND n.default_langcode = 1
         WHERE n.status = 1 AND n.type = 'event'
-          AND w.entity_id IN (SELECT entity_id FROM {node__field_where} WHERE field_where_target_id IN (:tids[]))
+          AND w.entity_id IN (SELECT entity_id FROM {node__field_where} WHERE field_where_target_id IN (:tids[]))" . customsolent_helpers_sub_events()->notInSql('n.nid') . "
           AND w.field_when_end_value > :now
         GROUP BY w.entity_id ORDER BY next_start ASC", [':tids[]' => $tids, ':now' => $now])->fetchAllKeyed();
       $count = count($rows);
@@ -2278,7 +2386,7 @@ function customsolent_helpers_places_with_content(): array {
   $now = \Drupal::time()->getRequestTime();
   $tids = $db->query("SELECT DISTINCT w.field_where_target_id FROM {node__field_where} w
     JOIN {node_field_data} n ON n.nid = w.entity_id
-    WHERE n.status = 1 AND (
+    WHERE n.status = 1" . customsolent_helpers_sub_events()->notInSql('n.nid') . " AND (
       n.type IN (:types[])
       OR (n.type = :event AND w.entity_id IN (SELECT entity_id FROM {node__field_when} WHERE field_when_end_value > :now))
         )", [':types[]' => ['organisation', 'series', 'article', 'link'], ':event' => 'event', ':now' => $now])->fetchCol();

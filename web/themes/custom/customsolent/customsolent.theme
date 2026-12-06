@@ -2451,7 +2451,7 @@ function _customsolent_formats_used_in_scope(array $scope_ids, array $types): ar
        WHERE n.status = 1 AND n.type IN (:types[]) AND f.entity_id IN (
          SELECT entity_id FROM {node__field_primary_topic} WHERE field_primary_topic_target_id IN (:scope[])
          UNION SELECT entity_id FROM {node__field_related_topics} WHERE field_related_topics_target_id IN (:scope[])
-       )', [':types[]' => $types, ':scope[]' => $scope_ids])->fetchCol());
+       )' . customsolent_helpers_sub_events()->notInSql('n.nid'), [':types[]' => $types, ':scope[]' => $scope_ids])->fetchCol());
   }
   return $cache[$key];
 }
@@ -2640,7 +2640,7 @@ function _customsolent_facet_values_used(string $field, array $types, array $sco
   if (!isset($cache[$key])) {
     $sql = "SELECT DISTINCT f.{$field}_target_id FROM {node__{$field}} f
        JOIN {node_field_data} n ON n.nid = f.entity_id
-       WHERE n.status = 1 AND n.type IN (:types[])";
+       WHERE n.status = 1 AND n.type IN (:types[])" . customsolent_helpers_sub_events()->notInSql('n.nid');
     $args = [':types[]' => $types];
     if ($scope_ids) {
       $sql .= " AND f.entity_id IN (
@@ -2905,11 +2905,13 @@ function _customsolent_topic_scope_stats(array $tids): array {
     $primary->addField('n', 'nid'); $primary->addField('n', 'type');
     $primary->addField('p', 'field_primary_topic_target_id', 'tid');
     $primary->condition('n.type', $types, 'IN')->condition('p.field_primary_topic_target_id', $tids, 'IN');
+    customsolent_helpers_sub_events()->exclude($primary, 'n.nid');
     $related = $db->select('node__field_related_topics', 'r');
     $related->join('node_field_data', 'n', 'n.nid = r.entity_id AND n.status = 1');
     $related->addField('n', 'nid'); $related->addField('n', 'type');
     $related->addField('r', 'field_related_topics_target_id', 'tid');
     $related->condition('n.type', $types, 'IN')->condition('r.field_related_topics_target_id', $tids, 'IN');
+    customsolent_helpers_sub_events()->exclude($related, 'n.nid');
     return array_merge($primary->execute()->fetchAll(), $related->execute()->fetchAll());
   };
 
@@ -4597,7 +4599,7 @@ function _customsolent_preprocess_related_content(\Drupal\node\NodeInterface $no
       }
     }
   }
-  $reverse = \Drupal::database()->query('SELECT r.entity_id FROM {node__field_related_content} r JOIN {node_field_data} n ON n.nid = r.entity_id AND n.default_langcode = 1 WHERE r.field_related_content_target_id = :nid ORDER BY n.title', [':nid' => $node->id()])->fetchCol();
+  $reverse = \Drupal::database()->query('SELECT r.entity_id FROM {node__field_related_content} r JOIN {node_field_data} n ON n.nid = r.entity_id AND n.default_langcode = 1 WHERE r.field_related_content_target_id = :nid' . customsolent_helpers_sub_events()->notInSql('n.nid') . ' ORDER BY n.title', [':nid' => $node->id()])->fetchCol();
   if ($reverse) {
     foreach (\Drupal::entityTypeManager()->getStorage('node')->loadMultiple(array_map('intval', $reverse)) as $other) {
       if (!isset($seen[(int) $other->id()])) {

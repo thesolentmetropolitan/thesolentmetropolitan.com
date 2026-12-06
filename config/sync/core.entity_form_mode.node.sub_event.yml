@@ -1,0 +1,11 @@
+uuid: cbbecd88-6095-4efc-bb9e-613d2c37e946
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.sub_event
+label: Sub-event
+description: 'The inline form of a sub-event on its containing event: only what a sub-event says for itself.'
+targetEntityType: node
+cache: true

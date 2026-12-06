@@ -1,0 +1,26 @@
+uuid: f6990a80-8cca-4644-9578-d85ca3e291fc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sub_events
+    - node.type.event
+id: node.event.field_sub_events
+field_name: field_sub_events
+entity_type: node
+bundle: event
+label: 'Dates and venues'
+description: 'For one event that is at different venues on different dates (a repair café that moves between four halls). Add a row for each venue with its own dates. Readers see this one event, showing the venue of whichever date is next; the rows are never listed on their own. Anything a row leaves blank is taken from this event. Leave empty for an ordinary event.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      event: event
+    sort:
+      field: _none
+    auto_create: false
+field_type: entity_reference
