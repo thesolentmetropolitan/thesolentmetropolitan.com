@@ -2405,13 +2405,13 @@ taxonomies:
           latlon: '50.798046,-1.063888'
     -
       vid: location
-      tid: '449'
+      tid: '454'
       langcode: en
       name: 'Apollo Theatre'
       description__value: null
       description__format: null
       weight: '0'
-      parent: '448'
+      parent: '449'
       uuid: 4ff48d94-2e0e-4660-8270-5861c48ae1ef
       field_address:
         -
@@ -2435,16 +2435,16 @@ taxonomies:
       field_extent: {  }
       field_point:
         -
-          value: 'POINT (-1.2925498 50.6997901)'
+          value: 'POINT (-1.29255 50.69979)'
           geo_type: Point
-          lat: 50.6997901
-          lon: -1.2925498
-          left: -1.2925498
-          top: 50.6997901
-          right: -1.2925498
-          bottom: 50.6997901
-          geohash: gcp06tdg9mvh2
-          latlon: '50.6997901,-1.2925498'
+          lat: 50.69979
+          lon: -1.29255
+          left: -1.29255
+          top: 50.69979
+          right: -1.29255
+          bottom: 50.69979
+          geohash: gcp06tdg9m
+          latlon: '50.69979,-1.29255'
     -
       vid: location
       tid: '301'
@@ -2470,6 +2470,48 @@ taxonomies:
           bottom: 50.793697
           geohash: gcp0yydqxzkh
           latlon: '50.793697,-1.106191'
+    -
+      vid: location
+      tid: '474'
+      langcode: en
+      name: 'Auckland Arms'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '257'
+      uuid: 6c4b6273-b3a4-4696-8467-6debf5b4c773
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Portsmouth
+          dependent_locality: null
+          postal_code: 'PO5 3NB'
+          sorting_code: null
+          address_line1: 'Netley Road'
+          address_line2: ' Southsea'
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.091211 50.783972)'
+          geo_type: Point
+          lat: 50.783972
+          lon: -1.091211
+          left: -1.091211
+          top: 50.783972
+          right: -1.091211
+          bottom: 50.783972
+          geohash: gcp0zhvqhfw0
+          latlon: '50.783972,-1.091211'
     -
       vid: location
       tid: '347'
@@ -3201,6 +3243,48 @@ taxonomies:
           latlon: '50.7959,-1.0928'
     -
       vid: location
+      tid: '476'
+      langcode: en
+      name: 'City Centre'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '139'
+      uuid: 32c28477-6aaa-4c5a-934a-305c48a062ff
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: ''
+          dependent_locality: null
+          postal_code: ''
+          sorting_code: null
+          address_line1: ''
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.40415 50.9027)'
+          geo_type: Point
+          lat: 50.9027
+          lon: -1.40415
+          left: -1.40415
+          top: 50.9027
+          right: -1.40415
+          bottom: 50.9027
+          geohash: gcp184998z
+          latlon: '50.9027,-1.40415'
+    -
+      vid: location
       tid: '267'
       langcode: en
       name: 'Clarence Pier, Southsea'
@@ -3364,7 +3448,7 @@ taxonomies:
           latlon: '50.844219826987,-1.0681977932852'
     -
       vid: location
-      tid: '454'
+      tid: '455'
       langcode: en
       name: Cowes
       description__value: null
@@ -3506,13 +3590,13 @@ taxonomies:
           latlon: '50.7931,-1.1322'
     -
       vid: location
-      tid: '451'
+      tid: '453'
       langcode: en
       name: 'Dimbola Museum & Galleries'
       description__value: null
       description__format: null
       weight: '0'
-      parent: '450'
+      parent: '452'
       uuid: fbcdec65-3198-4f10-8277-835397504f7c
       field_address:
         -
@@ -3536,16 +3620,16 @@ taxonomies:
       field_extent: {  }
       field_point:
         -
-          value: 'POINT (-1.5153904 50.6724046)'
+          value: 'POINT (-1.51539 50.672405)'
           geo_type: Point
-          lat: 50.6724046
-          lon: -1.5153904
-          left: -1.5153904
-          top: 50.6724046
-          right: -1.5153904
-          bottom: 50.6724046
-          geohash: gcnbm88s0ug52
-          latlon: '50.6724046,-1.5153904'
+          lat: 50.672405
+          lon: -1.51539
+          left: -1.51539
+          top: 50.672405
+          right: -1.51539
+          bottom: 50.672405
+          geohash: gcnbm88s0ugm
+          latlon: '50.672405,-1.51539'
     -
       vid: location
       tid: '383'
@@ -3717,20 +3801,22 @@ taxonomies:
           given_name: null
           additional_name: null
           family_name: null
-      field_area: {  }
+      field_area:
+        -
+          value: '0'
       field_extent: {  }
       field_point:
         -
-          value: 'POINT (-1.3036 51.0537)'
+          value: 'POINT (-1.3071 51.0511)'
           geo_type: Point
-          lat: 51.0537
-          lon: -1.3036
-          left: -1.3036
-          top: 51.0537
-          right: -1.3036
-          bottom: 51.0537
-          geohash: gcp46q49r
-          latlon: '51.0537,-1.3036'
+          lat: 51.0511
+          lon: -1.3071
+          left: -1.3071
+          top: 51.0511
+          right: -1.3071
+          bottom: 51.0511
+          geohash: gcp46m84n
+          latlon: '51.0511,-1.3071'
     -
       vid: location
       tid: '194'
@@ -4161,7 +4247,7 @@ taxonomies:
           latlon: '50.9135916,-1.4357461'
     -
       vid: location
-      tid: '450'
+      tid: '452'
       langcode: en
       name: Freshwater
       description__value: null
@@ -4398,6 +4484,48 @@ taxonomies:
           latlon: '50.90801,-1.405312'
     -
       vid: location
+      tid: '478'
+      langcode: en
+      name: 'Gunwharf Quays'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '141'
+      uuid: a4d7006b-245d-4150-9720-75754bec42c5
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Portsmouth
+          dependent_locality: null
+          postal_code: 'PO1 3TZ'
+          sorting_code: null
+          address_line1: 'Gunwharf Quays House'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.104394 50.79528)'
+          geo_type: Point
+          lat: 50.79528
+          lon: -1.104394
+          left: -1.104394
+          top: 50.79528
+          right: -1.104394
+          bottom: 50.79528
+          geohash: gcp0yygzcy2p
+          latlon: '50.79528,-1.104394'
+    -
+      vid: location
       tid: '382'
       langcode: en
       name: Hamble
@@ -4581,29 +4709,31 @@ taxonomies:
           administrative_area: null
           locality: Eastleigh
           dependent_locality: null
-          postal_code: 'SO53 3GY'
+          postal_code: 'SO53 3GZ'
           sorting_code: null
-          address_line1: 'Suffolk Drive'
+          address_line1: 'Suffolk Close'
           address_line2: "Chandler's Ford"
           address_line3: null
           organization: null
           given_name: null
           additional_name: null
           family_name: null
-      field_area: {  }
+      field_area:
+        -
+          value: '0'
       field_extent: {  }
       field_point:
         -
-          value: 'POINT (-1.3878 50.9854)'
+          value: 'POINT (-1.3866 50.9685)'
           geo_type: Point
-          lat: 50.9854
-          lon: -1.3878
-          left: -1.3878
-          top: 50.9854
-          right: -1.3878
-          bottom: 50.9854
-          geohash: gcp403t7m
-          latlon: '50.9854,-1.3878'
+          lat: 50.9685
+          lon: -1.3866
+          left: -1.3866
+          top: 50.9685
+          right: -1.3866
+          bottom: 50.9685
+          geohash: gcp1bqw31
+          latlon: '50.9685,-1.3866'
     -
       vid: location
       tid: '245'
@@ -5314,13 +5444,13 @@ taxonomies:
           latlon: '50.898013,-1.398619'
     -
       vid: location
-      tid: '452'
+      tid: '451'
       langcode: en
       name: 'Medina Theatre'
       description__value: null
       description__format: null
       weight: '0'
-      parent: '448'
+      parent: '449'
       uuid: 8665a62c-bb6d-40b4-b7cd-7283f7479eeb
       field_address:
         -
@@ -5344,16 +5474,16 @@ taxonomies:
       field_extent: {  }
       field_point:
         -
-          value: 'POINT (-1.2833474 50.7109034)'
+          value: 'POINT (-1.283347 50.710903)'
           geo_type: Point
-          lat: 50.7109034
-          lon: -1.2833474
-          left: -1.2833474
-          top: 50.7109034
-          right: -1.2833474
-          bottom: 50.7109034
-          geohash: gcp06z9krvdcd
-          latlon: '50.7109034,-1.2833474'
+          lat: 50.710903
+          lon: -1.283347
+          left: -1.283347
+          top: 50.710903
+          right: -1.283347
+          bottom: 50.710903
+          geohash: gcp06z9krv7p
+          latlon: '50.710903,-1.283347'
     -
       vid: location
       tid: '247'
@@ -5434,7 +5564,7 @@ taxonomies:
           latlon: '50.8732,-1.5761'
     -
       vid: location
-      tid: '448'
+      tid: '449'
       langcode: en
       name: Newport
       description__value: null
@@ -5449,16 +5579,16 @@ taxonomies:
       field_extent: {  }
       field_point:
         -
-          value: 'POINT (-1.2952039 50.7003707)'
+          value: 'POINT (-1.295204 50.700371)'
           geo_type: Point
-          lat: 50.7003707
-          lon: -1.2952039
-          left: -1.2952039
-          top: 50.7003707
-          right: -1.2952039
-          bottom: 50.7003707
-          geohash: gcp06t8z5d1gx
-          latlon: '50.7003707,-1.2952039'
+          lat: 50.700371
+          lon: -1.295204
+          left: -1.295204
+          top: 50.700371
+          right: -1.295204
+          bottom: 50.700371
+          geohash: gcp06t8z5d1v
+          latlon: '50.700371,-1.295204'
     -
       vid: location
       tid: '309'
@@ -6108,20 +6238,22 @@ taxonomies:
       parent: '141'
       uuid: c23214ff-0a13-4436-b3e0-32fd89242d06
       field_address: {  }
-      field_area: {  }
+      field_area:
+        -
+          value: '0'
       field_extent: {  }
       field_point:
         -
-          value: 'POINT (-1.092496 50.798085)'
+          value: 'POINT (-1.0919 50.7969)'
           geo_type: Point
-          lat: 50.798085
-          lon: -1.092496
-          left: -1.092496
-          top: 50.798085
-          right: -1.092496
-          bottom: 50.798085
-          geohash: gcp0zps2qcru
-          latlon: '50.798085,-1.092496'
+          lat: 50.7969
+          lon: -1.0919
+          left: -1.0919
+          top: 50.7969
+          right: -1.0919
+          bottom: 50.7969
+          geohash: gcp0zpkck
+          latlon: '50.7969,-1.0919'
     -
       vid: location
       tid: '226'
@@ -6296,13 +6428,13 @@ taxonomies:
           latlon: '50.7975,-1.0924'
     -
       vid: location
-      tid: '453'
+      tid: '450'
       langcode: en
       name: 'Quay Arts'
       description__value: null
       description__format: null
       weight: '0'
-      parent: '448'
+      parent: '449'
       uuid: 45c3bda7-516a-49b9-916d-d7f81d4f3cff
       field_address:
         -
@@ -6326,16 +6458,16 @@ taxonomies:
       field_extent: {  }
       field_point:
         -
-          value: 'POINT (-1.2922241 50.7019508)'
+          value: 'POINT (-1.292224 50.701951)'
           geo_type: Point
-          lat: 50.7019508
-          lon: -1.2922241
-          left: -1.2922241
-          top: 50.7019508
-          right: -1.2922241
-          bottom: 50.7019508
-          geohash: gcp06w502bxv7
-          latlon: '50.7019508,-1.2922241'
+          lat: 50.701951
+          lon: -1.292224
+          left: -1.292224
+          top: 50.701951
+          right: -1.292224
+          bottom: 50.701951
+          geohash: gcp06w502bxy
+          latlon: '50.701951,-1.292224'
     -
       vid: location
       tid: '343'
@@ -6553,16 +6685,16 @@ taxonomies:
       field_extent: {  }
       field_point:
         -
-          value: 'POINT (-1.1786528 50.6276535)'
+          value: 'POINT (-1.178653 50.627654)'
           geo_type: Point
-          lat: 50.6276535
-          lon: -1.1786528
-          left: -1.1786528
-          top: 50.6276535
-          right: -1.1786528
-          bottom: 50.6276535
-          geohash: gcp0j0mxrqsu8
-          latlon: '50.6276535,-1.1786528'
+          lat: 50.627654
+          lon: -1.178653
+          left: -1.178653
+          top: 50.627654
+          right: -1.178653
+          bottom: 50.627654
+          geohash: gcp0j0mxrqsx
+          latlon: '50.627654,-1.178653'
     -
       vid: location
       tid: '246'
@@ -7138,6 +7270,48 @@ taxonomies:
           latlon: '50.9234,-1.3835'
     -
       vid: location
+      tid: '480'
+      langcode: en
+      name: 'St James by the Park (Shirley) Parish Hall, 1 Colebrook Ave'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '139'
+      uuid: 753bf99d-26ca-4e84-a3a1-ea49478c0a22
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Southampton
+          dependent_locality: null
+          postal_code: 'SO15 5QF'
+          sorting_code: null
+          address_line1: '1 Colebrook Ave'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.427807 50.925763)'
+          geo_type: Point
+          lat: 50.925763
+          lon: -1.427807
+          left: -1.427807
+          top: 50.925763
+          right: -1.427807
+          bottom: 50.925763
+          geohash: gcncxwb21dmc
+          latlon: '50.925763,-1.427807'
+    -
+      vid: location
       tid: '348'
       langcode: en
       name: 'St James’ Church, Milton'
@@ -7378,7 +7552,7 @@ taxonomies:
       description__value: null
       description__format: null
       weight: '0'
-      parent: '448'
+      parent: '449'
       uuid: 3485ac91-56e7-4209-9b4b-182b41b01957
       field_address:
         -
@@ -7402,16 +7576,16 @@ taxonomies:
       field_extent: {  }
       field_point:
         -
-          value: 'POINT (-1.294301 50.6978349)'
+          value: 'POINT (-1.294301 50.697835)'
           geo_type: Point
-          lat: 50.6978349
+          lat: 50.697835
           lon: -1.294301
           left: -1.294301
-          top: 50.6978349
+          top: 50.697835
           right: -1.294301
-          bottom: 50.6978349
-          geohash: gcp06t38297jp
-          latlon: '50.6978349,-1.294301'
+          bottom: 50.697835
+          geohash: gcp06t38297j
+          latlon: '50.697835,-1.294301'
     -
       vid: location
       tid: '235'
@@ -7437,6 +7611,48 @@ taxonomies:
           bottom: 50.913504
           geohash: gcp18ht0ej59
           latlon: '50.913504,-1.39925'
+    -
+      vid: location
+      tid: '479'
+      langcode: en
+      name: Sway
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '314'
+      uuid: 936f62d1-01d2-4315-b8c3-1c4341a36bf3
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Sway
+          dependent_locality: null
+          postal_code: 'SO41 6BE'
+          sorting_code: null
+          address_line1: 'Jubilee Field Pavilion, Station Road'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (1.6049 50.7812)'
+          geo_type: Point
+          lat: 50.7812
+          lon: 1.6049
+          left: 1.6049
+          top: 50.7812
+          right: 1.6049
+          bottom: 50.7812
+          geohash: u110us2tu
+          latlon: '50.7812,1.6049'
     -
       vid: location
       tid: '328'
@@ -7541,6 +7757,48 @@ taxonomies:
           bottom: 50.785616
           geohash: gcp0vt4rwhfx
           latlon: '50.785616,-1.1612'
+    -
+      vid: location
+      tid: '473'
+      langcode: en
+      name: 'The Barley Mow'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '257'
+      uuid: 7bdd7145-b932-494a-b3d1-08df39ad94d6
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Portsmouth
+          dependent_locality: null
+          postal_code: 'PO5 3DE'
+          sorting_code: null
+          address_line1: '39 Castle Rd, Southsea'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.092681 50.789387)'
+          geo_type: Point
+          lat: 50.789387
+          lon: -1.092681
+          left: -1.092681
+          top: 50.789387
+          right: -1.092681
+          bottom: 50.789387
+          geohash: gcp0zjumdevy
+          latlon: '50.789387,-1.092681'
     -
       vid: location
       tid: '201'
@@ -8095,13 +8353,13 @@ taxonomies:
           latlon: '50.7972,-1.1049'
     -
       vid: location
-      tid: '455'
+      tid: '456'
       langcode: en
       name: 'Trinity Theatre'
       description__value: null
       description__format: null
       weight: '0'
-      parent: '454'
+      parent: '455'
       uuid: 8f7a259a-de0e-4c27-bb1f-9c11077ef5fa
       field_address:
         -
@@ -8125,16 +8383,16 @@ taxonomies:
       field_extent: {  }
       field_point:
         -
-          value: 'POINT (-1.2998414 50.7650177)'
+          value: 'POINT (-1.299841 50.765018)'
           geo_type: Point
-          lat: 50.7650177
-          lon: -1.2998414
-          left: -1.2998414
-          top: 50.7650177
-          right: -1.2998414
-          bottom: 50.7650177
-          geohash: gcp0f3mrxt0n0
-          latlon: '50.7650177,-1.2998414'
+          lat: 50.765018
+          lon: -1.299841
+          left: -1.299841
+          top: 50.765018
+          right: -1.299841
+          bottom: 50.765018
+          geohash: gcp0f3mrxt0r
+          latlon: '50.765018,-1.299841'
     -
       vid: location
       tid: '197'
@@ -8468,7 +8726,7 @@ taxonomies:
           latlon: '50.594997,-1.205899'
     -
       vid: location
-      tid: '456'
+      tid: '448'
       langcode: en
       name: 'Ventnor Exchange'
       description__value: null
@@ -8498,16 +8756,16 @@ taxonomies:
       field_extent: {  }
       field_point:
         -
-          value: 'POINT (-1.2062181 50.5946855)'
+          value: 'POINT (-1.206218 50.594685)'
           geo_type: Point
-          lat: 50.5946855
-          lon: -1.2062181
-          left: -1.2062181
-          top: 50.5946855
-          right: -1.2062181
-          bottom: 50.5946855
-          geohash: gbzpud3xmhfwg
-          latlon: '50.5946855,-1.2062181'
+          lat: 50.594685
+          lon: -1.206218
+          left: -1.206218
+          top: 50.594685
+          right: -1.206218
+          bottom: 50.594685
+          geohash: gbzpud3xmhfe
+          latlon: '50.594685,-1.206218'
     -
       vid: location
       tid: '276'
@@ -8810,6 +9068,48 @@ taxonomies:
           latlon: '51.061763,-1.311004'
     -
       vid: location
+      tid: '475'
+      langcode: en
+      name: 'Winchester Cathedral'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '147'
+      uuid: 88f7bdb0-5c84-4b19-8b36-f4f20ceb6029
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Winchester
+          dependent_locality: null
+          postal_code: 'SO23 9LS'
+          sorting_code: null
+          address_line1: '9 The Close'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.3133 51.0607)'
+          geo_type: Point
+          lat: 51.0607
+          lon: -1.3133
+          left: -1.3133
+          top: 51.0607
+          right: -1.3133
+          bottom: 51.0607
+          geohash: gcp46p7dj
+          latlon: '51.0607,-1.3133'
+    -
+      vid: location
       tid: '472'
       langcode: en
       name: 'Wood Mill Activities Centre'
@@ -8840,16 +9140,16 @@ taxonomies:
       field_extent: {  }
       field_point:
         -
-          value: 'POINT (-1.3711095 50.9328597)'
+          value: 'POINT (-1.3669023 50.9305277)'
           geo_type: Point
-          lat: 50.9328597
-          lon: -1.3711095
-          left: -1.3711095
-          top: 50.9328597
-          right: -1.3711095
-          bottom: 50.9328597
-          geohash: gcp1bb196v4ws
-          latlon: '50.9328597,-1.3711095'
+          lat: 50.9305277
+          lon: -1.3669023
+          left: -1.3669023
+          top: 50.9305277
+          right: -1.3669023
+          bottom: 50.9305277
+          geohash: gcp18zseuf7z8
+          latlon: '50.9305277,-1.3669023'
     -
       vid: location
       tid: '168'
@@ -8875,6 +9175,48 @@ taxonomies:
           bottom: 50.902145
           geohash: gcp18f2yrrdf
           latlon: '50.902145,-1.371946'
+    -
+      vid: location
+      tid: '477'
+      langcode: en
+      name: 'YMCA Newtown Youth and Community Centre'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '139'
+      uuid: b06709fc-3d2d-41c0-8704-bb2000ee09f5
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Southampton
+          dependent_locality: null
+          postal_code: 'SO14 0AW'
+          sorting_code: null
+          address_line1: 'Graham Rd'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.3952 50.9115)'
+          geo_type: Point
+          lat: 50.9115
+          lon: -1.3952
+          left: -1.3952
+          top: 50.9115
+          right: -1.3952
+          bottom: 50.9115
+          geohash: gcp18k0hc
+          latlon: '50.9115,-1.3952'
   topic:
     -
       vid: topic
