@@ -861,8 +861,11 @@ function _customsolent_preprocess_event_shared_extras($node, array &$variables):
   $on_time = customsolent_helpers_event_on_time($node);
   $rule_id = NULL;
   $instances = [];
+  // A containing event (one with sub-events) holds plain copies of its
+  // sub-events' dates, with no rule: regular dates all the same (rule 0).
+  $has_sub_events = customsolent_helpers_sub_events()->has($node);
   foreach ($node->get('field_when') as $item) {
-    if (!empty($item->rrule)) {
+    if (!empty($item->rrule) || $has_sub_events) {
       $rule_id ??= (int) $item->rrule;
       // 'end' is the moment the instance is over for "Next:" and the card's
       // expiry: the entered end, or the end of the day when none was.

@@ -72,11 +72,17 @@ final class SubEvents {
       return NULL;
     }
     if (!isset($this->containers[$nid])) {
-      $this->containers[$nid] = (int) $this->database->query(
+      // "None" is not remembered: a script may attach the node to an event
+      // later in the same request.
+      $found = (int) $this->database->query(
         'SELECT entity_id FROM {' . self::TABLE . '} WHERE field_sub_events_target_id = :nid AND deleted = 0 ORDER BY entity_id LIMIT 1',
         [':nid' => $nid])->fetchField();
+      if (!$found) {
+        return NULL;
+      }
+      $this->containers[$nid] = $found;
     }
-    return $this->containers[$nid] ?: NULL;
+    return $this->containers[$nid];
   }
 
   /**
@@ -102,6 +108,119 @@ final class SubEvents {
       $node->get(self::FIELD)->referencedEntities(),
       static fn($sub) => $sub instanceof NodeInterface,
     ));
+  }
+
+  /**
+   * Whether an event has sub-events (is a containing event).
+   */
+  public function has(NodeInterface $node): bool {
+    return $node->hasField(self::FIELD) && !$node->get(self::FIELD)->isEmpty();
+  }
+
+  /**
+   * SQL for "this node id column is a containing event", or '0' before
+   * the field exists. For the events listings, which keep a containing
+   * event to one row.
+   */
+  public function isContainerSql(string $column): string {
+    if (!$this->enabled()) {
+      return '0';
+    }
+    return "$column IN (SELECT slnt_has.entity_id FROM {" . self::TABLE . "} slnt_has WHERE slnt_has.deleted = 0)";
+  }
+
+  /**
+   * Fills a containing event's own When and Where from its sub-events.
+   *
+   * Every listing, the place filter, the map and "has it ended?" read an
+   * event's own field_when and field_where. So a containing event carries
+   * a copy: every date of every sub-event, in date order, and every venue.
+   * The copy is plain dates with no recurrence rule: a rule belongs to
+   * one node only (two nodes sharing one corrupt each other, issue 462),
+   * and the patterns stay with the sub-events, which is where the page
+   * reads them from. Which sub-event a date belongs to is found again by
+   * matching the date (subEventFor()).
+   *
+   * Called as the containing event is saved. Does nothing for an ordinary
+   * event.
+   */
+  public function syncDatesAndVenues(NodeInterface $container): void {
+    $subs = $this->subEvents($container);
+    if (!$subs || !$container->hasField('field_when') || !$container->hasField('field_where')) {
+      return;
+    }
+    $dates = [];
+    $venues = [];
+    foreach ($subs as $sub) {
+      // A sub-event's season ("February to October") is its own: its
+      // dates outside it are not dates of the containing event.
+      $from = $sub->hasField('field_season_from') ? (int) $sub->get('field_season_from')->value : 0;
+      $to = $sub->hasField('field_season_to') ? (int) $sub->get('field_season_to')->value : 0;
+      foreach ($sub->get('field_when') as $item) {
+        if ((int) $item->value <= 0) {
+          continue;
+        }
+        if ($from && $to && !empty($item->rrule)) {
+          $month = (int) (new \DateTimeImmutable('@' . (int) $item->value))
+            ->setTimezone(new \DateTimeZone($item->timezone ?: date_default_timezone_get()))->format('n');
+          if (!customsolent_helpers_in_season($month, $from, $to)) {
+            continue;
+          }
+        }
+        $dates[] = [
+          'value' => (int) $item->value,
+          'end_value' => (int) $item->end_value,
+          'duration' => (int) $item->duration,
+          'timezone' => (string) $item->timezone,
+          'rrule' => NULL,
+          'rrule_index' => NULL,
+        ];
+      }
+      foreach ($sub->get('field_where') as $item) {
+        if ($item->target_id) {
+          $venues[(int) $item->target_id] = ['target_id' => (int) $item->target_id];
+        }
+      }
+    }
+    usort($dates, static fn(array $a, array $b) => [$a['value'], $a['end_value']] <=> [$b['value'], $b['end_value']]);
+    $container->set('field_when', $dates);
+    $container->set('field_where', array_values($venues));
+  }
+
+  /**
+   * The sub-event a date of the containing event belongs to: the one with
+   * a date starting at that moment (the first entered, should two share
+   * it), or NULL.
+   */
+  public function subEventFor(NodeInterface $container, int $start): ?NodeInterface {
+    foreach ($this->subEvents($container) as $sub) {
+      foreach ($sub->get('field_when') as $item) {
+        if ((int) $item->value === $start) {
+          return $sub;
+        }
+      }
+    }
+    return NULL;
+  }
+
+  /**
+   * Whether a sub-event save is this class's own doing (a title being
+   * set as the containing event is saved), which must not save the
+   * containing event again.
+   */
+  private bool $syncing = FALSE;
+
+  /**
+   * A sub-event was saved on its own (Smart Date adding next year's dates
+   * on cron, a script, the sub-event's own edit form): its containing
+   * event is saved too, so the copy of the dates and venues follows.
+   */
+  public function subEventSaved(NodeInterface $sub): void {
+    if ($this->syncing || !($container = $this->container($sub))) {
+      return;
+    }
+    $container->setNewRevision(FALSE);
+    $container->save();
   }
 
   /**
@@ -148,14 +267,21 @@ final class SubEvents {
    * is saved; saves only the sub-events whose title is out of date.
    */
   public function syncTitles(NodeInterface $container): void {
-    foreach ($this->subEvents($container) as $sub) {
-      $title = $this->subEventTitle($container, $sub);
-      if ($sub->isNew() || (string) $sub->label() === $title) {
-        continue;
+    $was = $this->syncing;
+    $this->syncing = TRUE;
+    try {
+      foreach ($this->subEvents($container) as $sub) {
+        $title = $this->subEventTitle($container, $sub);
+        if ($sub->isNew() || (string) $sub->label() === $title) {
+          continue;
+        }
+        $sub->setTitle($title);
+        $sub->setNewRevision(FALSE);
+        $sub->save();
       }
-      $sub->setTitle($title);
-      $sub->setNewRevision(FALSE);
-      $sub->save();
+    }
+    finally {
+      $this->syncing = $was;
     }
   }
 

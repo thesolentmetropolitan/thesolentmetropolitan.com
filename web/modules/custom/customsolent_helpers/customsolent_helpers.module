@@ -155,6 +155,15 @@ function customsolent_helpers_form_node_form_alter(array &$form, \Drupal\Core\Fo
   if ($node->bundle() === 'person') {
     $form['#entity_builders'][] = 'customsolent_helpers_person_title_builder';
   }
+  // A containing event's own When and Where are worked out from its
+  // "Dates and venues" rows as it is saved, so they are not offered.
+  if ($node->bundle() === 'event' && customsolent_helpers_sub_events()->has($node)) {
+    foreach (['field_when', 'field_where'] as $field_name) {
+      if (isset($form[$field_name])) {
+        $form[$field_name]['#access'] = FALSE;
+      }
+    }
+  }
   if (!_customsolent_helpers_is_front_page_node($node)) {
     return;
   }
@@ -515,6 +524,9 @@ function customsolent_helpers_event_next_instance(\Drupal\node\NodeInterface $no
   $season_to = $node->hasField('field_season_to') ? (int) $node->get('field_season_to')->value : 0;
   $nid = (int) $node->id();
   $default_tz = \Drupal::config('system.date')->get('timezone.default') ?: 'Europe/London';
+  // A containing event's dates are its sub-events' (plain copies with no
+  // rule), and are regular dates all the same.
+  $has_sub_events = customsolent_helpers_sub_events()->has($node);
   $best = NULL;
   foreach ($node->get('field_when') as $item) {
     $start = (int) $item->value;
@@ -526,7 +538,7 @@ function customsolent_helpers_event_next_instance(\Drupal\node\NodeInterface $no
       continue;
     }
     $tz = $item->timezone ?: $default_tz;
-    if (!empty($item->rrule)) {
+    if (!empty($item->rrule) || $has_sub_events) {
       $month = (int) (new \DateTimeImmutable('@' . $start))->setTimezone(new \DateTimeZone($tz))->format('n');
       if (!customsolent_helpers_in_season($month, $season_from ?: NULL, $season_to ?: NULL)) {
         continue;
@@ -956,6 +968,28 @@ function customsolent_helpers_node_presave(\Drupal\node\NodeInterface $node): vo
       $node->setTitle((string) t('Sub-event'));
     }
     customsolent_helpers_sub_events()->syncTitles($node);
+    // A containing event's own When and Where are a copy of its
+    // sub-events', which the listings read.
+    customsolent_helpers_sub_events()->syncDatesAndVenues($node);
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_insert() for node.
+ */
+function customsolent_helpers_node_insert(\Drupal\node\NodeInterface $node): void {
+  customsolent_helpers_node_update($node);
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_update() for node.
+ *
+ * A sub-event saved on its own takes its containing event with it (see
+ * \Drupal\customsolent_helpers\SubEvents::subEventSaved()).
+ */
+function customsolent_helpers_node_update(\Drupal\node\NodeInterface $node): void {
+  if ($node->bundle() === 'event') {
+    customsolent_helpers_sub_events()->subEventSaved($node);
   }
 }
 
@@ -1317,14 +1351,26 @@ function _customsolent_helpers_one_row_per_recurring_event(\Drupal\views\Plugin\
                       THEN $month BETWEEN slnt_sf.field_season_from_value AND slnt_st.field_season_to_value
                       ELSE ($month >= slnt_sf.field_season_from_value OR $month <= slnt_st.field_season_to_value) END))";
   }
+  // A containing event (one with sub-events) holds a plain copy of every
+  // sub-event's dates, with no rule. It is one thing to a reader, so it
+  // keeps one row: its earliest date not yet ended, whichever sub-event
+  // that is (by delta, so two sub-events on at the same moment still give
+  // one row). The copy is in date order, so the lowest delta is the
+  // earliest.
+  $is_container = customsolent_helpers_sub_events()->isContainerSql("$alias.entity_id");
   $query->addWhereExpression($group,
-    "($alias.field_when_rrule IS NULL AND " . $not_ended($alias) . ")
+    "($alias.field_when_rrule IS NULL AND NOT ($is_container) AND " . $not_ended($alias) . ")
      OR $alias.field_when_end_value = (
       SELECT MIN(slnt_w.field_when_end_value) FROM {node__field_when} slnt_w
       WHERE slnt_w.entity_id = $alias.entity_id
         AND slnt_w.field_when_rrule = $alias.field_when_rrule
         AND " . $not_ended('slnt_w') . $closed . "
-    )",
+    )
+     OR ($is_container AND $alias.delta = (
+      SELECT MIN(slnt_w.delta) FROM {node__field_when} slnt_w
+      WHERE slnt_w.entity_id = $alias.entity_id
+        AND " . $not_ended('slnt_w') . $closed . "
+    ))",
     $args
   );
   // For the cache plugin: when does the listed row end?
@@ -1537,6 +1583,16 @@ function customsolent_helpers_recurrence_slug(\Drupal\node\NodeInterface $node):
     }
   }
   if (!$first_by_rule) {
+    // A containing event's own dates carry no rule (they are copies of its
+    // sub-events'), but a first date in its address would mean as little:
+    // it is "regular" when any of its sub-events is.
+    foreach (customsolent_helpers_sub_events()->subEvents($node) as $sub) {
+      foreach ($sub->get('field_when') as $item) {
+        if (!empty($item->rrule)) {
+          return 'regular';
+        }
+      }
+    }
     return '';
   }
   $tz = new \DateTimeZone(\Drupal::config('system.date')->get('timezone.default') ?: 'Europe/London');

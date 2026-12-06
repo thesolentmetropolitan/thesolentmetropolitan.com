@@ -48,6 +48,18 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  field_season_from:
+    type: options_select
+    weight: 5
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_season_to:
+    type: options_select
+    weight: 6
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   field_urls:
     type: link_default
     weight: 4
@@ -109,8 +121,6 @@ hidden:
   field_primary_topic: true
   field_related_content: true
   field_related_topics: true
-  field_season_from: true
-  field_season_to: true
   field_setting: true
   field_standfirst: true
   field_sub_events: true
