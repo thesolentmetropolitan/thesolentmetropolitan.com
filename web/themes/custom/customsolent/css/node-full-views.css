@@ -343,6 +343,52 @@
   margin: 0 0 0.3rem 0;
 }
 
+/* An event at different venues on different dates (sub-events): the
+   coming dates, each with where it is that day. Date and venue side by
+   side; the venue drops under the date when the row is too narrow. The
+   next date, whose venue the details above describe, is in bold. */
+.slnt-event-rota__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 44rem;
+}
+
+.slnt-event-rota__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.2rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--warm-grey, #e8e4de);
+}
+
+.slnt-event-rota__row:first-child {
+  border-top: 1px solid var(--warm-grey, #e8e4de);
+}
+
+.slnt-event-rota__date {
+  flex: 0 0 11rem;
+  font-weight: 700;
+  color: var(--solent-blue, #2c4f6e);
+}
+
+.slnt-event-rota__times {
+  font-weight: 400;
+}
+
+.slnt-event-rota__venue {
+  flex: 1 1 14rem;
+}
+
+.slnt-event-rota__row--next .slnt-event-rota__venue {
+  font-weight: 700;
+}
+
+.slnt-event-rota__area {
+  color: var(--text-mid, #555);
+  font-weight: 400;
+}
+
 /* A station's panel (EPG): Today on the station and, on a desktop to its
    right, the stack of its links; on a phone one column, the links after
    the schedule (their order in the markup). Stands off from the standfirst as the

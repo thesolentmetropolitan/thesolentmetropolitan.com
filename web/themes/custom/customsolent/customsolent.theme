@@ -186,16 +186,28 @@ function customsolent_preprocess_node(array &$variables): void {
   }
 
   // Event: venues (one or several), organiser, recurrence — every surface.
-  if ($node->bundle() === 'event'
-    && in_array(($variables['view_mode'] ?? ''), ['teaser', 'compact', 'full'], TRUE)) {
-    _customsolent_preprocess_event_shared_extras($node, $variables);
+  // An event with sub-events (one event at different venues on different
+  // dates) is shown as it stands for its next date: that sub-event's
+  // venue, organiser, cost and links where it gives its own, the event's
+  // otherwise. $shown is that view of it; any other node is itself.
+  $shown = $node;
+  $is_event_surface = $node->bundle() === 'event'
+    && in_array(($variables['view_mode'] ?? ''), ['teaser', 'compact', 'full'], TRUE);
+  if ($is_event_surface && customsolent_helpers_sub_events()->has($node)) {
+    $shown = customsolent_helpers_sub_events()->displayed($node);
+  }
+  if ($is_event_surface) {
+    _customsolent_preprocess_event_shared_extras($shown, $variables);
+    if ($shown->hasField('field_sub_events') && !$shown->get('field_sub_events')->isEmpty()) {
+      _customsolent_preprocess_event_rota($node, $variables);
+    }
   }
 
   // Format and setting (the second axis to Topic, issue 485) on the cards
   // and pages of the three types that carry them.
   if (in_array($node->bundle(), ['event', 'series', 'organisation'], TRUE)
     && in_array(($variables['view_mode'] ?? ''), ['teaser', 'compact', 'full'], TRUE)) {
-    _customsolent_preprocess_format_extras($node, $variables);
+    _customsolent_preprocess_format_extras($shown, $variables);
   }
 
   // Every topic, the primary first, each as its full chain, at the foot of
@@ -207,12 +219,12 @@ function customsolent_preprocess_node(array &$variables): void {
 
   // Event teaser extras.
   if ($node->bundle() === 'event' && ($variables['view_mode'] ?? '') === 'teaser') {
-    _customsolent_preprocess_event_teaser_extras($node, $variables);
+    _customsolent_preprocess_event_teaser_extras($shown, $variables);
   }
 
   // Event compact (front-page card) extras.
   if ($node->bundle() === 'event' && ($variables['view_mode'] ?? '') === 'compact') {
-    _customsolent_preprocess_event_compact_extras($node, $variables);
+    _customsolent_preprocess_event_compact_extras($shown, $variables);
   }
 
   // Article compact (front-page card) extras.
@@ -339,7 +351,10 @@ function customsolent_preprocess_node(array &$variables): void {
     $seen = [(int) $node->id() => TRUE];
     // A programme's station has its day on its own page; nothing here.
     $is_programme = \Drupal::moduleHandler()->moduleExists('epg') && epg_is_programme($node);
-    $organisers = $node->hasField('field_organisers') && !$is_programme ? $node->get('field_organisers')->referencedEntities() : [];
+    // The organisers the page names: for an event with sub-events, those
+    // of its next date (the heading below is built from the same).
+    $organised = customsolent_helpers_sub_events()->displayed($node);
+    $organisers = $organised->hasField('field_organisers') && !$is_programme ? $organised->get('field_organisers')->referencedEntities() : [];
     foreach ($organisers as $organiser) {
       foreach ($relations->upcomingEventsOrganisedBy($organiser) as $event) {
         if (empty($seen[(int) $event->id()])) {
@@ -1060,6 +1075,85 @@ function _customsolent_preprocess_event_shared_extras($node, array &$variables):
       }
     }
     $variables['event_when_cache']['#cache']['max-age'] = max(60, ($current_end ?? $next_start) - $now + 1);
+  }
+}
+
+/**
+ * A containing event's dates and venues (sub-events): what the cards and
+ * the page say in place of a pattern.
+ *
+ * The shared extras have already run on the event as it stands for its
+ * next date, so where_list, organisers and the links are that date's.
+ * This replaces the "Every Monday" lines, which a containing event has
+ * none of (its own dates are plain copies), and adds the rota.
+ *
+ * Sets:
+ *   - event_recurrence_lines / _text / _times — "At 4 venues in turn,
+ *     10:30am - 1pm" (the times only when every coming date shares them;
+ *     "Regular event" when it is all at one venue).
+ *   - event_next_dates — the one next date: the venue printed under it is
+ *     that date's, so the dates after it are left to the rota.
+ *   - event_rota — the coming dates, up to eight, each {date, times,
+ *     venues: [{name, area, url}], next: bool}; on the page only.
+ *   - where_cache gains the sub-events' cache tags.
+ */
+function _customsolent_preprocess_event_rota(\Drupal\node\NodeInterface $node, array &$variables): void {
+  $sub_events = customsolent_helpers_sub_events();
+  foreach ($sub_events->subEvents($node) as $sub) {
+    $variables['where_cache']['#cache']['tags'] = array_merge($variables['where_cache']['#cache']['tags'] ?? [], $sub->getCacheTags());
+  }
+  $variables['event_rota'] = [];
+  $rota = $sub_events->rota($node);
+  if (!$rota) {
+    return;
+  }
+  $venue_count = $node->hasField('field_where') ? count($node->get('field_where')) : 0;
+  $times = array_values(array_unique(array_map(
+    static fn(array $row): string => customsolent_helpers_times_text($row['start'], $row['end_entered'], $row['tz']),
+    $rota,
+  )));
+  $text = $venue_count > 1
+    ? (string) t('At @count venues in turn', ['@count' => $venue_count])
+    : (string) t('Regular event');
+  $same_times = count($times) === 1 ? $times[0] : '';
+  $variables['event_recurrence_text'] = $text;
+  $variables['event_recurrence_times'] = $same_times;
+  $variables['event_recurrence_lines'] = [$text . ($same_times !== '' ? ', ' . $same_times : '')];
+  $variables['event_next_dates'] = array_slice($variables['event_next_dates'] ?? [], 0, 1);
+
+  if (($variables['view_mode'] ?? '') !== 'full') {
+    return;
+  }
+  foreach (array_slice($rota, 0, 8) as $i => $row) {
+    $tz = new \DateTimeZone($row['tz']);
+    $start = (new \DateTimeImmutable('@' . $row['start']))->setTimezone($tz);
+    // The venue of the date: a one-off move ("Moved to", on the event's
+    // changes to particular dates) first, then the sub-event's.
+    $x = customsolent_helpers_exception_for($node, $row['usual_start'] ?? $row['start'], $row['tz']);
+    $terms = [];
+    if ($x && $x['new_venue']) {
+      $terms = [$x['new_venue']];
+    }
+    elseif ($row['sub'] && !$row['sub']->get('field_where')->isEmpty()) {
+      $terms = $row['sub']->get('field_where')->referencedEntities();
+    }
+    $venues = [];
+    foreach ($terms as $term) {
+      $variables['where_cache']['#cache']['tags'] = array_merge($variables['where_cache']['#cache']['tags'], _customsolent_location_cache_tags($term));
+      $venues[] = [
+        'name' => $term->getName(),
+        'area' => _customsolent_location_where($term)['area'],
+        'url' => customsolent_helpers_place_url($term),
+      ];
+    }
+    $variables['event_rota'][] = [
+      // The year only when the date is far enough off to be mistaken for
+      // this year's.
+      'date' => $start->format('D j M') . ($row['start'] - \Drupal::time()->getRequestTime() > 300 * 86400 ? ' ' . $start->format('Y') : ''),
+      'times' => $same_times === '' ? customsolent_helpers_times_text($row['start'], $row['end_entered'], $row['tz']) : '',
+      'venues' => $venues,
+      'next' => $i === 0,
+    ];
   }
 }
 

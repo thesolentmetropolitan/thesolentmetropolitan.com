@@ -204,6 +204,98 @@ final class SubEvents {
   }
 
   /**
+   * Fields a sub-event never speaks for: its dates and season are what
+   * make it a row, and the containing event alone says what the event is
+   * about, what it goes with and which dates change.
+   */
+  private const NOT_INHERITED = [
+    'field_when', 'field_sub_events', 'field_exceptions', 'field_season_from', 'field_season_to',
+    'field_primary_topic', 'field_related_topics', 'field_related_content',
+  ];
+
+  /**
+   * The coming dates of a containing event, each with the sub-event it
+   * belongs to: the rota. A list, earliest first, of the instance (start,
+   * end, end_entered, duration, tz, with a changed date's new times
+   * applied, as customsolent_helpers_apply_exception() returns it) plus
+   * 'sub' (the sub-event node, or NULL). Dates that have ended, are "not
+   * on", fall in a closure or outside the containing event's season are
+   * left out: the same dates the listings and "Next:" count.
+   *
+   * @return array<int, array<string, mixed>>
+   */
+  public function rota(NodeInterface $container, ?int $limit = NULL, ?int $now = NULL): array {
+    if (!$this->has($container) || $container->get('field_when')->isEmpty()) {
+      return [];
+    }
+    $now ??= \Drupal::time()->getRequestTime();
+    $on_time = customsolent_helpers_event_on_time($container);
+    $from = $container->hasField('field_season_from') ? (int) $container->get('field_season_from')->value : 0;
+    $to = $container->hasField('field_season_to') ? (int) $container->get('field_season_to')->value : 0;
+    $default_tz = \Drupal::config('system.date')->get('timezone.default') ?: 'Europe/London';
+    $nid = (int) $container->id();
+    $rows = [];
+    foreach ($container->get('field_when') as $item) {
+      $start = (int) $item->value;
+      if ($start <= 0) {
+        continue;
+      }
+      $tz = $item->timezone ?: $default_tz;
+      $instance = [
+        'start' => $start,
+        'end' => customsolent_helpers_item_end($start, (int) $item->end_value, $item->timezone ?: NULL, $on_time),
+        'end_entered' => (int) $item->end_value,
+        'duration' => (int) $item->duration,
+        'tz' => $tz,
+      ];
+      $instance = customsolent_helpers_apply_exception($instance, customsolent_helpers_exception_for($container, $start, $tz), $on_time);
+      if ($instance['end'] < $now) {
+        continue;
+      }
+      $month = (int) (new \DateTimeImmutable('@' . $start))->setTimezone(new \DateTimeZone($tz))->format('n');
+      if (!customsolent_helpers_in_season($month, $from ?: NULL, $to ?: NULL)) {
+        continue;
+      }
+      $break = customsolent_helpers_break_for($nid, $start);
+      if ($break && $break['kind'] === 'closure') {
+        continue;
+      }
+      $rows[] = $instance + ['sub' => $this->subEventFor($container, $start)];
+    }
+    usort($rows, static fn(array $a, array $b) => $a['start'] <=> $b['start']);
+    return $limit ? array_slice($rows, 0, $limit) : $rows;
+  }
+
+  /**
+   * A containing event as it stands for one of its sub-events: a copy,
+   * never saved, with whatever the sub-event says for itself (venue,
+   * organiser, cost, links…) laid over the containing event's. A field
+   * the sub-event leaves blank is the containing event's.
+   */
+  public function effective(NodeInterface $container, NodeInterface $sub): NodeInterface {
+    $effective = clone $container;
+    foreach ($sub->getFieldDefinitions() as $name => $definition) {
+      if (!str_starts_with($name, 'field_') || in_array($name, self::NOT_INHERITED, TRUE)
+        || !$effective->hasField($name) || $sub->get($name)->isEmpty()) {
+        continue;
+      }
+      $effective->set($name, $sub->get($name)->getValue());
+    }
+    return $effective;
+  }
+
+  /**
+   * The event as a card or page shows it now: for a containing event,
+   * itself with the sub-event of its next date laid over (effective());
+   * any other event, or a containing event with no date to come, as it
+   * is.
+   */
+  public function displayed(NodeInterface $node): NodeInterface {
+    $next = $this->rota($node, 1)[0] ?? NULL;
+    return ($next && $next['sub']) ? $this->effective($node, $next['sub']) : $node;
+  }
+
+  /**
    * Whether a sub-event save is this class's own doing (a title being
    * set as the containing event is saved), which must not save the
    * containing event again.

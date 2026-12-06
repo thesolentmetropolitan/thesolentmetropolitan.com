@@ -258,6 +258,26 @@
   {% endif %}
   </div>
 
+  {# An event at different venues on different dates (sub-events): the
+     coming dates, each with where it is that day. The details above are
+     the next date's; this is how a reader checks any other. #}
+  {% if event_rota is not empty and event_rota|length > 1 %}
+    <section class="slnt-series-items slnt-event-rota" aria-labelledby="event-rota-heading">
+      <h2 id="event-rota-heading" class="slnt-series-items__heading">{{ 'Coming dates and where'|t }}</h2>
+      <ul class="slnt-event-rota__list">
+        {% for row in event_rota %}
+          <li class="slnt-event-rota__row{% if row.next %} slnt-event-rota__row--next{% endif %}">
+            <span class="slnt-event-rota__date">{{ row.date }}{% if row.times %}<span class="slnt-event-rota__times">, {{ row.times }}</span>{% endif %}</span>
+            <span class="slnt-event-rota__venue">
+              {%- for venue in row.venues -%}
+                {% if venue.url %}<a href="{{ venue.url }}">{{ venue.name }}</a>{% else %}{{ venue.name }}{% endif %}{% if venue.area %}<span class="slnt-event-rota__area">, {{ venue.area }}</span>{% endif %}{% if not loop.last %}; {% endif %}
+              {%- endfor -%}
+            </span>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
   {{ content|without('field_when', 'field_where', 'field_standfirst', 'field_urls', 'field_image',
      'field_primary_topic', 'field_related_topics', 'field_related_content', 'field_organisers', 'field_arrival', 'links') }}
 
