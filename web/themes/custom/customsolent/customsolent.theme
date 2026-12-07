@@ -451,7 +451,7 @@ function customsolent_preprocess_node(array &$variables): void {
     // ancestor, has a point. The pegs go to the script as data; without
     // it the address line says where.
     $variables['venue_pegs'] = [];
-    foreach ($variables['where_list'] ?? [] as $venue) {
+    foreach (!empty($variables['event_next_venues']) ? [] : ($variables['where_list'] ?? []) as $venue) {
       if ($venue['lat'] !== NULL && $venue['lon'] !== NULL) {
         $variables['venue_pegs'][] = ['name' => $venue['name'], 'lat' => $venue['lat'], 'lon' => $venue['lon'], 'url' => $venue['url']];
       }
@@ -1093,6 +1093,9 @@ function _customsolent_preprocess_event_shared_extras($node, array &$variables):
  *     "Regular event" when it is all at one venue).
  *   - event_next_dates — the one next date: the venue printed under it is
  *     that date's, so the dates after it are left to the rota.
+ *   - event_next_venues — on the page, the next date's venue(s) {name,
+ *     url}, printed on the line of the date; the map and the venue block
+ *     are then left out.
  *   - event_rota — the coming dates, up to ten, each {date, times,
  *     venues: [{name, area, url}], next: bool}; on the page only.
  *   - where_cache gains the sub-events' cache tags.
@@ -1140,6 +1143,14 @@ function _customsolent_preprocess_event_rota(\Drupal\node\NodeInterface $node, a
   if (($variables['view_mode'] ?? '') !== 'full') {
     return;
   }
+  // On the page the next date's venue is read on the same line as the
+  // date ("Next: Sat 16 Jan 2027 at St Denys Community Centre"), and there
+  // is no map and no venue block: one venue on a map beside a list of
+  // dates at other venues would be read against the list.
+  $variables['event_next_venues'] = array_map(
+    static fn(array $venue): array => ['name' => $venue['name'], 'url' => $venue['url'] ?? ''],
+    $variables['where_list'] ?? [],
+  );
   $all_exceptions = customsolent_helpers_event_exceptions($node);
   foreach (array_slice($rota, 0, 10) as $i => $row) {
     // The venue of the date is its sub-event's. (A "Moved to" venue among
