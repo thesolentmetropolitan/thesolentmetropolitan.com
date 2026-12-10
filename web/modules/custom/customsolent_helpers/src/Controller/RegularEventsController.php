@@ -57,7 +57,7 @@ class RegularEventsController extends ControllerBase {
       '#prefix' => '<div class="slnt-regular-events">',
       '#suffix' => '</div>',
     ];
-    $build['intro'] = ['#markup' => '<p>' . $this->t('Every published event that repeats, with its dates between the two days below and what the event says about each. Radio programmes are in the <a href=":guide">Local radio guide report</a>. To mark a date as not on, or at other times, edit the event and add a row to "Date exceptions".', [
+    $build['intro'] = ['#markup' => '<p>' . $this->t('Every published event that repeats, with its dates between the two days below and what the event says about each. Radio programmes are in the <a href=":guide">Local radio guide report</a>. To mark a date as not on, or at other times, edit the event and add a row to "Date exceptions". A date marked "to check" falls in a period such as the Christmas break, and readers are asked to check with the organiser; any row for that date, even one with only a note ("On as usual"), replaces that line.', [
       ':guide' => $this->moduleHandler()->moduleExists('epg') ? Url::fromRoute('epg.coverage')->toString() : '#',
     ]) . '</p>'];
     $build['filter'] = [
@@ -87,7 +87,7 @@ class RegularEventsController extends ControllerBase {
     $sub_events = customsolent_helpers_sub_events();
     $storage = $this->entityTypeManager()->getStorage('node');
     $rows = [];
-    $counts = ['events' => 0, 'dated' => 0, 'not_on' => 0];
+    $counts = ['events' => 0, 'dated' => 0, 'not_on' => 0, 'advisory' => 0];
     foreach ($storage->loadMultiple($nids) as $node) {
       $nid = (int) $node->id();
       // A sub-event is shown under the event that contains it; blank
@@ -128,6 +128,10 @@ class RegularEventsController extends ControllerBase {
         elseif ($x && ($notice = customsolent_helpers_exception_notice($x, $instance)) !== '') {
           $dates[$start] = '<span class="slnt-regular-events__changed">' . $label . ': ' . htmlspecialchars($notice, ENT_QUOTES) . '</span>';
         }
+        elseif (($break = customsolent_helpers_break_for((int) $node->id(), $start)) && $break['kind'] === 'advisory') {
+          $counts['advisory']++;
+          $dates[$start] = '<span class="slnt-regular-events__advisory">' . $label . ' <small>' . $this->t('to check: @period', ['@period' => $break['title']]) . '</small></span>';
+        }
         else {
           $dates[$start] = $label;
         }
@@ -163,12 +167,13 @@ class RegularEventsController extends ControllerBase {
     }
     usort($rows, static fn($a, $b) => $a['sort'] <=> $b['sort']);
 
-    $build['summary'] = ['#markup' => '<p class="slnt-regular-events__summary">' . $this->t('@events regular events; @dated have a date from @from to @to; @off dates marked not on.', [
+    $build['summary'] = ['#markup' => '<p class="slnt-regular-events__summary">' . $this->t('@events regular events; @dated have a date from @from to @to; @off dates marked not on; @advisory dates still to check (readers are asked to check with the organiser).', [
       '@events' => $counts['events'],
       '@dated' => $counts['dated'],
       '@from' => $from->format('j M Y'),
       '@to' => $to->format('j M Y'),
       '@off' => $counts['not_on'],
+      '@advisory' => $counts['advisory'],
     ]) . '</p>'];
     $build['table'] = [
       '#type' => 'table',

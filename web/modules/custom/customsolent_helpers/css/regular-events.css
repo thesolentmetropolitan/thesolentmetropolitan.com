@@ -22,3 +22,7 @@
 .slnt-regular-events__none {
   color: #6b6b6b;
 }
+
+.slnt-regular-events__advisory small {
+  color: #8a5a00;
+}

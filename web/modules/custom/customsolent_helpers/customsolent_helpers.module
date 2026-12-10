@@ -778,9 +778,46 @@ function customsolent_helpers_breaks(): array {
       ];
     }
   }
+  // Advisory periods (customsolent_helpers.settings:advisory_periods): a
+  // stretch of the year, such as the Christmas break, in which a regular
+  // event may well not run although nobody has told us so. Every regular
+  // event's dates inside it carry a line asking the reader to check, until
+  // the event says something about that date itself (any row in its Date
+  // exceptions: "not on", other times, or just a note such as "On as
+  // usual"). 'except' lists those dates by event.
+  $tz ??= new \DateTimeZone(\Drupal::config('system.date')->get('timezone.default') ?: 'Europe/London');
+  $periods = \Drupal::config('customsolent_helpers.settings')->get('advisory_periods') ?: [];
+  if ($periods) {
+    $except = [];
+    if ($db->schema()->tableExists('node__field_exceptions')) {
+      foreach ($db->query("SELECT entity_id, field_exceptions_date AS d FROM {node__field_exceptions} WHERE deleted = 0") as $row) {
+        $except[(int) $row->entity_id][substr((string) $row->d, 0, 10)] = TRUE;
+      }
+    }
+    foreach ($periods as $period) {
+      try {
+        $from = new \DateTimeImmutable((string) $period['from'], $tz);
+        $to = (new \DateTimeImmutable((string) $period['to'], $tz))->modify('+1 day');
+      }
+      catch (\Exception) {
+        continue;
+      }
+      $breaks[] = [
+        'nid' => 0,
+        'title' => (string) ($period['name'] ?? ''),
+        'kind' => 'advisory',
+        'note' => trim((string) ($period['note'] ?? '')),
+        'ranges' => [[$from->getTimestamp(), $to->getTimestamp()]],
+        'scope' => 'all',
+        'nids' => [],
+        'except' => $except,
+        'tz' => $tz->getName(),
+      ];
+    }
+  }
   // Closures first, so the first match for an instance is the stronger one.
   usort($breaks, static fn($a, $b) => ($a['kind'] === 'closure' ? 0 : 1) <=> ($b['kind'] === 'closure' ? 0 : 1));
-  \Drupal::cache()->set($cid, $breaks, \Drupal\Core\Cache\Cache::PERMANENT, ['node_list:event']);
+  \Drupal::cache()->set($cid, $breaks, \Drupal\Core\Cache\Cache::PERMANENT, ['node_list:event', 'config:customsolent_helpers.settings']);
   return $static = $breaks;
 }
 
@@ -795,11 +832,44 @@ function customsolent_helpers_break_for(int $event_nid, int $instance_start): ?a
     }
     foreach ($break['ranges'] as [$start, $end]) {
       if ($instance_start >= $start && $instance_start < $end) {
+        if ($break['kind'] === 'advisory' && !customsolent_helpers_advisory_applies($break, $event_nid, $instance_start)) {
+          continue;
+        }
         return $break;
       }
     }
   }
   return NULL;
+}
+
+/**
+ * Whether an advisory period speaks for an event's date: not when the
+ * event (or the event whose page it is listed on) has a Date exceptions
+ * row of its own for that day, and not for the kinds of event a module
+ * exempts (hook_customsolent_helpers_advisory_exempt(int $nid): bool; the
+ * radio guide's programmes, whose dates are the stations' own).
+ */
+function customsolent_helpers_advisory_applies(array $break, int $event_nid, int $instance_start): bool {
+  $exempt = &drupal_static(__FUNCTION__, []);
+  if (!isset($exempt[$event_nid])) {
+    $exempt[$event_nid] = in_array(TRUE, \Drupal::moduleHandler()->invokeAll('customsolent_helpers_advisory_exempt', [$event_nid]), TRUE);
+    // A sub-event's dates are spoken for by its containing event's rows.
+    $owners = [$event_nid];
+    if (!$exempt[$event_nid] && ($node = \Drupal\node\Entity\Node::load($event_nid)) && ($container = customsolent_helpers_sub_events()->container($node))) {
+      $owners[] = (int) $container->id();
+    }
+    $exempt[$event_nid] = $exempt[$event_nid] ?: $owners;
+  }
+  if ($exempt[$event_nid] === TRUE) {
+    return FALSE;
+  }
+  $day = (new \DateTimeImmutable('@' . $instance_start))->setTimezone(new \DateTimeZone($break['tz'] ?? 'Europe/London'))->format('Y-m-d');
+  foreach ($exempt[$event_nid] as $owner) {
+    if (!empty($break['except'][$owner][$day])) {
+      return FALSE;
+    }
+  }
+  return TRUE;
 }
 
 /**

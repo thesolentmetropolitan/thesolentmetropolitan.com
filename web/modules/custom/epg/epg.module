@@ -721,6 +721,16 @@ function epg_programme_awaited(NodeInterface $node, ?int $now = NULL): ?string {
 }
 
 /**
+ * Implements hook_customsolent_helpers_advisory_exempt().
+ *
+ * A programme's dates are the station's own published schedule: a
+ * site-wide advisory period (the Christmas break) says nothing about them.
+ */
+function epg_customsolent_helpers_advisory_exempt(int $nid): bool {
+  return (bool) epg_programme_nids([$nid]);
+}
+
+/**
  * Which of the given event nids are programmes (Broadcast format, station
  * organiser), as nid => TRUE. For the section strip's counts.
  */
