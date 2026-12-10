@@ -595,6 +595,80 @@ function epg_is_programme(NodeInterface $node): bool {
 }
 
 /**
+ * The line for a programme whose listed broadcasts are all over but which
+ * is plainly a regular show: "Usually Tuesdays, 5pm - 6pm. Next date not
+ * yet published by the station". NULL when that cannot be said.
+ *
+ * A station that publishes only the week in hand leaves a show with no
+ * date to come from its last broadcast until the next read of the
+ * schedule; without this its page says "Past event" (Rob, 10 Dec 2026).
+ * The show counts as regular only on evidence: its latest broadcast has
+ * another exactly a week before it, same day and time (a one-off that has
+ * been and gone stays a past event). And only for eight days after that
+ * broadcast: a show whose next date still has not come by then is not
+ * coming on the pattern we knew.
+ */
+function epg_programme_awaited(NodeInterface $node, ?int $now = NULL): ?string {
+  if (!epg_is_programme($node) || !$node->hasField('field_when')) {
+    return NULL;
+  }
+  $now ??= \Drupal::time()->getRequestTime();
+  $starts = [];
+  foreach ($node->get('field_when') as $item) {
+    $start = (int) $item->value;
+    if ((int) $item->end_value > $now) {
+      // Something is still to come (or on air): nothing to await.
+      return NULL;
+    }
+    $starts[$start] = ['end' => (int) $item->end_value, 'tz' => $item->timezone ?: NULL];
+  }
+  if (!$starts) {
+    return NULL;
+  }
+  krsort($starts);
+  $last = array_key_first($starts);
+  if ($now >= $last + 8 * 86400) {
+    return NULL;
+  }
+  $default_tz = \Drupal::config('system.date')->get('timezone.default') ?: 'Europe/London';
+  $local = static fn(int $ts, ?string $tz): \DateTimeImmutable => (new \DateTimeImmutable('@' . $ts))->setTimezone(new \DateTimeZone($tz ?: $default_tz));
+  // The broadcasts of the latest week that each have one a week before,
+  // at the same local time (so a clock change does not break the match).
+  $days = [];
+  foreach ($starts as $start => $info) {
+    if ($start <= $last - 7 * 86400) {
+      break;
+    }
+    $at = $local($start, $info['tz']);
+    $before = $at->modify('-7 days')->getTimestamp();
+    if (isset($starts[$before])) {
+      $days[(int) $at->format('N')] = $at->format('l');
+    }
+  }
+  $last_day = (int) $local($last, $starts[$last]['tz'])->format('N');
+  if (!isset($days[$last_day])) {
+    return NULL;
+  }
+  ksort($days);
+  if (count($days) === 7) {
+    $when = (string) t('every day');
+  }
+  elseif (array_keys($days) === [1, 2, 3, 4, 5]) {
+    $when = (string) t('weekdays');
+  }
+  else {
+    $names = array_map(static fn(string $d) => $d . 's', array_values($days));
+    $final = array_pop($names);
+    $when = $names ? implode(', ', $names) . ' ' . t('and') . ' ' . $final : $final;
+  }
+  $times = customsolent_helpers_times_text($last, $starts[$last]['end'], $starts[$last]['tz'] ?: $default_tz);
+  return (string) t('Usually @when@times. Next date not yet published by the station', [
+    '@when' => $when,
+    '@times' => $times !== '' ? ', ' . $times : '',
+  ]);
+}
+
+/**
  * Which of the given event nids are programmes (Broadcast format, station
  * organiser), as nid => TRUE. For the section strip's counts.
  */

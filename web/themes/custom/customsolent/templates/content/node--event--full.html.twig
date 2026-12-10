@@ -132,6 +132,10 @@
           </span>
         </div>
       {% endif %}
+      {# A regular show with no date listed yet: when it is usually on. #}
+      {% if programme_awaited %}
+        <span class="slnt-node-full__break">{{ programme_awaited }}</span>
+      {% endif %}
 
       {# The series this date belongs to — directly under the date, as the
          cards do, so that on a regular event it reads as applying to the

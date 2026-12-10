@@ -873,6 +873,16 @@ function _customsolent_preprocess_event_shared_extras($node, array &$variables):
   // once it starts: the same rules the listings' query applies
   // (_customsolent_helpers_one_row_per_recurring_event).
   $variables['is_past_event'] = customsolent_helpers_event_has_ended($node, $now);
+  // A regular show between its last listed broadcast and the next read of
+  // its station's schedule is not a past event: its page says when it is
+  // usually on (epg_programme_awaited). The full page only, which expires
+  // at midnight; the cards keep their own word.
+  $variables['programme_awaited'] = '';
+  if ($variables['is_past_event'] && $variables['is_programme'] && ($variables['view_mode'] ?? '') === 'full'
+    && ($awaited = epg_programme_awaited($node, $now))) {
+    $variables['programme_awaited'] = $awaited;
+    $variables['is_past_event'] = FALSE;
+  }
   $on_time = customsolent_helpers_event_on_time($node);
   $rule_id = NULL;
   $instances = [];
