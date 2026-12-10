@@ -4901,6 +4901,48 @@ taxonomies:
           latlon: '50.786512,-1.071216'
     -
       vid: location
+      tid: '484'
+      langcode: en
+      name: 'Immaculate Conception Church Hall'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '139'
+      uuid: a885fd77-9353-4aaa-ab15-4c58f8a5ef53
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Southampton
+          dependent_locality: null
+          postal_code: 'SO17 3SB'
+          sorting_code: null
+          address_line1: 'Portswood Road'
+          address_line2: null
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.3828587 50.9336457)'
+          geo_type: Point
+          lat: 50.9336457
+          lon: -1.3828587
+          left: -1.3828587
+          top: 50.9336457
+          right: -1.3828587
+          bottom: 50.9336457
+          geohash: gcp1b81jcp9z6
+          latlon: '50.9336457,-1.3828587'
+    -
+      vid: location
       tid: '207'
       langcode: en
       name: IO
@@ -7230,6 +7272,48 @@ taxonomies:
           latlon: '50.783,-1.0888'
     -
       vid: location
+      tid: '483'
+      langcode: en
+      name: 'St Denys Community Centre'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '139'
+      uuid: f338d4d3-bade-43b4-b7ec-85060c689bd9
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Southampton
+          dependent_locality: null
+          postal_code: 'SO17 2JZ'
+          sorting_code: null
+          address_line1: 'Priory Road'
+          address_line2: null
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.3885594 50.920173)'
+          geo_type: Point
+          lat: 50.920173
+          lon: -1.3885594
+          left: -1.3885594
+          top: 50.920173
+          right: -1.3885594
+          bottom: 50.920173
+          geohash: gcp18mszs0ppd
+          latlon: '50.920173,-1.3885594'
+    -
+      vid: location
       tid: '306'
       langcode: en
       name: 'St Denys Social Club'
@@ -8311,6 +8395,75 @@ taxonomies:
           bottom: 50.796479
           geohash: gcp0zp5yuw4b
           latlon: '50.796479,-1.093286'
+    -
+      vid: location
+      tid: '482'
+      langcode: en
+      name: Totton
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '314'
+      uuid: 4a5b9ea4-96ca-4b59-94e4-f0219fc569bb
+      field_address: {  }
+      field_area:
+        -
+          value: '1'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.488794 50.918879)'
+          geo_type: Point
+          lat: 50.918879
+          lon: -1.488794
+          left: -1.488794
+          top: 50.918879
+          right: -1.488794
+          bottom: 50.918879
+          geohash: gcncwj7zux48
+          latlon: '50.918879,-1.488794'
+    -
+      vid: location
+      tid: '485'
+      langcode: en
+      name: 'Totton & Eling Community Centre'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '482'
+      uuid: 8edf889f-460d-4cf2-beb1-032725d0fde3
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Totton
+          dependent_locality: null
+          postal_code: 'SO40 3RS'
+          sorting_code: null
+          address_line1: 'Civic Centre Buildings, Library Road'
+          address_line2: null
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.4891731 50.9203153)'
+          geo_type: Point
+          lat: 50.9203153
+          lon: -1.4891731
+          left: -1.4891731
+          top: 50.9203153
+          right: -1.4891731
+          bottom: 50.9203153
+          geohash: gcncwjg87fb03
+          latlon: '50.9203153,-1.4891731'
     -
       vid: location
       tid: '334'
@@ -9894,6 +10047,17 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Jungle nights, crews and sound systems around the Solent.'
+    -
+      vid: topic
+      tid: '481'
+      langcode: en
+      name: 'Culture / Music / K-pop'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '44'
+      uuid: 87500c1e-6c25-407c-a8c3-e6c51d0df9a4
+      field_reader_summary: {  }
     -
       vid: topic
       tid: '435'
