@@ -195,7 +195,10 @@
             // moving the page itself.
                         var list = root.querySelector('.slnt-location-map__tree');
             if (list && list.scrollHeight > list.clientHeight) {
-              var top = link.offsetTop - list.offsetTop;
+              // Measured on screen: the list is the link's offset parent
+              // on a wide screen and not on a phone, so offsetTop alone
+              // was wrong in one of the two.
+              var top = link.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop;
               if (top < list.scrollTop || top > list.scrollTop + list.clientHeight - 40) {
                 list.scrollTop = Math.max(0, top - list.clientHeight / 3);
               }

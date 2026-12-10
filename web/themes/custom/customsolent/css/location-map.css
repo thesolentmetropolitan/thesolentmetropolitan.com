@@ -63,8 +63,10 @@
 }
 
 @media (min-width: 1000px) {
+  /* As tall as the window allows (less the heading and the two buttons
+     above it), not the map's height: more places in view at once. */
   .slnt-location-map__tree {
-    max-height: 70vh;
+    max-height: calc(100vh - 7rem);
     overflow: auto;
     padding-right: 0.5rem;
   }
