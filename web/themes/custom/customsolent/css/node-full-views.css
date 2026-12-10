@@ -624,6 +624,7 @@
    link buttons. Doubled selector: series.css sets
    `.slnt-series-items { margin: 0 0 2.2rem }` and loads later, so a
    single class here lost. */
+.slnt-node-full .slnt-event-rota,
 .slnt-node-full .slnt-org-full__events,
 .slnt-node-full .slnt-org-full__parents,
 .slnt-node-full .slnt-org-full__subsidiaries {
