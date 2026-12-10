@@ -1,0 +1,6 @@
+customsolent_helpers.regular_events:
+  title: 'Regular events'
+  description: 'Every event that repeats, with its dates in a chosen period and which of them are marked not on.'
+  parent: system.admin_reports
+  route_name: customsolent_helpers.regular_events
+  weight: 11

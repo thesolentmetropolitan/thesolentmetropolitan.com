@@ -107,3 +107,17 @@ customsolent_helpers.place_panel:
   requirements:
     _access: 'TRUE'
     place: '[a-z0-9-]+'
+
+# The regular events report for editors: every event that repeats, with
+# its dates between two days and what the event says about each (not on,
+# another venue, other times). Radio programmes are left out: the Local
+# radio guide has its own report.
+customsolent_helpers.regular_events:
+  path: '/admin/reports/regular-events'
+  defaults:
+    _controller: '\Drupal\customsolent_helpers\Controller\RegularEventsController::report'
+    _title: 'Regular events'
+  requirements:
+    _permission: 'access site reports'
+  options:
+    _admin_route: TRUE

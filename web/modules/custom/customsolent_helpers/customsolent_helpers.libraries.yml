@@ -1,0 +1,5 @@
+regular-events:
+  version: 1.0
+  css:
+    component:
+      css/regular-events.css: {}
