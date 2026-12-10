@@ -700,7 +700,7 @@
   font-weight: 700;
 }
 
-/* A long button ("Find the next show in the Local radio guide") wraps
+/* A long button ("Next show in the radio guide", once longer) wraps
    its words on a phone rather than overrunning it. */
 .slnt-node-full__cta a.slnt-node-full__cta-link--guide {
   max-width: 100%;

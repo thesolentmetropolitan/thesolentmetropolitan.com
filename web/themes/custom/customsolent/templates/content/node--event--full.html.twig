@@ -243,7 +243,7 @@
         <a href="{{ programme_guide_url }}" class="slnt-node-full__cta-link slnt-node-full__cta-link--guide">
           {# Phosphor crosshair. #}
           <svg class="slnt-node-full__cta-icon slnt-node-full__cta-icon--kind" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm12,191.13V184a12,12,0,0,0-24,0v27.13A84.17,84.17,0,0,1,44.87,140H72a12,12,0,0,0,0-24H44.87A84.17,84.17,0,0,1,116,44.87V72a12,12,0,0,0,24,0V44.87A84.17,84.17,0,0,1,211.13,116H184a12,12,0,0,0,0,24h27.13A84.17,84.17,0,0,1,140,211.13ZM128,100a28,28,0,1,0,28,28A28,28,0,0,0,128,100Z"/></svg>
-          <span>{{ 'Find the next show in the Local radio guide'|t }}<span class="visually-hidden"> ({{ programme_guide_day }})</span></span>
+          <span>{{ 'Next show in the radio guide'|t }}<span class="visually-hidden"> ({{ programme_guide_day }})</span></span>
         </a>
       {% endif %}
       {% for link in (is_past_event ? [] : node_links) %}
