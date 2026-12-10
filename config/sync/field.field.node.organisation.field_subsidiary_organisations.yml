@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.storage.node.field_subsidiary_organisations
+    - node.type.event
     - node.type.link
     - node.type.organisation
 id: node.organisation.field_subsidiary_organisations
@@ -20,11 +21,12 @@ settings:
   handler: 'default:node'
   handler_settings:
     target_bundles:
-      organisation: organisation
+      event: event
       link: link
+      organisation: organisation
     sort:
       field: title
       direction: ASC
     auto_create: false
-    auto_create_bundle: ''
+    auto_create_bundle: link
 field_type: entity_reference
