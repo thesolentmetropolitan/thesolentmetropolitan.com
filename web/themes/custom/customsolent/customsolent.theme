@@ -1654,15 +1654,30 @@ function _customsolent_preprocess_collaboration_extras($node, array &$variables)
     ];
   }
   $groups = [];
+  $past_events = [];
   foreach ($group_defs as $bundle => $def) {
     foreach ($outcomes[$bundle] ?? [] as $o) {
       // Series are shown as their teaser card (status, dates, counts); the
       // rest as compact cards, as on a series page.
+      $build = $view_builder->view($o, $bundle === 'series' ? 'teaser' : 'compact');
+      // An event that is over (by the listings' clock) goes under "Past
+      // events" at the foot, as on a series page.
+      if ($bundle === 'event' && customsolent_helpers_event_has_ended($o)) {
+        $past_events[] = $build;
+        continue;
+      }
       $groups[$bundle] ??= ['key' => $bundle, 'label' => $def['label'], 'grid_class' => $def['grid_class'], 'items' => []];
-      $groups[$bundle]['items'][] = $view_builder->view($o, $bundle === 'series' ? 'teaser' : 'compact');
+      $groups[$bundle]['items'][] = $build;
     }
   }
-  $variables['collab_groups'] = array_values($groups);
+  $groups = array_values($groups);
+  if ($past_events) {
+    $groups[] = ['key' => 'past-events', 'label' => t('Past events'), 'grid_class' => $group_defs['event']['grid_class'], 'items' => $past_events];
+  }
+  $variables['collab_groups'] = $groups;
+  // Which heading an event sits under changes as it ends: the page keeps
+  // until the next local midnight at most (as a series page does).
+  $variables['collab_cache']['#cache']['max-age'] = \Drupal::service('customsolent_helpers.content_relations')->maxAgeUntilMidnight();
 }
 
 /**
