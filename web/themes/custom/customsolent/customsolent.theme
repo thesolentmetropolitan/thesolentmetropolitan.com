@@ -3086,6 +3086,11 @@ function _customsolent_topic_scope_stats(array $tids): array {
   // Programmes (EPG) are counted as Local radio, not as events, as the
   // listings divide them.
   $programme = \Drupal::moduleHandler()->moduleExists('epg') ? epg_programme_nids($event_nids) : [];
+  // A scope holding a topic that stands for radio itself counts every
+  // programme, as its Local radio page lists them (epg.settings).
+  if (\Drupal::moduleHandler()->moduleExists('epg') && array_intersect($tids, epg_all_programmes_topic_tids())) {
+    $programme = epg_all_programme_nids();
+  }
   $count_coming = function (array $nids) use ($db): int {
     if (!$nids) {
       return 0;

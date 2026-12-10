@@ -1,0 +1,7 @@
+# Topics that stand for radio itself (Culture / Radio & Podcast, Sectors /
+# Media & Publishing), by term uuid: their Local radio pages list every
+# programme, not only the programmes tagged with them. A programme's own
+# topics say what the show is about.
+all_programmes_topics:
+  - 2d01e0dd-cb65-4bc4-8145-95c685b4ed89
+  - 230aea6f-4f73-45e2-b7b6-7b365cc51989

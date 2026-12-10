@@ -1,2 +1,12 @@
 condition.plugin.epg_is_programme:
   type: condition.plugin
+
+epg.settings:
+  type: config_object
+  label: 'Local radio guide settings'
+  mapping:
+    all_programmes_topics:
+      type: sequence
+      label: 'Topics whose Local radio page lists every programme (term uuids)'
+      sequence:
+        type: string
