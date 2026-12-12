@@ -161,58 +161,6 @@ function epg_views_query_alter(ViewExecutable $view, QueryPluginBase $query): vo
   // Its own AND group, never group 0 (the OR of the topic arguments).
   $query->setWhereGroup('AND', 'epg_programmes');
   $query->addWhere('epg_programmes', 'node_field_data.nid', $programmes, $only ? 'IN' : 'NOT IN');
-  // A topic that stands for radio itself lists every programme on its
-  // Local radio page, tagged with it or not (epg_all_programmes_topic_tids).
-  // This one condition does belong in group 0: it is another way into the
-  // list beside the topic arguments, which that group ORs together. Read
-  // from the arguments, so a page narrowed to a sub-topic (?topic=) keeps
-  // to that sub-topic.
-  if ($only && ($home = epg_all_programmes_topic_tids())) {
-    $asked = [];
-    foreach ($view->args as $arg) {
-      foreach (preg_split('/[^0-9]+/', (string) $arg, -1, PREG_SPLIT_NO_EMPTY) as $tid) {
-        $asked[(int) $tid] = TRUE;
-      }
-    }
-    if (array_intersect($home, array_keys($asked)) && isset($query->where[0])) {
-      $query->addWhere(0, 'node_field_data.nid', clone $programmes, 'IN');
-    }
-  }
-}
-
-/**
- * The topics that stand for radio itself, as term ids: their Local radio
- * pages list every programme (config epg.settings, by term uuid so the
- * setting reads the same on every copy of the site). Radio & Podcast was
- * doing two jobs as a tag, the kind of thing and the subject of a show
- * (Rob, 10 Dec 2026): as a tag it now only says a show is ABOUT radio.
- *
- * @return int[]
- */
-function epg_all_programmes_topic_tids(): array {
-  $tids = &drupal_static(__FUNCTION__);
-  if ($tids === NULL) {
-    $uuids = \Drupal::config('epg.settings')->get('all_programmes_topics') ?: [];
-    $tids = $uuids ? array_map('intval', array_values(\Drupal::entityQuery('taxonomy_term')->accessCheck(FALSE)->condition('uuid', $uuids, 'IN')->execute())) : [];
-  }
-  return $tids;
-}
-
-/**
- * Every programme (Broadcast format, station organiser), as nid => TRUE.
- */
-function epg_all_programme_nids(): array {
-  $format = epg_programme_format_tid();
-  $stations = array_keys(epg_stations());
-  if (!$format || !$stations) {
-    return [];
-  }
-  $q = \Drupal::database()->select('node__field_format', 'f')->fields('f', ['entity_id'])
-    ->condition('f.field_format_target_id', $format);
-  $q->join('node__field_organisers', 'o', 'o.entity_id = f.entity_id');
-  $q->condition('o.field_organisers_target_id', $stations, 'IN');
-  $q->join('node_field_data', 'n', 'n.nid = f.entity_id AND n.status = 1');
-  return array_fill_keys(array_map('intval', $q->distinct()->execute()->fetchCol()), TRUE);
 }
 
 /**
