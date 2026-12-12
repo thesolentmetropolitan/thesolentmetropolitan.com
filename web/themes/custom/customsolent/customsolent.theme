@@ -113,6 +113,16 @@ function customsolent_preprocess_slnt_topic_listing(array &$variables): void {
   $variables['strip'] = $node ? _customsolent_build_section_strip($node, (string) $variables['listing_type']) : NULL;
   $variables['back_url'] = $node ? $node->toUrl()->toString() : NULL;
   $variables['back_label'] = $node ? $node->label() : NULL;
+  // A topic's Local radio page lists the shows tagged with the topic, a
+  // small part of what is on air (and on Radio & Podcast, only the shows
+  // about radio itself): say so, and point at the guide for the rest.
+  $variables['intro'] = NULL;
+  if ($variables['listing_type'] === 'radio' && $node && \Drupal::moduleHandler()->moduleExists('epg')) {
+    $variables['intro'] = t('These are the shows tagged @topic. Every show on every local station is in the <a href=":guide">Local radio guide</a>.', [
+      '@topic' => $node->label(),
+      ':guide' => \Drupal\Core\Url::fromRoute('epg.guide')->toString(),
+    ]);
+  }
 }
 
 /**
@@ -300,7 +310,7 @@ function customsolent_preprocess_node(array &$variables): void {
         'guide_url' => \Drupal\Core\Url::fromRoute('epg.guide')->toString(),
         // The guide with this station's row ringed (the script reads the
         // fragment, as it does a programme's #epg-p-…).
-        'find_url' => \Drupal\Core\Url::fromRoute('epg.guide', [], ['fragment' => 'epg-s-' . $node->id()])->toString(),
+        'find_url' => \Drupal\Core\Url::fromRoute('epg.guide', [], ['fragment' => epg_anchor((string) $node->label())])->toString(),
         'organisations_url' => \Drupal\Core\Url::fromUserInput('/explore/organisations')->toString(),
         'day_label' => $today->format('l'),
       ];
@@ -407,6 +417,7 @@ function customsolent_preprocess_node(array &$variables): void {
       foreach ($node->get('field_organisers')->referencedEntities() as $organiser) {
         if ($organiser instanceof \Drupal\node\NodeInterface && epg_is_station($organiser)) {
           $station_nid = (int) $organiser->id();
+          $station_label = (string) $organiser->label();
           break;
         }
       }
@@ -437,7 +448,7 @@ function customsolent_preprocess_node(array &$variables): void {
         // The fragment names the cell (station, programme, start): the
         // guide's script scrolls to it and rings it, or falls back to the
         // station when the cell is not on the page.
-        $variables['programme_guide_url'] = \Drupal\Core\Url::fromRoute('epg.guide', [], ['query' => $query, 'fragment' => 'epg-p-' . $station_nid . '-' . $node->id() . '-' . $pick])->toString();
+        $variables['programme_guide_url'] = \Drupal\Core\Url::fromRoute('epg.guide', [], ['query' => $query, 'fragment' => epg_anchor($station_label, (string) $node->label(), (int) $pick)])->toString();
         $variables['programme_guide_day'] = $guide_day->format('l j F');
       }
     }
@@ -1013,6 +1024,7 @@ function _customsolent_preprocess_event_shared_extras($node, array &$variables):
   $next_start = NULL;
   // Lines by a date, keyed by the date so they print in date order.
   $notices = [];
+  $advisory_lines = [];
   foreach ($pool as $instance) {
     if ($instance['end'] >= $now) {
             $variables['event_next_dates'][] = $fmt($instance['start'], 'D j M');
@@ -1033,7 +1045,9 @@ function _customsolent_preprocess_event_shared_extras($node, array &$variables):
         if ($instance['start'] === $next_start) {
           $variables['event_break_notice'] ??= $notice;
         }
-        $notices[$instance['start']][] = $fmt($instance['start'], 'D j M') . ': ' . $notice;
+        // On the page an advisory is said once, after the dated lines:
+        // its dates are already in "Next:", and its words name the period.
+        $advisory_lines[$notice] = $notice;
       }
       if (count($variables['event_next_dates']) === 3) {
         break;
@@ -1042,7 +1056,7 @@ function _customsolent_preprocess_event_shared_extras($node, array &$variables):
   }
     // The page lists the coming dates that are not on (the card just moves
   // "Next:" past them, as it does for a closure Break): "Not on Mon 30 Nov
-  // (The venue is closed for refurbishment)", up to three.
+  // (The venue is closed for refurbishment)", up to six.
   if ($exceptions) {
     $today = $fmt($now, 'Y-m-d');
     $listed = 0;
@@ -1058,13 +1072,17 @@ function _customsolent_preprocess_event_shared_extras($node, array &$variables):
           break;
         }
       }
-      if ($listed === 3) {
+      if ($listed === 6) {
         break;
       }
     }
   }
   ksort($notices);
-  $variables['event_break_notices'] = array_merge([], ...array_values($notices));
+  $variables['event_break_notices'] = array_merge(array_merge([], ...array_values($notices)), array_values($advisory_lines));
+  // While a coming date is marked not on, the page says "Usually every
+  // Monday, 7:30pm, check dates below for when not on"; with none, the
+  // plain "Every Monday, 7:30pm".
+  $variables['event_has_not_on'] = !empty($listed);
   $variables['event_next_count'] = count(array_filter($pool, static fn($i) => $i['end'] >= $now));
   if ($next_start === NULL && $pool && $pool !== $instances) {
     // Every instance in the series' window has passed: show the last one.
@@ -2495,6 +2513,11 @@ function customsolent_preprocess_paragraph__view_display(&$variables) {
     ];
     if ($as_map) {
       $variables['listing_map'] = _customsolent_listing_map($view_name, $display_id, (string) $variables['primary_topic_tid']);
+    }
+    elseif (_customsolent_listing_place_count($view_name, $display_id, (string) $variables['primary_topic_tid']) < 2) {
+      // One peg (or none) is no map: the grid stands alone. Someone who
+      // arrives on ?view=map still gets the switch, to get back.
+      $variables['view_switch'] = NULL;
     }
   }
 
@@ -3969,6 +3992,25 @@ function _customsolent_apply_filter_options_to_variables(array &$variables, arra
  *   merged query is empty, just the path is returned.
  */
 /**
+ * How many places the listing's map would peg, with the filters in the
+ * address applied. Kept for an hour (the map's own lifetime), by listing
+ * and filters, and dropped when content of the kinds listed changes.
+ */
+function _customsolent_listing_place_count(string $view_name, string $display_id, string $args): int {
+  $query = \Drupal::request()->query->all();
+  unset($query['view'], $query['page']);
+  ksort($query);
+  $cid = 'customsolent.listing_places:' . hash('sha256', serialize([$view_name, $display_id, $args, \Drupal::routeMatch()->getRouteName(), \Drupal::routeMatch()->getRawParameters()->all(), $query]));
+  if ($cached = \Drupal::cache()->get($cid)) {
+    return (int) $cached->data;
+  }
+  $map = _customsolent_listing_map($view_name, $display_id, $args);
+  $count = (int) ($map['#places'] ?? 0);
+  \Drupal::cache()->set($cid, $count, \Drupal::time()->getRequestTime() + 3600, $map['#cache']['tags'] ?? []);
+  return $count;
+}
+
+/**
  * Implements hook_theme().
  *
  * slnt_listing_map: a listing shown as a map (issue 451): the venues of
@@ -4105,6 +4147,7 @@ function _customsolent_listing_map(string $view_name, string $display_id, string
     '#count_places' => \Drupal::translation()->formatPlural(count($items_at), '1 place', '@count places'),
     '#base_url' => customsolent_helpers_sitewide_listing_url('places'),
     '#empty' => !$items_at,
+    '#places' => count($items_at),
     '#attached' => ['library' => ['customsolent/location-map']],
     '#cache' => [
       'contexts' => array_merge(['url.path', 'url.query_args:topic', 'url.query_args:view'], customsolent_helpers_facet_query_args()),

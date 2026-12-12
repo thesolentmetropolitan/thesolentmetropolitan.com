@@ -896,6 +896,20 @@
   color: var(--text, #1a1a1a);
 }
 
+/* Under "Next:", one fact per line: the dates it is not on, a changed
+   date, an advisory period. Indented to the text beside the icons. */
+.slnt-node-full__notes,
+.layout-content .slnt-node-full__notes {
+  flex: 1 0 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.35em;
+}
+
+.slnt-node-full__notes li {
+  margin: 0;
+}
+
 /* Dates that fall in an advisory Break, one line each under "Next:". */
 .slnt-node-full__break {
   display: block;

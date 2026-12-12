@@ -4,8 +4,8 @@
  * "on now" marks kept up to the minute, the scroll bar above the grid,
  * the shaded edges, the chevrons that page the day and lead on to the
  * next at its edge, Go to now, which brings the line back into view,
- * and the ringed cell a programme page led to (#epg-p-…) or the ringed
- * row a station page led to (#epg-s-…). Without this
+ * and the ringed cell a programme page led to (#voice-fm--the-show-1830)
+ * or the ringed row a station page led to (#voice-fm). Without this
  * script the links still switch the view and the day by a full page, and
  * the grid scrolls with its own bar.
  */
@@ -277,10 +277,61 @@
           var heading = document.getElementById('epg-station-' + nid);
           return heading ? heading.closest('.epg__station') : null;
         }
+        // The same two addresses in words: #voice-fm (the station) and
+        // #voice-fm--the-technology-show-1830 (the station, the programme,
+        // the time it starts). Any other hash names no station and is left
+        // alone.
+        function findNamed() {
+          var hash = '';
+          try {
+            hash = decodeURIComponent(window.location.hash.slice(1));
+          }
+          catch (e) {
+            return false;
+          }
+          var named = /^([a-z0-9-]+?)(?:--([a-z0-9-]+)-(\d{4}))?$/.exec(hash);
+          if (!named) {
+            return false;
+          }
+          var row = null;
+          root.querySelectorAll('.epg__station').forEach(function (s) {
+            if (s.getAttribute('data-slug') === named[1]) {
+              row = s;
+            }
+          });
+          if (!row) {
+            return false;
+          }
+          if (target) {
+            target.classList.remove('is-target');
+          }
+          target = null;
+          targetIsStation = false;
+          if (named[2]) {
+            // The cell at that time, or the programme's first cell of the day.
+            row.querySelectorAll('.epg__programme').forEach(function (li) {
+              if (li.getAttribute('data-slug') !== named[2]) {
+                return;
+              }
+              if (li.getAttribute('data-time') === named[3] || !target) {
+                target = li;
+              }
+            });
+          }
+          if (!target) {
+            target = row;
+            targetIsStation = true;
+          }
+          target.classList.add('is-target');
+          targetFromHash = true;
+          return true;
+        }
+        var targetFromHash = false;
         function findTarget() {
           var m = /^#epg-p-(\d+)-(\d+)-(\d+)$/.exec(window.location.hash);
           var st = /^#epg-s-(\d+)$/.exec(window.location.hash);
           if (!m && !st) {
+            findNamed();
             return;
           }
           if (target) {
@@ -288,6 +339,7 @@
           }
           target = null;
           targetIsStation = false;
+          targetFromHash = true;
           if (m) {
             var at = parseInt(m[3], 10);
             var nearest = null;
@@ -315,7 +367,8 @@
           target.classList.remove('is-target');
           target = null;
           targetIsStation = false;
-          if (window.history && window.history.replaceState && /^#epg-[ps]-/.test(window.location.hash)) {
+          if (window.history && window.history.replaceState && targetFromHash) {
+            targetFromHash = false;
             window.history.replaceState(null, '', window.location.pathname + window.location.search);
           }
         }

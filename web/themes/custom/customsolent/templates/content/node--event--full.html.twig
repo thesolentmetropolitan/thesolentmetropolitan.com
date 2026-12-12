@@ -110,15 +110,21 @@
           {% for line in event_recurrence_lines %}
             <span class="slnt-node-full__recurrence">
               {%- include '@customsolent/components/when-icon.html.twig' with { icon: 'repeat', class: 'slnt-node-full__when-icon' } only -%}
-              <span>{% if loop.first and is_past_event %}<span class="slnt-past-pill">{{ 'Past event'|t }}</span> {% endif %}{% if loop.first and programme_on_air %}<span class="slnt-past-pill slnt-on-now-pill">{{ 'On now'|t }}</span> {% endif %}{{ line }}{% if loop.first %}{{ programme_on }}{% endif %}</span>
+              <span>{% if loop.first and is_past_event %}<span class="slnt-past-pill">{{ 'Past event'|t }}</span> {% endif %}{% if loop.first and programme_on_air %}<span class="slnt-past-pill slnt-on-now-pill">{{ 'On now'|t }}</span> {% endif %}{% if event_has_not_on %}{{ 'Usually'|t }} {{ line|first|lower }}{{ line|slice(1) }}{% if loop.last %}{{ ', check dates below for when not on'|t }}{% endif %}{% else %}{{ line }}{% endif %}{% if loop.first %}{{ programme_on }}{% endif %}</span>
             </span>
           {% endfor %}
           {% if event_next_dates is not empty %}
             <span class="slnt-node-full__next">
               {%- include '@customsolent/components/when-icon.html.twig' with { icon: 'calendar', class: 'slnt-node-full__when-icon' } only -%}
               <span>{% if event_next_prefix %}{{ event_next_prefix }}: {% endif %}{{ event_next_dates|join(' · ') }}{% if event_next_venues is not empty %} {{ 'at'|t }} {% for venue in event_next_venues %}{% if venue.url %}<a class="slnt-node-full__next-venue" href="{{ venue.url }}">{{ venue.name }}</a>{% else %}{{ venue.name }}{% endif %}{% if not loop.last %}{{ loop.index == event_next_venues|length - 1 ? ' ' ~ 'and'|t ~ ' ' : ', ' }}{% endif %}{% endfor %}{% endif %}</span>
-              {% for notice in event_break_notices %}<span class="slnt-node-full__break">{{ notice }}</span>{% endfor %}
             </span>
+          {% endif %}
+          {# What the reader needs after "Next:", one fact per line: the
+             dates it is not on, a changed date, an advisory period. #}
+          {% if event_break_notices is not empty %}
+            <ul class="slnt-node-full__notes">
+              {% for notice in event_break_notices %}<li class="slnt-node-full__break">{{ notice }}</li>{% endfor %}
+            </ul>
           {% endif %}
         </div>
         {% set _when = content.field_when|render %}

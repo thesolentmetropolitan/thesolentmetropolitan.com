@@ -14,7 +14,8 @@
  * and the columns scroll sideways inside .epg__scroller; the script
  * mirrors that scroll in .epg__scrollbar above the grid and marks the
  * frame can-scroll-left / can-scroll-right for the shaded edges. A
- * programme page leads here with #epg-p-<station>-<programme>-<start>:
+ * programme page leads here with #<station>--<programme>-<HHMM>
+ * (voice-fm--the-technology-show-1830; older links #epg-p-<station nid>-<programme nid>-<start>):
  * the script scrolls to that cell (data-nid, data-start) and rings it. A
  * station page leads here with #epg-s-<station>: the script rings the
  * station's whole row (the section with that heading id).
@@ -87,7 +88,7 @@
           {% endfor %}
         </div>
         {% for station in stations %}
-          <section class="epg__station" aria-labelledby="epg-station-{{ station.nid }}">
+          <section class="epg__station" aria-labelledby="epg-station-{{ station.nid }}" data-slug="{{ station.slug }}">
             <h3 class="epg__station-name" id="epg-station-{{ station.nid }}">
               <a href="{{ station.url }}">{{ station.label }}</a>
               {% if station.frequency %}<span class="epg__frequency">{{ station.frequency }}</span>{% endif %}
@@ -96,7 +97,7 @@
             {% if station.programmes or station.gaps %}
               <ol class="epg__programmes" style="--lanes: {{ station.lanes }};">
                 {% for p in station.programmes %}
-                  <li class="epg__programme{% if p.is_now %} is-now{% endif %}{% if p.duration_min < 30 %} epg__programme--short{% endif %}" style="--s: {{ p.start_min }}; --d: {{ p.duration_min }}; --lane: {{ p.lane }};" data-nid="{{ p.nid }}" data-start="{{ p.start }}" data-end="{{ p.end }}">
+                  <li class="epg__programme{% if p.is_now %} is-now{% endif %}{% if p.duration_min < 30 %} epg__programme--short{% endif %}" style="--s: {{ p.start_min }}; --d: {{ p.duration_min }}; --lane: {{ p.lane }};" data-nid="{{ p.nid }}" data-start="{{ p.start }}" data-slug="{{ p.slug }}" data-time="{{ p.hhmm }}" data-end="{{ p.end }}">
                     {# The cell's words: the programme's link and, when it is on
                        air, "On now" with the station's live link beside it
                        (Rob, 30 Nov 2026: the way to hear what is on, at the

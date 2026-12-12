@@ -846,6 +846,11 @@ a.slnt-teaser__from-term:hover {
   margin: 0;
 }
 
+.slnt-topic-listing__intro {
+  max-width: 46rem;
+  margin: 0.6rem 0 0 0;
+}
+
 @media (max-width: 799px) {
   .slnt-topic-listing__title {
     font-size: 1.75rem;

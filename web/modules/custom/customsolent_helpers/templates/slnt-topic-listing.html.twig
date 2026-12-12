@@ -27,6 +27,7 @@
       } only %}
     {% endif %}
     <h1 class="slnt-topic-listing__title">{{ heading }}</h1>
+    {% if intro %}<p class="slnt-topic-listing__intro">{{ intro }}</p>{% endif %}
   </header>
   {{ listing }}
 </div>

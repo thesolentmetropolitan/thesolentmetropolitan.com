@@ -123,6 +123,7 @@ function epg_station_info(NodeInterface $node): array {
     'broadcaster' => $node,
     'nid' => (int) $organisation->id(),
     'label' => $organisation->label(),
+    'slug' => epg_anchor_slug((string) $organisation->label()),
     'url' => $organisation->toUrl()->toString(),
     'kind' => 'radio',
     'frequency' => $node->hasField('field_frequency') ? trim((string) $node->get('field_frequency')->value) : '',
@@ -452,6 +453,9 @@ function epg_programme_row(object $row, NodeInterface $node, \DateTimeZone $tz, 
     'title' => $node->label(),
     'url' => $node->toUrl()->toString(),
     'start' => $instance['start'],
+    // For the cell's address in the guide (epg_anchor()).
+    'slug' => epg_anchor_slug((string) $node->label()),
+    'hhmm' => (new \DateTimeImmutable('@' . $instance['start']))->setTimezone(new \DateTimeZone($item_tz))->format('Hi'),
     'end' => $end,
     'time' => customsolent_helpers_time_text($instance['start'], $item_tz),
     'times' => customsolent_helpers_times_text($instance['start'], $end, $item_tz),
@@ -545,7 +549,9 @@ function epg_gap_next(array $gap, array $programmes, int $station, \DateTimeImmu
   return [
     'nid' => $next['nid'],
     'title' => $next['title'],
-    'url' => epg_guide_url($day) . '#epg-p-' . $station . '-' . $next['nid'] . '-' . $next['start'],
+    'url' => epg_guide_url($day) . '#' . (isset(epg_stations()[$station])
+      ? epg_anchor((string) epg_stations()[$station]['label'], (string) $next['title'], (int) $next['start'], $next['tz'] ?? NULL)
+      : 'epg-p-' . $station . '-' . $next['nid'] . '-' . $next['start']),
     'when' => $when,
   ];
 }
@@ -666,6 +672,30 @@ function epg_programme_awaited(NodeInterface $node, ?int $now = NULL): ?string {
     '@when' => $when,
     '@times' => $times !== '' ? ', ' . $times : '',
   ]);
+}
+
+/**
+ * A name as it goes in a guide address: "Voice FM" is voice-fm.
+ */
+function epg_anchor_slug(string $text): string {
+  $text = \Drupal::transliteration()->transliterate($text, 'en', '');
+  return trim(preg_replace('/[^a-z0-9]+/', '-', mb_strtolower(str_replace(["'", "\u{2019}"], '', $text))), '-');
+}
+
+/**
+ * The fragment that rings a station's row in the guide (voice-fm), or,
+ * with a programme and its start, that programme's cell
+ * (voice-fm--the-technology-show-1830: the station, the programme, the
+ * time it starts). The guide's script reads it; the older numeric forms
+ * (epg-s-…, epg-p-…) still work, for links already out there.
+ */
+function epg_anchor(string $station_label, ?string $programme_title = NULL, ?int $start = NULL, ?string $tz = NULL): string {
+  $anchor = epg_anchor_slug($station_label);
+  if ($programme_title !== NULL && $start !== NULL) {
+    $tz = $tz ?: (\Drupal::config('system.date')->get('timezone.default') ?: 'Europe/London');
+    $anchor .= '--' . epg_anchor_slug($programme_title) . '-' . (new \DateTimeImmutable('@' . $start))->setTimezone(new \DateTimeZone($tz))->format('Hi');
+  }
+  return $anchor;
 }
 
 /**
