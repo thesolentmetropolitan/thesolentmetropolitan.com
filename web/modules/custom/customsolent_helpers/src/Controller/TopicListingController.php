@@ -49,6 +49,22 @@ class TopicListingController extends ControllerBase {
     if ($node->bundle() !== 'composite_page' || !$node->hasField('field_primary_topic') || $node->get('field_primary_topic')->isEmpty()) {
       throw new NotFoundHttpException();
     }
+    if ($listing_type === 'photos') {
+      // Photographs are media, not content a view lists: the module builds
+      // the grid, in the same page frame as every other listing.
+      return [
+        '#theme' => 'slnt_topic_listing',
+        '#node' => $node,
+        '#listing_type' => $listing_type,
+        '#heading' => $this->heading($listing_type),
+        '#banner' => $this->banner($node),
+        '#listing' => customsolent_helpers_photo_listing($node),
+        '#cache' => [
+          'tags' => $node->getCacheTags(),
+          'contexts' => ['url.path', 'url.query_args'],
+        ],
+      ];
+    }
     if ($listing_type === 'radio') {
       // The events listing shows programmes only, instead of leaving them out.
       \Drupal::request()->attributes->set('epg_programmes_only', TRUE);
@@ -88,11 +104,7 @@ class TopicListingController extends ControllerBase {
     // The section's own banner, so a listing page reads as part of the
     // section. Rendered in listing_page mode: same look, but the topic
     // name is not an h1 here — this page's h1 is "Events".
-    $banner = NULL;
-    $first = $node->get('field_content_component')->first();
-    if ($first && $first->entity && $first->entity->bundle() === 'hero_with_art_style') {
-      $banner = $view_builder->view($first->entity, 'listing_page');
-    }
+    $banner = $this->banner($node);
 
     return [
       '#theme' => 'slnt_topic_listing',
@@ -106,6 +118,17 @@ class TopicListingController extends ControllerBase {
         'contexts' => ['url.path', 'url.query_args'],
       ],
     ];
+  }
+
+  /**
+   * The section page's own banner in listing_page mode, or NULL.
+   */
+  protected function banner(NodeInterface $node): ?array {
+    $first = $node->get('field_content_component')->first();
+    if ($first && $first->entity && $first->entity->bundle() === 'hero_with_art_style') {
+      return $this->entityTypeManager()->getViewBuilder('paragraph')->view($first->entity, 'listing_page');
+    }
+    return NULL;
   }
 
   /**
@@ -125,6 +148,7 @@ class TopicListingController extends ControllerBase {
       'series' => (string) $this->t('Series'),
       'collaborations' => (string) $this->t('Collaborations'),
       'radio' => (string) $this->t('Local radio'),
+      'photos' => (string) $this->t('Photos'),
       default => (string) $this->t('Organisations & links'),
     };
   }

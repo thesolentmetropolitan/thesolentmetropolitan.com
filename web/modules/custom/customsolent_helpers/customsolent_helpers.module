@@ -32,6 +32,13 @@ function customsolent_helpers_theme($existing, $type, $theme, $path) {
         'banner' => NULL,
       ],
     ],
+    // The grid of photographs on a topic's Photos page.
+    'slnt_photo_grid' => [
+      'variables' => [
+        'photos' => [],
+        'pager' => NULL,
+      ],
+    ],
     // The format landing page: /explore/events/{format} (festivals, talks …).
     'slnt_format_listing' => [
       'variables' => [
@@ -180,7 +187,9 @@ function customsolent_helpers_form_node_form_alter(array &$form, \Drupal\Core\Fo
 function customsolent_helpers_listing_route_words(): array {
   // 'radio': the topic's programmes on the local stations (EPG), served
   // by the events listing narrowed to programmes.
-  return ['events', 'articles', 'series', 'collaborations', 'organisations', 'radio'];
+  // 'photos': the topic's photographs (Image media), built by
+  // customsolent_helpers_photo_listing(), not by a view.
+  return ['events', 'articles', 'series', 'collaborations', 'organisations', 'radio', 'photos'];
 }
 
 /**
@@ -191,7 +200,7 @@ function customsolent_helpers_listing_route_words(): array {
  * listing. "links" is reserved ahead of being built.
  */
 function customsolent_helpers_reserved_listing_words(): array {
-  return ['events', 'organisations', 'links', 'articles', 'series', 'collaborations'];
+  return ['events', 'organisations', 'links', 'articles', 'series', 'collaborations', 'photos'];
 }
 
 /**
@@ -2602,4 +2611,136 @@ function customsolent_helpers_preprocess_epg_guide(array &$variables): void {
     // when an organisation is saved.
     $variables['after']['#cache']['tags'] = ['node_list:organisation'];
   }
+}
+
+/**
+ * The photographs that may be shown in a Photos listing, newest taken first.
+ *
+ * Only Image media that are published, marked for general use and ready,
+ * and whose rights have not run out. Anything else (a photograph kept for
+ * one article, one that needs work, a withdrawn one, and every image that
+ * is not a catalogued photograph at all) never appears.
+ *
+ * @param int[]|null $topic_tids
+ *   Narrow to photographs whose primary or related topic is one of these;
+ *   NULL for every photograph.
+ *
+ * @return int[]
+ *   Media ids.
+ */
+function customsolent_helpers_photo_ids(?array $topic_tids = NULL): array {
+  $cache = &drupal_static(__FUNCTION__, []);
+  $key = $topic_tids === NULL ? 'all' : implode(',', $topic_tids);
+  if (isset($cache[$key])) {
+    return $cache[$key];
+  }
+  if ($topic_tids === []
+    || !\Drupal::service('entity_field.manager')->getFieldStorageDefinitions('media')['field_use_rule'] ?? NULL) {
+    return $cache[$key] = [];
+  }
+  $query = \Drupal::entityQuery('media')->accessCheck(TRUE)
+    ->condition('bundle', 'image')
+    ->condition('status', 1)
+    ->condition('field_use_rule', 'general')
+    ->condition('field_photo_status', 'ready');
+  $today = (new \DateTimeImmutable('now', new \DateTimeZone(date_default_timezone_get())))->format('Y-m-d');
+  $query->condition($query->orConditionGroup()
+    ->notExists('field_rights_expire')
+    ->condition('field_rights_expire', $today, '>='));
+  if ($topic_tids !== NULL) {
+    $query->condition($query->orConditionGroup()
+      ->condition('field_primary_topic', $topic_tids, 'IN')
+      ->condition('field_related_topics', $topic_tids, 'IN'));
+  }
+  $query->sort('field_year_taken', 'DESC')->sort('created', 'DESC')->sort('mid', 'DESC');
+  return $cache[$key] = array_values(array_map('intval', $query->execute()));
+}
+
+/**
+ * The topic scope of a section page's Photos listing.
+ *
+ * @return int[]|null
+ *   The page's topic and every topic beneath it; NULL (every photograph) on
+ *   a page whose topic is listed in the photos_all_topics setting, the hub
+ *   where all of them are gathered; [] when the page has no topic.
+ */
+function customsolent_helpers_photo_scope(\Drupal\node\NodeInterface $node): ?array {
+  if (!$node->hasField('field_primary_topic') || !($term = $node->get('field_primary_topic')->entity)) {
+    return [];
+  }
+  $all = \Drupal::config('customsolent_helpers.settings')->get('photos_all_topics') ?: [];
+  if (in_array($term->uuid(), $all, TRUE)) {
+    return NULL;
+  }
+  $tids = [(int) $term->id()];
+  foreach (\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree('topic', $term->id()) as $child) {
+    $tids[] = (int) $child->tid;
+  }
+  return $tids;
+}
+
+/**
+ * How many photographs a section page's Photos listing holds.
+ */
+function customsolent_helpers_photo_count(\Drupal\node\NodeInterface $node): int {
+  return count(customsolent_helpers_photo_ids(customsolent_helpers_photo_scope($node)));
+}
+
+/**
+ * The Photos listing of a section page: a grid of photographs with a pager.
+ */
+function customsolent_helpers_photo_listing(\Drupal\node\NodeInterface $node, int $per_page = 24): array {
+  $ids = customsolent_helpers_photo_ids(customsolent_helpers_photo_scope($node));
+  $pager = \Drupal::service('pager.manager')->createPager(count($ids), $per_page);
+  $ids = array_slice($ids, $pager->getCurrentPage() * $per_page, $per_page);
+  $photos = [];
+  $tags = ['media_list:image', 'config:customsolent_helpers.settings'];
+  $styles = \Drupal::entityTypeManager()->getStorage('image_style');
+  $card_style = $styles->load('max_650x650');
+  $large_style = $styles->load('max_1300x1300');
+  $url_generator = \Drupal::service('file_url_generator');
+  foreach (\Drupal::entityTypeManager()->getStorage('media')->loadMultiple($ids) as $media) {
+    $item = $media->get('field_media_image')->first();
+    $file = $item?->entity;
+    if (!$file || !$card_style || !$large_style) {
+      continue;
+    }
+    $uri = $file->getFileUri();
+    $dimensions = ['width' => (int) $item->width, 'height' => (int) $item->height];
+    $card_style->transformDimensions($dimensions, $uri);
+    $credit = trim((string) $media->get('field_credit')->value);
+    $credit_url = NULL;
+    $page = $media->get('field_credit_ref')->entity;
+    if ($page && $page->isPublished()) {
+      $credit = $credit !== '' ? $credit : $page->label();
+      $credit_url = $page->toUrl()->toString();
+      $tags = array_merge($tags, $page->getCacheTags());
+    }
+    elseif (!$media->get('field_credit_link')->isEmpty()) {
+      $credit_url = $media->get('field_credit_link')->first()->getUrl()->toString();
+    }
+    $photos[] = [
+      'src' => $url_generator->transformRelative($card_style->buildUrl($uri)),
+      'large' => $url_generator->transformRelative($large_style->buildUrl($uri)),
+      'width' => $dimensions['width'],
+      'height' => $dimensions['height'],
+      'alt' => (string) $item->alt,
+      'caption' => trim((string) $media->get('field_caption')->value),
+      'credit' => $credit,
+      'credit_url' => $credit_url,
+    ];
+    $tags = array_merge($tags, $media->getCacheTags());
+  }
+  return [
+    '#theme' => 'slnt_photo_grid',
+    '#photos' => $photos,
+    '#pager' => ['#type' => 'pager'],
+    '#attached' => ['library' => ['customsolent_helpers/photo-grid']],
+    '#cache' => [
+      'tags' => array_values(array_unique($tags)),
+      'contexts' => ['url.path', 'url.query_args.pagers'],
+      // A photograph leaves on the day its rights run out.
+      'max-age' => max(60, (new \DateTimeImmutable('tomorrow', new \DateTimeZone(date_default_timezone_get())))->getTimestamp() - \Drupal::time()->getRequestTime()),
+    ],
+  ];
 }

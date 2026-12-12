@@ -2993,6 +2993,14 @@ function _customsolent_listing_kinds_all(): array {
       'full_grid' => 'slnt-directory-compact-grid',
       'stat' => 'directory',
     ],
+    // Photographs (Image media marked for general use). No view: the
+    // module builds the page (customsolent_helpers_photo_listing()), and
+    // the count comes from the module too, not from the topic stats.
+    'photos' => [
+      'label' => t('Photos'),
+      'tags' => ['media_list:image', 'config:customsolent_helpers.settings'],
+      'stat' => 'photos',
+    ],
   ];
 }
 
@@ -3181,6 +3189,7 @@ function _customsolent_build_section_strip($node, string $current): ?array {
     return NULL;
   }
   $stats = _customsolent_topic_scope_stats($context['scope_ids']);
+  $stats['photos'] = function_exists('customsolent_helpers_photo_count') ? customsolent_helpers_photo_count($node) : 0;
   $base = rtrim($node->toUrl()->toString(), '/');
   $items = [[
     'key' => 'overview',
@@ -3197,7 +3206,7 @@ function _customsolent_build_section_strip($node, string $current): ?array {
   foreach (_customsolent_listing_kinds() as $key => $kind) {
     $tags = array_merge($tags, $kind['tags']);
     if (isset($sitewide[$key])) {
-      if ($all_stats[$kind['stat']] > 0 && ($url = _customsolent_sitewide_listing_url($key))) {
+      if (($all_stats[$kind['stat']] ?? 0) > 0 && ($url = _customsolent_sitewide_listing_url($key))) {
         $items[] = ['key' => $key, 'label' => $kind['label'], 'url' => $url, 'count' => $all_stats[$kind['stat']]];
       }
     }

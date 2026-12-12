@@ -1,0 +1,87 @@
+/* The grid of photographs on a topic's Photos page (slnt-photo-grid.html.twig). */
+.slnt-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+}
+
+.slnt-photo {
+  margin: 0;
+}
+
+.slnt-photo__link {
+  display: block;
+  background: var(--warm-grey, #f5f3f0);
+}
+
+.slnt-photo__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.slnt-photo__caption {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.slnt-photo__text,
+.slnt-photo__credit {
+  display: block;
+}
+
+.slnt-photo__credit {
+  font-size: 0.8125rem;
+  opacity: 0.8;
+}
+
+/* The larger copy, opened on the page by photo-grid.js. */
+.slnt-photo-dialog {
+  max-width: min(96vw, 1300px);
+  max-height: 96vh;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  color: inherit;
+}
+
+.slnt-photo-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.82);
+}
+
+.slnt-photo-dialog__image {
+  display: block;
+  max-width: 100%;
+  max-height: calc(96vh - 6.5rem);
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+}
+
+.slnt-photo-dialog__foot {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+}
+
+.slnt-photo-dialog__caption {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.slnt-photo-dialog__close {
+  flex: none;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}

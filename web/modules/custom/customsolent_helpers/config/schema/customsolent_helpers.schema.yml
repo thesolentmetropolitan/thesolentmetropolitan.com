@@ -24,3 +24,8 @@ customsolent_helpers.settings:
           note:
             type: label
             label: 'The line by a date; blank for the standard wording'
+    photos_all_topics:
+      type: sequence
+      label: 'Topics whose Photos page gathers every photograph (term uuids)'
+      sequence:
+        type: string

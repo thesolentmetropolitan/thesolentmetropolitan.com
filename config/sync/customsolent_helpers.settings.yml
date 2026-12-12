@@ -10,3 +10,7 @@ advisory_periods:
     from: '2026-12-13'
     to: '2027-01-04'
     note: 'Check with the organiser over Christmas'
+# Topics whose section page gathers EVERY photograph on its Photos page,
+# whatever the photograph's own topics (the hub). By term uuid.
+photos_all_topics:
+  - 59bc1a63-fcce-41c4-8326-ad28fc61d19a

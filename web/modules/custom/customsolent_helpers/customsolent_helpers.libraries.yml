@@ -3,3 +3,13 @@ regular-events:
   css:
     component:
       css/regular-events.css: {}
+
+photo-grid:
+  css:
+    component:
+      css/photo-grid.css: {}
+  js:
+    js/photo-grid.js: {}
+  dependencies:
+    - core/once
+    - core/drupal

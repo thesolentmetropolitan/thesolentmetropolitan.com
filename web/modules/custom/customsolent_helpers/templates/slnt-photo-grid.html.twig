@@ -1,0 +1,40 @@
+{#
+/**
+ * @file
+ * The grid of photographs on a topic's Photos page.
+ *
+ * Variables:
+ *   - photos: each with src, large, width, height, alt, caption, credit,
+ *     credit_url
+ *   - pager
+ *
+ * Each picture links to a larger copy of itself; photo-grid.js opens that
+ * in a dialog on the page instead, with the caption and credit.
+ */
+#}
+{% if photos %}
+  <ul class="slnt-photo-grid">
+    {% for photo in photos %}
+      <li class="slnt-photo-grid__item">
+        <figure class="slnt-photo">
+          <a class="slnt-photo__link" href="{{ photo.large }}" data-photo-large>
+            <img class="slnt-photo__image" src="{{ photo.src }}" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt }}" loading="lazy" decoding="async">
+          </a>
+          {% if photo.caption or photo.credit %}
+            <figcaption class="slnt-photo__caption">
+              {% if photo.caption %}<span class="slnt-photo__text">{{ photo.caption }}</span>{% endif %}
+              {% if photo.credit %}
+                <span class="slnt-photo__credit">{{ 'Photo:'|t }}
+                  {% if photo.credit_url %}<a href="{{ photo.credit_url }}">{{ photo.credit }}</a>{% else %}{{ photo.credit }}{% endif %}
+                </span>
+              {% endif %}
+            </figcaption>
+          {% endif %}
+        </figure>
+      </li>
+    {% endfor %}
+  </ul>
+  {{ pager }}
+{% else %}
+  <p class="slnt-photo-grid__empty">{{ 'No photographs here yet.'|t }}</p>
+{% endif %}
