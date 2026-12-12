@@ -1,0 +1,28 @@
+uuid: a788dc30-2774-4688-9e4d-99a4edda6634
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_where
+    - media.type.image
+    - taxonomy.vocabulary.location
+id: media.image.field_where
+field_name: field_where
+entity_type: media
+bundle: image
+label: Where
+description: 'The place or places shown.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: views
+  handler_settings:
+    view:
+      view_name: location_picker
+      display_name: entity_reference_1
+      arguments: {  }
+    target_bundles:
+      location: location
+field_type: entity_reference

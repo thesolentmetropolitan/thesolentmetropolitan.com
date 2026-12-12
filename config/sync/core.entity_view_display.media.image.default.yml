@@ -3,7 +3,38 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.media.image.field_artwork_shown
+    - field.field.media.image.field_camera
+    - field.field.media.image.field_caption
+    - field.field.media.image.field_consent
+    - field.field.media.image.field_credit
+    - field.field.media.image.field_credit_link
+    - field.field.media.image.field_credit_ref
+    - field.field.media.image.field_date_taken
+    - field.field.media.image.field_licence
     - field.field.media.image.field_media_image
+    - field.field.media.image.field_origin
+    - field.field.media.image.field_people_in_picture
+    - field.field.media.image.field_people_shown
+    - field.field.media.image.field_permission
+    - field.field.media.image.field_permission_note
+    - field.field.media.image.field_photo_cautions
+    - field.field.media.image.field_photo_ref
+    - field.field.media.image.field_photo_source
+    - field.field.media.image.field_photo_status
+    - field.field.media.image.field_photo_traits
+    - field.field.media.image.field_primary_topic
+    - field.field.media.image.field_related_topics
+    - field.field.media.image.field_restrictions
+    - field.field.media.image.field_review_by
+    - field.field.media.image.field_rights_expire
+    - field.field.media.image.field_supplier_ref
+    - field.field.media.image.field_use_rule
+    - field.field.media.image.field_where
+    - field.field.media.image.field_withdrawn_on
+    - field.field.media.image.field_withdrawn_why
+    - field.field.media.image.field_work_needed
+    - field.field.media.image.field_year_taken
     - image.style.large
     - media.type.image
   module:
@@ -28,6 +59,37 @@ content:
     region: content
 hidden:
   created: true
+  field_artwork_shown: true
+  field_camera: true
+  field_caption: true
+  field_consent: true
+  field_credit: true
+  field_credit_link: true
+  field_credit_ref: true
+  field_date_taken: true
+  field_licence: true
+  field_origin: true
+  field_people_in_picture: true
+  field_people_shown: true
+  field_permission: true
+  field_permission_note: true
+  field_photo_cautions: true
+  field_photo_ref: true
+  field_photo_source: true
+  field_photo_status: true
+  field_photo_traits: true
+  field_primary_topic: true
+  field_related_topics: true
+  field_restrictions: true
+  field_review_by: true
+  field_rights_expire: true
+  field_supplier_ref: true
+  field_use_rule: true
+  field_where: true
+  field_withdrawn_on: true
+  field_withdrawn_why: true
+  field_work_needed: true
+  field_year_taken: true
   name: true
   thumbnail: true
   uid: true

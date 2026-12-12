@@ -1,0 +1,21 @@
+uuid: 22229d96-2e36-43b5-a55a-7896164112fc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_people_in_picture
+    - media.type.image
+  module:
+    - options
+id: media.image.field_people_in_picture
+field_name: field_people_in_picture
+entity_type: media
+bundle: image
+label: 'People in the picture'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

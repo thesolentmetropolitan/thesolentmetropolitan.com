@@ -1,0 +1,20 @@
+uuid: 03257c2c-5fa4-46ca-afc5-81530a8b312c
+langcode: en
+status: true
+dependencies:
+  module:
+    - datetime
+    - media
+id: media.field_rights_expire
+field_name: field_rights_expire
+entity_type: media
+type: datetime
+settings:
+  datetime_type: date
+module: datetime
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

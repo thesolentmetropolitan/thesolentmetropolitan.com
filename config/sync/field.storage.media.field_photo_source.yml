@@ -1,0 +1,39 @@
+uuid: a4a12ad8-e1e6-48d6-bf43-a7e21e365268
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+    - options
+id: media.field_photo_source
+field_name: field_photo_source
+entity_type: media
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: own
+      label: 'Own work'
+    -
+      value: contributor
+      label: Contributor
+    -
+      value: organisation
+      label: 'Supplied by an organisation'
+    -
+      value: agency
+      label: 'Picture agency or media partner'
+    -
+      value: social
+      label: 'Social media, by permission'
+    -
+      value: open
+      label: 'Open licence or public domain'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

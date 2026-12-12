@@ -1,0 +1,21 @@
+uuid: 501e0584-a256-4f52-9f0b-5f07c5c237a2
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.field_date_taken
+field_name: field_date_taken
+entity_type: media
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

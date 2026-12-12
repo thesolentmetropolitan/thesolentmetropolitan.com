@@ -1,0 +1,19 @@
+uuid: a96619fe-0029-4172-85a1-eeb850ff7d86
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_work_needed
+    - media.type.image
+id: media.image.field_work_needed
+field_name: field_work_needed
+entity_type: media
+bundle: image
+label: 'Work needed'
+description: Private.
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

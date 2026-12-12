@@ -1,0 +1,21 @@
+uuid: 31b90985-4ead-43bf-9514-5c981c62dcf7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_origin
+    - media.type.image
+  module:
+    - options
+id: media.image.field_origin
+field_name: field_origin
+entity_type: media
+bundle: image
+label: Origin
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

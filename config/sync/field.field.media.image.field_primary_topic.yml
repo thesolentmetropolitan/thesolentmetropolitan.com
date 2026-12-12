@@ -1,0 +1,28 @@
+uuid: 2c37f501-5286-4816-a365-65383305719c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_primary_topic
+    - media.type.image
+    - taxonomy.vocabulary.topic
+id: media.image.field_primary_topic
+field_name: field_primary_topic
+entity_type: media
+bundle: image
+label: 'Primary topic'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      topic: topic
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+field_type: entity_reference

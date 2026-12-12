@@ -1,0 +1,45 @@
+uuid: c161fe05-cf91-47e4-81b3-322e2c188ef6
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+    - options
+id: media.field_licence
+field_name: field_licence
+entity_type: media
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: arr
+      label: 'All rights reserved'
+    -
+      value: cc_by
+      label: 'CC BY'
+    -
+      value: cc_by_sa
+      label: 'CC BY-SA'
+    -
+      value: cc_by_nc
+      label: 'CC BY-NC'
+    -
+      value: cc_by_nc_sa
+      label: 'CC BY-NC-SA'
+    -
+      value: cc_by_nd
+      label: 'CC BY-ND'
+    -
+      value: cc_by_nc_nd
+      label: 'CC BY-NC-ND'
+    -
+      value: cc0
+      label: 'CC0 (public domain)'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

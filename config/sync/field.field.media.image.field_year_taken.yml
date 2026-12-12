@@ -1,0 +1,23 @@
+uuid: 533ae106-1182-46cf-965e-e2f5f136dfef
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_year_taken
+    - media.type.image
+id: media.image.field_year_taken
+field_name: field_year_taken
+entity_type: media
+bundle: image
+label: 'Year taken'
+description: 'A plain year, used to sort photographs.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 1800
+  max: 2100
+  prefix: ''
+  suffix: ''
+field_type: integer

@@ -1,0 +1,19 @@
+uuid: 4b5ac039-5fff-4076-b661-c3a9497202d3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_people_shown
+    - media.type.image
+id: media.image.field_people_shown
+field_name: field_people_shown
+entity_type: media
+bundle: image
+label: 'People shown'
+description: 'Private. One name per row, spelt the same way every time, for anyone who can be named. Used to find every photograph of a person; never shown on the site.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

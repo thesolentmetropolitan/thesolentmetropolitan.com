@@ -1,0 +1,19 @@
+uuid: c4fb2f5f-721b-4401-8c02-51c8cb33eca0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_credit
+    - media.type.image
+id: media.image.field_credit
+field_name: field_credit
+entity_type: media
+bundle: image
+label: 'Credit line'
+description: 'The credit exactly as it must read. Used on its own when there is no page to link to, and in place of the page title when a supplier asks for set wording.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

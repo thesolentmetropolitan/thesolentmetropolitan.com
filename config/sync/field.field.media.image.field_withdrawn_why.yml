@@ -1,0 +1,19 @@
+uuid: 2870b680-b547-4104-9958-2eed9d8e1a0e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_withdrawn_why
+    - media.type.image
+id: media.image.field_withdrawn_why
+field_name: field_withdrawn_why
+entity_type: media
+bundle: image
+label: 'Why withdrawn'
+description: Private.
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

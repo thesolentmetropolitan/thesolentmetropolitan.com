@@ -1,0 +1,30 @@
+uuid: 29f5311a-8a81-493d-abed-33855443cac9
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+    - options
+id: media.field_consent
+field_name: field_consent
+entity_type: media
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: not_needed
+      label: 'Not needed'
+    -
+      value: held
+      label: Held
+    -
+      value: not_held
+      label: 'Not held'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

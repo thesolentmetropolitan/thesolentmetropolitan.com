@@ -1,0 +1,9 @@
+uuid: 81031d95-9415-4ad1-b493-7a652138a339
+langcode: en
+status: true
+dependencies: {  }
+name: 'Photo cautions'
+vid: photo_cautions
+description: 'Things in a photograph that call for care before it is used.'
+weight: 0
+new_revision: false

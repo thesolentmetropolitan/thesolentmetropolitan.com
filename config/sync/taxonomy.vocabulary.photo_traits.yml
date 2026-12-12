@@ -1,0 +1,9 @@
+uuid: 9b529020-f57b-468e-9ecd-7a2c6893d9e7
+langcode: en
+status: true
+dependencies: {  }
+name: 'Photo traits'
+vid: photo_traits
+description: 'Visual qualities of a photograph that affect where it works.'
+weight: 0
+new_revision: false

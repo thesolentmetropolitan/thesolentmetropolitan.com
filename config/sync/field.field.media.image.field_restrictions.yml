@@ -1,0 +1,19 @@
+uuid: 677d4d4f-8763-4cd0-8ee0-2eea33870961
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_restrictions
+    - media.type.image
+id: media.image.field_restrictions
+field_name: field_restrictions
+entity_type: media
+bundle: image
+label: Restrictions
+description: 'Private. Anything agreed about how the photograph may or may not be used.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

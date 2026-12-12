@@ -1,0 +1,21 @@
+uuid: 358040a9-714e-4612-ba91-5531ff26768d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_review_by
+    - media.type.image
+  module:
+    - datetime
+id: media.image.field_review_by
+field_name: field_review_by
+entity_type: media
+bundle: image
+label: 'Review by'
+description: 'When to look at this photograph again.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

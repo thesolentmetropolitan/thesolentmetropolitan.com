@@ -1,0 +1,21 @@
+uuid: 4cf89c71-752b-4a31-9adf-445163b6e76f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_permission
+    - media.type.image
+  module:
+    - options
+id: media.image.field_permission
+field_name: field_permission
+entity_type: media
+bundle: image
+label: 'Permission to publish'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

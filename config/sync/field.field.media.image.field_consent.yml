@@ -1,0 +1,21 @@
+uuid: 0e2f57e8-7c0a-4bce-9948-0fdaf26a719a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_consent
+    - media.type.image
+  module:
+    - options
+id: media.image.field_consent
+field_name: field_consent
+entity_type: media
+bundle: image
+label: Consent
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

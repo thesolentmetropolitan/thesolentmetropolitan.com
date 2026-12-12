@@ -1,0 +1,21 @@
+uuid: 48ab7dd8-eaa7-413a-a5f2-3b778bb6d0cd
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_photo_status
+    - media.type.image
+  module:
+    - options
+id: media.image.field_photo_status
+field_name: field_photo_status
+entity_type: media
+bundle: image
+label: 'Photo status'
+description: 'Only photographs that are ready appear in the Photos listings. Withdraw a photograph by setting this and unpublishing it.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,30 @@
+uuid: 5928d8f8-17ee-4713-b364-a89efedb4e26
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_credit_ref
+    - media.type.image
+    - node.type.organisation
+    - node.type.person
+id: media.image.field_credit_ref
+field_name: field_credit_ref
+entity_type: media
+bundle: image
+label: 'Credit (person or organisation)'
+description: 'The photographer or supplier, when they have a page on the site.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      person: person
+      organisation: organisation
+    sort:
+      field: title
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

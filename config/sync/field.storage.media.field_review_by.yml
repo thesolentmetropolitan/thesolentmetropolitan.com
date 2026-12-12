@@ -1,0 +1,20 @@
+uuid: c7994ea2-d4f7-430a-bb07-f9d0e504e92a
+langcode: en
+status: true
+dependencies:
+  module:
+    - datetime
+    - media
+id: media.field_review_by
+field_name: field_review_by
+entity_type: media
+type: datetime
+settings:
+  datetime_type: date
+module: datetime
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

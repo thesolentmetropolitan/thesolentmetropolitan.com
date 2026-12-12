@@ -1,0 +1,19 @@
+uuid: bf30994d-f3b0-4e83-abe7-38373a069c90
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_date_taken
+    - media.type.image
+id: media.image.field_date_taken
+field_name: field_date_taken
+entity_type: media
+bundle: image
+label: 'Date taken'
+description: 'As it should read: "12 July 2001", "Summer 2001", "About 1998".'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

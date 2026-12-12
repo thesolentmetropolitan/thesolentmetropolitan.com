@@ -1,0 +1,19 @@
+uuid: ba2b1f1b-a395-4353-90ec-5a1a6a4b20b7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_supplier_ref
+    - media.type.image
+id: media.image.field_supplier_ref
+field_name: field_supplier_ref
+entity_type: media
+bundle: image
+label: 'Supplier reference'
+description: 'The picture number or reference the supplier uses, if any.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

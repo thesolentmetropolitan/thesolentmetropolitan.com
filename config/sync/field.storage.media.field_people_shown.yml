@@ -1,0 +1,21 @@
+uuid: 69fa7d4b-6e0c-4c27-b741-7bfa497c6462
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.field_people_shown
+field_name: field_people_shown
+entity_type: media
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,19 @@
+uuid: 8dac5d58-b53c-4ed3-8200-ee58295ea482
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_caption
+    - media.type.image
+id: media.image.field_caption
+field_name: field_caption
+entity_type: media
+bundle: image
+label: Caption
+description: 'Shown with the photograph. Do not name a place or a person here until that has been agreed.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

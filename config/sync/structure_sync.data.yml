@@ -9370,6 +9370,138 @@ taxonomies:
           bottom: 50.9115
           geohash: gcp18k0hc
           latlon: '50.9115,-1.3952'
+  photo_cautions:
+    -
+      vid: photo_cautions
+      tid: '491'
+      langcode: en
+      name: 'Artwork by someone else'
+      description__value: null
+      description__format: null
+      weight: '5'
+      parent: '0'
+      uuid: 5629e2f3-ef3a-4139-b158-9b0ff6dd253e
+    -
+      vid: photo_cautions
+      tid: '486'
+      langcode: en
+      name: 'Business name or branding'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '0'
+      uuid: edf0e1b3-1bd7-4c45-beca-2c45f332150d
+    -
+      vid: photo_cautions
+      tid: '487'
+      langcode: en
+      name: 'Named organisation'
+      description__value: null
+      description__format: null
+      weight: '1'
+      parent: '0'
+      uuid: b324f97b-f5fd-4338-ab34-c76984309e13
+    -
+      vid: photo_cautions
+      tid: '492'
+      langcode: en
+      name: 'Number plate'
+      description__value: null
+      description__format: null
+      weight: '6'
+      parent: '0'
+      uuid: 93d04700-1aee-482b-9928-fa824790fd77
+    -
+      vid: photo_cautions
+      tid: '489'
+      langcode: en
+      name: 'Private grounds'
+      description__value: null
+      description__format: null
+      weight: '3'
+      parent: '0'
+      uuid: 8d0683f1-c72a-4e46-a55f-d092ce03dee9
+    -
+      vid: photo_cautions
+      tid: '490'
+      langcode: en
+      name: 'Public building interior'
+      description__value: null
+      description__format: null
+      weight: '4'
+      parent: '0'
+      uuid: 751e9669-8401-45ac-92f2-77f12b6cf9ed
+    -
+      vid: photo_cautions
+      tid: '493'
+      langcode: en
+      name: 'Specific incident'
+      description__value: null
+      description__format: null
+      weight: '7'
+      parent: '0'
+      uuid: 0096ab1c-bb5a-4c98-9e04-a426c3dec050
+    -
+      vid: photo_cautions
+      tid: '488'
+      langcode: en
+      name: 'Ticketed event'
+      description__value: null
+      description__format: null
+      weight: '2'
+      parent: '0'
+      uuid: 07029f0d-77c3-46e2-9b1c-486ba28b9cb1
+  photo_traits:
+    -
+      vid: photo_traits
+      tid: '498'
+      langcode: en
+      name: 'Dated view'
+      description__value: null
+      description__format: null
+      weight: '4'
+      parent: '0'
+      uuid: 46b4a458-1bb7-4ee2-ae66-9b6f49af2b01
+    -
+      vid: photo_traits
+      tid: '494'
+      langcode: en
+      name: Monochrome
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '0'
+      uuid: 37aa5a0c-29d5-42d2-b999-0ffd1ca04e07
+    -
+      vid: photo_traits
+      tid: '495'
+      langcode: en
+      name: Night
+      description__value: null
+      description__format: null
+      weight: '1'
+      parent: '0'
+      uuid: f4fb0b4c-b291-43ea-9001-f2f020241e2a
+    -
+      vid: photo_traits
+      tid: '496'
+      langcode: en
+      name: 'Shot through glass'
+      description__value: null
+      description__format: null
+      weight: '2'
+      parent: '0'
+      uuid: 7e1f7602-bdb8-4c20-bdcb-65969dfe2100
+    -
+      vid: photo_traits
+      tid: '497'
+      langcode: en
+      name: 'Upright, crops badly at 16:9'
+      description__value: null
+      description__format: null
+      weight: '3'
+      parent: '0'
+      uuid: af04fae0-a866-4b0e-8891-7a502cec01d2
   topic:
     -
       vid: topic

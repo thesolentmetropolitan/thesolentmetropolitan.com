@@ -1,0 +1,21 @@
+uuid: b3d5600a-d57f-47de-87e6-b0823b9b8a84
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_rights_expire
+    - media.type.image
+  module:
+    - datetime
+id: media.image.field_rights_expire
+field_name: field_rights_expire
+entity_type: media
+bundle: image
+label: 'Rights expire'
+description: 'The last day the photograph may be shown.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

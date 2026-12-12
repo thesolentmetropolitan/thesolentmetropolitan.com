@@ -1,0 +1,20 @@
+uuid: 33bb6e52-0a84-4492-a9dc-7aebc9f0653e
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+    - taxonomy
+id: media.field_primary_topic
+field_name: field_primary_topic
+entity_type: media
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

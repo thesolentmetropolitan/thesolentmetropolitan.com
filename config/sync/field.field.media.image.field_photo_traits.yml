@@ -1,0 +1,28 @@
+uuid: a3ba0357-acf0-44e7-8bb4-6e5a1aeabd15
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_photo_traits
+    - media.type.image
+    - taxonomy.vocabulary.photo_traits
+id: media.image.field_photo_traits
+field_name: field_photo_traits
+entity_type: media
+bundle: image
+label: Traits
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      photo_traits: photo_traits
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+field_type: entity_reference

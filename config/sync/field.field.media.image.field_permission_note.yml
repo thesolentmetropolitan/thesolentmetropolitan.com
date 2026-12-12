@@ -1,0 +1,19 @@
+uuid: 8ca755bc-fbd0-4f63-aae4-53c1b40c640a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_permission_note
+    - media.type.image
+id: media.image.field_permission_note
+field_name: field_permission_note
+entity_type: media
+bundle: image
+label: 'Permission note'
+description: 'Private. Where the permission, waiver or agreement is kept and its date.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

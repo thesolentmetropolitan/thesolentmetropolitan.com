@@ -1,0 +1,21 @@
+uuid: a9deddf2-ef3e-474a-ba81-039187b46c75
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_photo_source
+    - media.type.image
+  module:
+    - options
+id: media.image.field_photo_source
+field_name: field_photo_source
+entity_type: media
+bundle: image
+label: Source
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

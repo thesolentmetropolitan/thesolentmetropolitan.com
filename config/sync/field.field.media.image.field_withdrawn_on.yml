@@ -1,0 +1,21 @@
+uuid: a859c9eb-85e5-4fa5-b8af-104185203dc2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_withdrawn_on
+    - media.type.image
+  module:
+    - datetime
+id: media.image.field_withdrawn_on
+field_name: field_withdrawn_on
+entity_type: media
+bundle: image
+label: 'Withdrawn on'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

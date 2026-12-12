@@ -1,0 +1,20 @@
+uuid: c10c36aa-d5c7-414f-a16f-2c43288ae315
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.field_year_taken
+field_name: field_year_taken
+entity_type: media
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

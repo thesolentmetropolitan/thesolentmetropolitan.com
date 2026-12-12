@@ -1,0 +1,19 @@
+uuid: 42079ef3-3f6e-42ca-9629-405308c09647
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_artwork_shown
+    - media.type.image
+id: media.image.field_artwork_shown
+field_name: field_artwork_shown
+entity_type: media
+bundle: image
+label: 'Artwork shown'
+description: 'Artist and title of any artwork by someone else in the picture.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

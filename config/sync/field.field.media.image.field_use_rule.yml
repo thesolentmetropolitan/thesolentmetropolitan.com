@@ -1,0 +1,21 @@
+uuid: 2500d97b-56af-4864-85f1-6f6025919f58
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_use_rule
+    - media.type.image
+  module:
+    - options
+id: media.image.field_use_rule
+field_name: field_use_rule
+entity_type: media
+bundle: image
+label: Use
+description: 'Only photographs for general use appear in the Photos listings.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

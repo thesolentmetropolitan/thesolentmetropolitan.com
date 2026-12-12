@@ -1,0 +1,19 @@
+uuid: 66d5132b-7afe-4312-ad16-f3849d44b536
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.field_withdrawn_why
+field_name: field_withdrawn_why
+entity_type: media
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

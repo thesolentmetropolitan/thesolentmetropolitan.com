@@ -3,12 +3,45 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.media.image.field_artwork_shown
+    - field.field.media.image.field_camera
+    - field.field.media.image.field_caption
+    - field.field.media.image.field_consent
+    - field.field.media.image.field_credit
+    - field.field.media.image.field_credit_link
+    - field.field.media.image.field_credit_ref
+    - field.field.media.image.field_date_taken
+    - field.field.media.image.field_licence
     - field.field.media.image.field_media_image
-    - image.style.thumbnail
+    - field.field.media.image.field_origin
+    - field.field.media.image.field_people_in_picture
+    - field.field.media.image.field_people_shown
+    - field.field.media.image.field_permission
+    - field.field.media.image.field_permission_note
+    - field.field.media.image.field_photo_cautions
+    - field.field.media.image.field_photo_ref
+    - field.field.media.image.field_photo_source
+    - field.field.media.image.field_photo_status
+    - field.field.media.image.field_photo_traits
+    - field.field.media.image.field_primary_topic
+    - field.field.media.image.field_related_topics
+    - field.field.media.image.field_restrictions
+    - field.field.media.image.field_review_by
+    - field.field.media.image.field_rights_expire
+    - field.field.media.image.field_supplier_ref
+    - field.field.media.image.field_use_rule
+    - field.field.media.image.field_where
+    - field.field.media.image.field_withdrawn_on
+    - field.field.media.image.field_withdrawn_why
+    - field.field.media.image.field_work_needed
+    - field.field.media.image.field_year_taken
+    - image.style.medium
     - media.type.image
   module:
+    - datetime
+    - focal_point
+    - link
     - path
-    - svg_image
 _core:
   default_config_hash: JSY4-JPyNZBiYYo6imdRYF6_SdtWQexPndrLvn3-vw4
 id: media.image.default
@@ -18,21 +51,252 @@ mode: default
 content:
   created:
     type: datetime_timestamp
+    weight: 51
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_artwork_shown:
+    type: string_textfield
+    weight: 8
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_camera:
+    type: string_textfield
+    weight: 31
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_caption:
+    type: string_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 2
+      placeholder: ''
+    third_party_settings: {  }
+  field_consent:
+    type: options_select
+    weight: 21
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_credit:
+    type: string_textfield
     weight: 10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_credit_link:
+    type: link_default
+    weight: 11
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_credit_ref:
+    type: entity_reference_autocomplete
+    weight: 9
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_date_taken:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_licence:
+    type: options_select
+    weight: 14
     region: content
     settings: {  }
     third_party_settings: {  }
   field_media_image:
-    type: image_image
+    type: image_focal_point
     weight: 0
     region: content
     settings:
       progress_indicator: throbber
-      preview_image_style: thumbnail
+      preview_image_style: medium
+      preview_link: true
+      offsets: '50,50'
+    third_party_settings: {  }
+  field_origin:
+    type: options_select
+    weight: 25
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_people_in_picture:
+    type: options_select
+    weight: 20
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_people_shown:
+    type: string_textfield
+    weight: 7
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_permission:
+    type: options_select
+    weight: 15
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_permission_note:
+    type: string_textarea
+    weight: 16
+    region: content
+    settings:
+      rows: 2
+      placeholder: ''
+    third_party_settings: {  }
+  field_photo_cautions:
+    type: options_buttons
+    weight: 23
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_photo_ref:
+    type: string_textfield
+    weight: 30
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_photo_source:
+    type: options_select
+    weight: 12
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_photo_status:
+    type: options_select
+    weight: 26
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_photo_traits:
+    type: options_buttons
+    weight: 24
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_primary_topic:
+    type: entity_reference_autocomplete
+    weight: 4
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_related_topics:
+    type: entity_reference_autocomplete
+    weight: 5
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_restrictions:
+    type: string_textarea
+    weight: 22
+    region: content
+    settings:
+      rows: 2
+      placeholder: ''
+    third_party_settings: {  }
+  field_review_by:
+    type: datetime_default
+    weight: 18
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_rights_expire:
+    type: datetime_default
+    weight: 17
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_supplier_ref:
+    type: string_textfield
+    weight: 13
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_use_rule:
+    type: options_select
+    weight: 19
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_where:
+    type: entity_reference_autocomplete
+    weight: 6
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_withdrawn_on:
+    type: datetime_default
+    weight: 28
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_withdrawn_why:
+    type: string_textarea
+    weight: 29
+    region: content
+    settings:
+      rows: 2
+      placeholder: ''
+    third_party_settings: {  }
+  field_work_needed:
+    type: string_textarea
+    weight: 27
+    region: content
+    settings:
+      rows: 2
+      placeholder: ''
+    third_party_settings: {  }
+  field_year_taken:
+    type: number
+    weight: 3
+    region: content
+    settings:
+      placeholder: ''
     third_party_settings: {  }
   path:
     type: path
-    weight: 30
+    weight: 52
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -45,7 +309,7 @@ content:
     third_party_settings: {  }
   uid:
     type: entity_reference_autocomplete
-    weight: 5
+    weight: 50
     region: content
     settings:
       match_operator: CONTAINS

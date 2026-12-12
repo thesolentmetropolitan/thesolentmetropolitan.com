@@ -1,0 +1,30 @@
+uuid: bb49200d-26cb-4d5d-ba9b-6949985c1a89
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+    - options
+id: media.field_permission
+field_name: field_permission
+entity_type: media
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: own
+      label: 'Own work'
+    -
+      value: written
+      label: 'Written, on record'
+    -
+      value: verbal
+      label: 'Verbal, on record'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

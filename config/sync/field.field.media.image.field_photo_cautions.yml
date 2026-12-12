@@ -1,0 +1,28 @@
+uuid: 3c5b713f-997b-4aa8-8750-0191360c2cc0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_photo_cautions
+    - media.type.image
+    - taxonomy.vocabulary.photo_cautions
+id: media.image.field_photo_cautions
+field_name: field_photo_cautions
+entity_type: media
+bundle: image
+label: Cautions
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      photo_cautions: photo_cautions
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+field_type: entity_reference
