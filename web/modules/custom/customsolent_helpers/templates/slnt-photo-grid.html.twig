@@ -5,7 +5,8 @@
  *
  * Variables:
  *   - photos: each with src, large, width, height, alt, caption, credit,
- *     credit_url
+ *     credit_url, topics (each label, url, color: the full topic name,
+ *     linking to that topic's own Photos page)
  *   - pager
  *
  * Each picture links to a larger copy of itself; photo-grid.js opens that
@@ -13,20 +14,30 @@
  */
 #}
 {% if photos %}
+<div class="slnt-photo-listing">
   <ul class="slnt-photo-grid">
     {% for photo in photos %}
       <li class="slnt-photo-grid__item">
         <figure class="slnt-photo">
           <a class="slnt-photo__link" href="{{ photo.large }}" data-photo-large>
-            <img class="slnt-photo__image" src="{{ photo.src }}" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt }}" loading="lazy" decoding="async">
+            <img class="slnt-photo__image" src="{{ photo.src }}" srcset="{{ photo.srcset }}" sizes="(min-width: 1200px) 320px, (min-width: 640px) 50vw, 100vw" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt }}" loading="lazy" decoding="async">
           </a>
-          {% if photo.caption or photo.credit %}
+          {% if photo.caption or photo.credit or photo.topics %}
             <figcaption class="slnt-photo__caption">
               {% if photo.caption %}<span class="slnt-photo__text">{{ photo.caption }}</span>{% endif %}
               {% if photo.credit %}
                 <span class="slnt-photo__credit">{{ 'Photo:'|t }}
                   {% if photo.credit_url %}<a href="{{ photo.credit_url }}">{{ photo.credit }}</a>{% else %}{{ photo.credit }}{% endif %}
                 </span>
+              {% endif %}
+              {% if photo.topics %}
+                <ul class="slnt-photo__topics" aria-label="{{ 'Topics'|t }}">
+                  {% for topic in photo.topics %}
+                    <li class="slnt-topic-chain"{% if topic.color %} style="--slnt-chain-color: {{ topic.color }}"{% endif %}>
+                      {%- if topic.url %}<a href="{{ topic.url }}" class="slnt-topic-chain__term">{{ topic.label }}</a>{% else %}{{ topic.label }}{% endif -%}
+                    </li>
+                  {% endfor %}
+                </ul>
               {% endif %}
             </figcaption>
           {% endif %}
@@ -35,6 +46,7 @@
     {% endfor %}
   </ul>
   {{ pager }}
+</div>
 {% else %}
   <p class="slnt-photo-grid__empty">{{ 'No photographs here yet.'|t }}</p>
 {% endif %}

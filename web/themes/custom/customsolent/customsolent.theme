@@ -126,6 +126,34 @@ function customsolent_preprocess_slnt_topic_listing(array &$variables): void {
 }
 
 /**
+ * Implements hook_preprocess_HOOK() for slnt-photo-grid.html.twig.
+ *
+ * Each photograph's topics get the address of that topic's own Photos page
+ * and the colour of its section.
+ */
+function customsolent_preprocess_slnt_photo_grid(array &$variables): void {
+  $colors = _customsolent_topic_section_colors();
+  $terms = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+  $known = [];
+  foreach ($variables['photos'] as &$photo) {
+    foreach ($photo['topics'] as &$topic) {
+      $tid = $topic['tid'];
+      if (!isset($known[$tid])) {
+        $term = $terms->load($tid);
+        $top = $term ? _customsolent_topic_top_level($term) : NULL;
+        $known[$tid] = [
+          'url' => _customsolent_topic_nav_url($tid, 'photos'),
+          'color' => $top ? ($colors[$top->getName()] ?? NULL) : NULL,
+        ];
+      }
+      $topic += $known[$tid];
+    }
+    unset($topic);
+  }
+  unset($photo);
+}
+
+/**
  * Implements hook_page_attachments_alter().
  *
  * Favicon (issue 148). Drupal itself links favicon.ico from the theme root

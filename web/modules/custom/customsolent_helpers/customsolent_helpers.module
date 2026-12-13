@@ -2694,10 +2694,11 @@ function customsolent_helpers_photo_listing(\Drupal\node\NodeInterface $node, in
   $pager = \Drupal::service('pager.manager')->createPager(count($ids), $per_page);
   $ids = array_slice($ids, $pager->getCurrentPage() * $per_page, $per_page);
   $photos = [];
-  $tags = ['media_list:image', 'config:customsolent_helpers.settings'];
+  $tags = ['media_list:image', 'taxonomy_term_list:topic', 'config:customsolent_helpers.settings'];
   $styles = \Drupal::entityTypeManager()->getStorage('image_style');
   $card_style = $styles->load('max_650x650');
   $large_style = $styles->load('max_1300x1300');
+  $small_style = $styles->load('max_325x325');
   $url_generator = \Drupal::service('file_url_generator');
   foreach (\Drupal::entityTypeManager()->getStorage('media')->loadMultiple($ids) as $media) {
     $item = $media->get('field_media_image')->first();
@@ -2721,6 +2722,13 @@ function customsolent_helpers_photo_listing(\Drupal\node\NodeInterface $node, in
     }
     $photos[] = [
       'src' => $url_generator->transformRelative($card_style->buildUrl($uri)),
+      // The browser picks the copy that fits the column and the screen's
+      // sharpness: a phone on a slow line takes the small one.
+      'srcset' => implode(', ', array_filter([
+        $small_style ? $url_generator->transformRelative($small_style->buildUrl($uri)) . ' 325w' : NULL,
+        $url_generator->transformRelative($card_style->buildUrl($uri)) . ' 650w',
+        $url_generator->transformRelative($large_style->buildUrl($uri)) . ' 1300w',
+      ])),
       'large' => $url_generator->transformRelative($large_style->buildUrl($uri)),
       'width' => $dimensions['width'],
       'height' => $dimensions['height'],
@@ -2728,6 +2736,11 @@ function customsolent_helpers_photo_listing(\Drupal\node\NodeInterface $node, in
       'caption' => trim((string) $media->get('field_caption')->value),
       'credit' => $credit,
       'credit_url' => $credit_url,
+      // Primary first. The theme adds each topic's address and colour.
+      'topics' => array_map(
+        fn($term) => ['tid' => (int) $term->id(), 'label' => $term->label()],
+        array_merge($media->get('field_primary_topic')->referencedEntities(), $media->get('field_related_topics')->referencedEntities())
+      ),
     ];
     $tags = array_merge($tags, $media->getCacheTags());
   }
