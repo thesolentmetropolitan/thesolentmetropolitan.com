@@ -488,9 +488,12 @@ function customsolent_preprocess_node(array &$variables): void {
     // The venue(s) on a map beside the details (desktop) or under them
     // (phone): every venue in field_where whose Location term, or an
     // ancestor, has a point. The pegs go to the script as data; without
-    // it the address line says where.
+    // it the address line says where. An online event has no map: nobody
+    // travels to it, so the place it is run from stays as a plain line
+    // in the details. A hybrid event keeps its map.
     $variables['venue_pegs'] = [];
-    foreach (!empty($variables['event_next_venues']) ? [] : ($variables['where_list'] ?? []) as $venue) {
+    $online = $node->hasField('field_setting') && $node->get('field_setting')->value === 'online';
+    foreach ($online || !empty($variables['event_next_venues']) ? [] : ($variables['where_list'] ?? []) as $venue) {
       if ($venue['lat'] !== NULL && $venue['lon'] !== NULL) {
         $variables['venue_pegs'][] = ['name' => $venue['name'], 'lat' => $venue['lat'], 'lon' => $venue['lon'], 'url' => $venue['url']];
       }
