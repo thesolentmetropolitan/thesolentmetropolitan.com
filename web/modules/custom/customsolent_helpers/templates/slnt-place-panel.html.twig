@@ -12,12 +12,16 @@
  *     full listing at the place; organisations as a count whose heading
  *     is the link (no items)
  *   - empty: TRUE when nothing is there yet
+ *   - edit_url: the place's edit form, for whoever may edit it
  */
 #}
 <div class="slnt-place-panel" data-place="{{ place.slug }}">
   <h2 class="slnt-place-panel__name"><a href="{{ place.url }}">{{ place.name }}</a></h2>
   {% if address %}
     <p class="slnt-place-panel__address">{{ address }}</p>
+  {% endif %}
+  {% if edit_url %}
+    <p class="slnt-place-panel__edit"><a href="{{ edit_url }}">{{ 'Edit this place'|t }}</a></p>
   {% endif %}
   {% if empty %}
     <p class="slnt-place-panel__empty">{{ 'Nothing listed here yet.'|t }}</p>

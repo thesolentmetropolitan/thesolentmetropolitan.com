@@ -38,6 +38,22 @@
   margin: 0 0 0.8rem;
 }
 
+/* The heading is also a way into the guide: it keeps the heading's own
+   colour and takes an underline on hover and focus. Doubled selectors
+   beat `.layout-content a` (magenta). */
+.layout-content .slnt-on-air__heading a,
+.slnt-on-air__heading a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.layout-content .slnt-on-air__heading a:hover,
+.layout-content .slnt-on-air__heading a:focus-visible,
+.slnt-on-air__heading a:hover,
+.slnt-on-air__heading a:focus-visible {
+  text-decoration: underline;
+}
+
 .slnt-on-air__more {
   margin: 0.8rem 0 0;
 }

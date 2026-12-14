@@ -139,6 +139,7 @@
 }
 
 .slnt-place-panel__address,
+.slnt-place-panel__edit,
 .slnt-place-panel__empty {
 
   font-size: 0.875rem;
@@ -146,7 +147,8 @@
   margin: 0 0 0.35rem;
 }
 
-.slnt-place-panel__address a {
+.slnt-place-panel__address a,
+.slnt-place-panel__edit a {
 
   color: inherit;
   text-decoration: underline;

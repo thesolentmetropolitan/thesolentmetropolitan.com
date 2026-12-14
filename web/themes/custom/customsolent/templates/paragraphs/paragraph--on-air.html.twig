@@ -16,7 +16,7 @@
  */
 #}
 <section{{ attributes.addClass('slnt-on-air') }} aria-labelledby="on-air-heading">
-  <h2 id="on-air-heading" class="slnt-on-air__heading">{{ "The region's local radio stations"|t }}</h2>
+  <h2 id="on-air-heading" class="slnt-on-air__heading"><a href="{{ guide_url }}">{{ "The region's local radio stations"|t }}</a></h2>
   {% if stations_swiper %}
     {{ stations_swiper }}
   {% else %}

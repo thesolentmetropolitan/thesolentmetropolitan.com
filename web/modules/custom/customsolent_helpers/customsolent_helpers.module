@@ -57,6 +57,7 @@ function customsolent_helpers_theme($existing, $type, $theme, $path) {
         'address' => NULL,
         'sections' => [],
         'empty' => FALSE,
+        'edit_url' => NULL,
       ],
     ],
     // Overview · Events · Organisations & links — built by the theme's
@@ -2500,7 +2501,10 @@ function customsolent_helpers_place_panel(array $place): array {
     '#address' => $address,
     '#sections' => $sections,
     '#empty' => !$sections,
-    '#cache' => ['tags' => array_values(array_unique($tags)), 'max-age' => 3600],
+    // For whoever may edit the place: straight to its form, to move a peg
+    // that sits in the wrong spot.
+    '#edit_url' => $term->access('update') ? $term->toUrl('edit-form')->toString() : NULL,
+    '#cache' => ['tags' => array_values(array_unique($tags)), 'contexts' => ['user.permissions'], 'max-age' => 3600],
   ];
 }
 
