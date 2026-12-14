@@ -1,16 +1,8 @@
-# Periods in which a regular event may well not run although nobody has
-# told us so. Each of its dates from the first day to the last carries a
-# line asking the reader to check with the organiser, until the event has
-# a Date exceptions row of its own for that date. Radio programmes are
-# left out. A blank note gives "Falls in the <name>: check with the
-# organiser".
 advisory_periods:
   -
     name: 'Christmas break'
     from: '2026-12-13'
     to: '2027-01-04'
     note: 'Check with the organiser over Christmas'
-# Topics whose section page gathers EVERY photograph on its Photos page,
-# whatever the photograph's own topics (the hub). By term uuid.
 photos_all_topics:
   - 59bc1a63-fcce-41c4-8326-ad28fc61d19a
