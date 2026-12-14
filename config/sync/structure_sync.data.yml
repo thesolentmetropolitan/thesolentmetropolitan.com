@@ -10617,6 +10617,32 @@ taxonomies:
           value: 'Open mic nights of every kind, plus poetry, storytelling and spoken-word events across the Solent.'
     -
       vid: topic
+      tid: '502'
+      langcode: en
+      name: 'Culture / Stage / Pantomime'
+      description__value: '<p>Pantomime: the Christmas and New Year pantos at the theatres, village-hall and society pantos, relaxed and signed performances of them, adult pantos and the summer and Easter ones. A family Christmas show that is not a panto is Plays &amp; Drama or Culture / Stage; a society that stages a panto each year stays Community Theatre, its panto takes this term.</p>'
+      description__format: basic_html
+      weight: '0'
+      parent: '51'
+      uuid: 03677403-a028-4d00-bc65-fb7ac5f5f709
+      field_reader_summary:
+        -
+          value: "Pantomime: the season's pantos at the region's theatres and halls, relaxed performances and adult pantos included."
+    -
+      vid: topic
+      tid: '501'
+      langcode: en
+      name: 'Culture / Stage / Plays & Drama'
+      description__value: '<p>Plays and drama as something to go and see: new writing, classics, touring productions, studio and fringe theatre, play readings, murder mysteries played as theatre. Stand-up and sketch are Comedy; a pantomime is Pantomime; a staged musical stays on Culture / Stage (add Culture / Music / Musicals when the songs are the point). The companies you can join are Community Theatre: their productions take this term, the company itself that one.</p>'
+      description__format: basic_html
+      weight: '0'
+      parent: '51'
+      uuid: 95266d8d-a967-4922-ba34-62069c6f6987
+      field_reader_summary:
+        -
+          value: 'Plays and drama: new writing, classics, touring productions and studio theatre to go and see.'
+    -
+      vid: topic
       tid: '52'
       langcode: en
       name: 'Culture / Style'
