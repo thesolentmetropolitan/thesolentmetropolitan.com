@@ -55,6 +55,12 @@
   filter: hue-rotate(165deg) saturate(1.4) brightness(1.05);
 }
 
+/* A venue the event is not at on the date shown. */
+.slnt-venue-map .slnt-peg--off {
+  filter: grayscale(1) brightness(1.15);
+  opacity: 0.75;
+}
+
 @media (min-width: 1000px) {
   .slnt-event-full--mapped .slnt-event-full__top {
     grid-template-columns: minmax(0, 1fr) minmax(280px, 34%);

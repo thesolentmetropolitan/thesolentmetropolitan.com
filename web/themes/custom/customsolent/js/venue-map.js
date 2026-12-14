@@ -41,10 +41,14 @@
           iconSize: [25, 41], iconAnchor: [12, 41], tooltipAnchor: [16, -28], shadowSize: [41, 41],
           className: 'slnt-peg slnt-peg--chosen'
         });
+        // A venue the event is not at on the date shown: the same peg in
+        // grey, under the others, its label saying so.
+        var offIcon = L.icon(Object.assign({}, icon.options, { className: 'slnt-peg slnt-peg--off' }));
         var group = L.featureGroup().addTo(map);
         pegs.forEach(function (p) {
-          var m = L.marker([p.lat, p.lon], { title: p.name, alt: p.name, icon: icon });
-          m.bindTooltip(p.name);
+          var label = p.label || p.name;
+          var m = L.marker([p.lat, p.lon], { title: label, alt: label, icon: p.off ? offIcon : icon, zIndexOffset: p.off ? -1000 : 0 });
+          m.bindTooltip(label);
           if (p.url) {
             m.on('click', function () { window.location.href = p.url; });
           }

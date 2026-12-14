@@ -493,9 +493,24 @@ function customsolent_preprocess_node(array &$variables): void {
     // in the details. A hybrid event keeps its map.
     $variables['venue_pegs'] = [];
     $online = $node->hasField('field_setting') && $node->get('field_setting')->value === 'online';
+    // A venue the event is not at on the date the page shows (a change to
+    // that date, "At: … Not on") keeps its peg, in grey, with the date in
+    // its label: the map then agrees with "Next:" beside it.
+    $off = [];
+    $off_date = '';
+    if (!empty($variables['event_card_date'])) {
+      $x = customsolent_helpers_exception_for($node, (int) $variables['event_card_date']);
+      $off = $x['venues_off'] ?? [];
+      $off_date = $variables['event_next_dates'][0] ?? '';
+    }
     foreach ($online || !empty($variables['event_next_venues']) ? [] : ($variables['where_list'] ?? []) as $venue) {
       if ($venue['lat'] !== NULL && $venue['lon'] !== NULL) {
-        $variables['venue_pegs'][] = ['name' => $venue['name'], 'lat' => $venue['lat'], 'lon' => $venue['lon'], 'url' => $venue['url']];
+        $peg = ['name' => $venue['name'], 'lat' => $venue['lat'], 'lon' => $venue['lon'], 'url' => $venue['url']];
+        if (in_array($venue['name'], $off, TRUE)) {
+          $peg['off'] = TRUE;
+          $peg['label'] = (string) t('@venue: not on @date', ['@venue' => $venue['name'], '@date' => $off_date]);
+        }
+        $variables['venue_pegs'][] = $peg;
       }
     }
     if ($variables['venue_pegs']) {
