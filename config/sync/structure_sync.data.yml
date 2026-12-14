@@ -9664,6 +9664,19 @@ taxonomies:
           value: 'Terms governing use of The Solent Metropolitan website.'
     -
       vid: topic
+      tid: '504'
+      langcode: en
+      name: 'About / Contributor Terms'
+      description__value: null
+      description__format: null
+      weight: '8'
+      parent: '33'
+      uuid: 7215630b-1ed7-4279-aeac-ad30d4c4b062
+      field_reader_summary:
+        -
+          value: 'What stays yours when you write or photograph for us, and what we may do with it.'
+    -
+      vid: topic
       tid: '29'
       langcode: en
       name: Culture
