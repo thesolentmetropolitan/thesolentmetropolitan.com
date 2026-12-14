@@ -2667,7 +2667,8 @@ function _customsolent_formats_used_in_scope(array $scope_ids, array $types): ar
     return [];
   }
   $cache = &drupal_static(__FUNCTION__, []);
-  $key = md5(implode(',', $scope_ids) . '|' . implode(',', $types));
+  $radio = _customsolent_radio_only_sql('n.nid');
+  $key = md5(implode(',', $scope_ids) . '|' . implode(',', $types) . '|' . $radio);
   if (!isset($cache[$key])) {
     $cache[$key] = array_map('intval', \Drupal::database()->query(
       'SELECT DISTINCT f.field_format_target_id FROM {node__field_format} f
@@ -2675,7 +2676,13 @@ function _customsolent_formats_used_in_scope(array $scope_ids, array $types): ar
        WHERE n.status = 1 AND n.type IN (:types[]) AND f.entity_id IN (
          SELECT entity_id FROM {node__field_primary_topic} WHERE field_primary_topic_target_id IN (:scope[])
          UNION SELECT entity_id FROM {node__field_related_topics} WHERE field_related_topics_target_id IN (:scope[])
-       )' . customsolent_helpers_sub_events()->notInSql('n.nid'), [':types[]' => $types, ':scope[]' => $scope_ids])->fetchCol());
+       )' . customsolent_helpers_sub_events()->notInSql('n.nid') . $radio, [':types[]' => $types, ':scope[]' => $scope_ids])->fetchCol());
+    // On a Local radio listing every item is a broadcast: the format
+    // itself is no choice there, only what goes with it (Talk, New
+    // Releases).
+    if ($radio !== '') {
+      $cache[$key] = array_values(array_diff($cache[$key], [(int) epg_programme_format_tid()]));
+    }
   }
   return $cache[$key];
 }
@@ -2706,8 +2713,13 @@ function _customsolent_apply_facet_options_to_variables(array &$variables, array
     return;
   }
   $host_views = $host ? _customsolent_host_listing_views($host) : $view_ids;
+  $radio = (bool) \Drupal::request()->attributes->get('epg_programmes_only');
   foreach (customsolent_helpers_facets() as $param => $def) {
     if (array_diff($view_ids, $def['views']) || array_diff($host_views, $def['views'])) {
+      continue;
+    }
+    // Listening costs nothing: no Cost group on a Local radio listing.
+    if ($radio && $param === 'cost') {
       continue;
     }
     foreach (customsolent_helpers_facet_query_args() as $ctx) {
@@ -2860,11 +2872,12 @@ function _customsolent_apply_place_options_to_variables(array &$variables, strin
 function _customsolent_facet_values_used(string $field, array $types, array $scope_ids = []): array {
   $scope_ids = array_values(array_filter(array_map('intval', $scope_ids)));
   $cache = &drupal_static(__FUNCTION__, []);
-  $key = md5($field . '|' . implode(',', $types) . '|' . implode(',', $scope_ids));
+  $radio = _customsolent_radio_only_sql('n.nid');
+  $key = md5($field . '|' . implode(',', $types) . '|' . implode(',', $scope_ids) . '|' . $radio);
   if (!isset($cache[$key])) {
     $sql = "SELECT DISTINCT f.{$field}_target_id FROM {node__{$field}} f
        JOIN {node_field_data} n ON n.nid = f.entity_id
-       WHERE n.status = 1 AND n.type IN (:types[])" . customsolent_helpers_sub_events()->notInSql('n.nid');
+       WHERE n.status = 1 AND n.type IN (:types[])" . customsolent_helpers_sub_events()->notInSql('n.nid') . $radio;
     $args = [':types[]' => $types];
     if ($scope_ids) {
       $sql .= " AND f.entity_id IN (
@@ -2876,6 +2889,26 @@ function _customsolent_facet_values_used(string $field, array $types, array $sco
     $cache[$key] = array_map('intval', \Drupal::database()->query($sql, $args)->fetchCol());
   }
   return $cache[$key];
+}
+
+/**
+ * On a topic's Local radio listing (programmes only), the SQL that keeps
+ * a "values in use" query to the programmes, so the filter groups offer
+ * what radio shows carry and not what the topic's other events do. Empty
+ * on every other page. $column is the node id column of the query.
+ */
+function _customsolent_radio_only_sql(string $column): string {
+  if (!\Drupal::request()->attributes->get('epg_programmes_only') || !function_exists('epg_programme_format_tid')) {
+    return '';
+  }
+  $format = (int) epg_programme_format_tid();
+  $stations = implode(',', array_map('intval', array_keys(epg_stations())));
+  if (!$format || $stations === '') {
+    return '';
+  }
+  return " AND $column IN (SELECT rf.entity_id FROM {node__field_format} rf
+    JOIN {node__field_organisers} ro ON ro.entity_id = rf.entity_id
+    WHERE rf.field_format_target_id = $format AND ro.field_organisers_target_id IN ($stations))";
 }
 
 /**
