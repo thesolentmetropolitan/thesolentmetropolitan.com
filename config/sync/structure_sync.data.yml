@@ -9872,7 +9872,7 @@ taxonomies:
       tid: '445'
       langcode: en
       name: 'Culture / Music / Americana'
-      description__value: '<p>Americana: the roots music where country, folk and blues meet (alt-country, roots rock, singer-songwriters in the American tradition, bluegrass played that way), and the radio shows and nights built on it. Mainstream and classic country is Country; traditional British and Irish folk is Folk; blues as blues is Blues. Add the neighbour as related when a show plays both.</p>'
+      description__value: "<p>Americana: the roots music where country, folk and blues meet (alt-country, roots rock, singer-songwriters in the American tradition, bluegrass played that way), and the radio shows and nights built on it. Mainstream and classic country is Country; traditional British and Irish folk is Folk; blues as blues is Blues; a show that ranges wider still (British folk, the world's traditions) takes Roots. Add the neighbour as related when a show plays both.</p>"
       description__format: basic_html
       weight: '0'
       parent: '44'
@@ -10067,7 +10067,7 @@ taxonomies:
       tid: '358'
       langcode: en
       name: 'Culture / Music / Folk'
-      description__value: '<p>Traditional and contemporary folk: folk clubs, sessions, singer-songwriters in the folk tradition, sea shanties, ceilidh bands. Country has its own term, as does Americana (the American roots blend); music from other traditions is World, Latin American music Latin.</p>'
+      description__value: '<p>Traditional and contemporary folk: folk clubs, sessions, singer-songwriters in the folk tradition, sea shanties, ceilidh bands. Country has its own term, as does Americana (the American roots blend); music from other traditions is World, Latin American music Latin. A show that ranges across folk, blues, country and beyond takes Roots as well.</p>'
       description__format: basic_html
       weight: '0'
       parent: '44'
@@ -10221,7 +10221,7 @@ taxonomies:
       tid: '426'
       langcode: en
       name: 'Culture / Music / Motown'
-      description__value: '<p>Motown and the Detroit sound: Motown nights, tribute and theatre shows built on the catalogue, Motown-led party nights. A broader soul night is Soul; add Soul as related when a Motown night plays wider.</p>'
+      description__value: '<p>Motown and the Detroit sound: Motown nights, tribute and theatre shows built on the catalogue, Motown-led party nights. A broader soul night is Soul; a northern soul night is Northern Soul; add Soul as related when a Motown night plays wider.</p>'
       description__format: basic_html
       weight: '0'
       parent: '44'
@@ -10255,6 +10255,19 @@ taxonomies:
       field_reader_summary:
         -
           value: 'New wave and post-punk: the late-70s and 80s sound, on the radio and on stage around the Solent.'
+    -
+      vid: topic
+      tid: '499'
+      langcode: en
+      name: 'Culture / Music / Northern Soul'
+      description__value: '<p>Northern soul: the rare, up-tempo soul 45s of the 1960s and early 70s and the scene built on them (all-nighters, soul nights, scooter-club dos, DJs playing original vinyl), and the radio shows that play that sound. A night or show that says "northern soul" takes this term; a broader soul night is Soul; the Motown catalogue as such is Motown. Add Soul as related, and Motown when a show plays both.</p>'
+      description__format: basic_html
+      weight: '0'
+      parent: '44'
+      uuid: 7404243c-a88f-4e9e-99e6-0a7738105236
+      field_reader_summary:
+        -
+          value: 'Northern soul: the rare, fast soul records of the 60s and the all-nighters, soul nights and radio shows that keep the dance floor going.'
     -
       vid: topic
       tid: '367'
@@ -10348,6 +10361,19 @@ taxonomies:
           value: 'Rock gigs, bands, tribute acts and classic-rock nights across the Solent.'
     -
       vid: topic
+      tid: '500'
+      langcode: en
+      name: 'Culture / Music / Roots'
+      description__value: '<p>Roots as the wide term: radio shows, nights and festivals that range across folk, blues, country, Americana and the world''s traditional musics, or that call themselves "roots" and no more. Sits beside the style when there is one (Folk, Blues, Country, Americana, World), as Alternative does for guitar music; on its own when the mix is the point. Roots reggae is Reggae.</p>'
+      description__format: basic_html
+      weight: '0'
+      parent: '44'
+      uuid: 9024685b-5ad8-4886-bde7-da8f480bd492
+      field_reader_summary:
+        -
+          value: 'Roots music: shows and nights that range across folk, blues, country and the traditions of the world rather than keeping to one.'
+    -
+      vid: topic
       tid: '372'
       langcode: en
       name: 'Culture / Music / Ska'
@@ -10375,7 +10401,7 @@ taxonomies:
       tid: '359'
       langcode: en
       name: 'Culture / Music / Soul'
-      description__value: '<p>Soul in its forms: classic and southern soul, northern soul, rare groove, neo-soul, and the soul choirs, singers and bands. Motown has its own term (a Motown night takes Motown, a soul all-dayer Soul); funk bands and funk nights are Funk; contemporary R&amp;B is R&amp;B; disco nights are Disco; gospel is Gospel.</p>'
+      description__value: '<p>Soul in its forms: classic and southern soul, rare groove, neo-soul, and the soul choirs, singers and bands. Northern Soul has its own term for the nights and shows that call themselves that, as does Motown (a Motown night takes Motown, a soul all-dayer Soul); funk bands and funk nights are Funk; contemporary R&amp;B is R&amp;B; disco nights are Disco; gospel is Gospel.</p>'
       description__format: basic_html
       weight: '0'
       parent: '44'
