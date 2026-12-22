@@ -123,6 +123,21 @@
           </div>
         {% endif %}
         {% set _when = content.field_when|render %}
+      {# A run (a pantomime's sixteen performances): the next date and how
+         many follow, not every date; the page lists them all. #}
+      {% elseif event_run %}
+        <div class="slnt-event-compact__row slnt-event-compact__date slnt-event-compact__date--run">
+          {% include '@customsolent/components/when-icon.html.twig' with { icon: 'calendar', class: 'slnt-event-compact__icon' } only %}
+          <span class="slnt-event-compact__value">
+            <span class="slnt-event-compact__next">{% if is_past_event %}<span class="slnt-past-pill">{{ 'Past'|t }}</span> {% elseif event_run.more %}{{ 'Next'|t }}: {% endif %}{{ event_run.next }}</span>
+            {% if event_run.more %}<span class="slnt-event-compact__more-dates">{{ event_run.more }}</span>{% endif %}
+            {% for special in series_specials %}
+              <span class="slnt-event-compact__special">{{ special }}</span>
+            {% endfor %}
+            {% if event_arrival %}<span class="slnt-event-compact__arrival">{{ event_arrival }}</span>{% endif %}
+          </span>
+        </div>
+        {% set _when = content.field_when|render %}
       {% elseif content.field_when|render|striptags|trim %}
         <div class="slnt-event-compact__row slnt-event-compact__date">
           {% include '@customsolent/components/when-icon.html.twig' with { icon: 'calendar', class: 'slnt-event-compact__icon' } only %}

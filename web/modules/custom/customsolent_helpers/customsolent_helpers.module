@@ -1431,15 +1431,49 @@ function _customsolent_helpers_one_row_per_recurring_event(\Drupal\views\Plugin\
                       THEN $month BETWEEN slnt_sf.field_season_from_value AND slnt_st.field_season_to_value
                       ELSE ($month >= slnt_sf.field_season_from_value OR $month <= slnt_st.field_season_to_value) END))";
   }
+  // A run (one event entered with several separate dates and no rule: a
+  // pantomime's sixteen performances) is one thing to a reader as well, so
+  // it keeps one row, its earliest date not yet ended, and its card says
+  // how many follow (EventRun). Before 22 Dec 2026 every date had a row,
+  // and so a card. A one-off event is the same case with one date.
   // A containing event (one with sub-events) holds a plain copy of every
   // sub-event's dates, with no rule. It is one thing to a reader, so it
   // keeps one row: its earliest date not yet ended, whichever sub-event
   // that is (by delta, so two sub-events on at the same moment still give
   // one row). The copy is in date order, so the lowest delta is the
   // earliest.
+  // Under "this weekend" (the listing's when filter) a run's row is its
+  // earliest date in that window, or a pantomime on again this Wednesday
+  // would be missing from the weekend it also plays. The window's start
+  // matters only when it is still ahead ("today" starts now, which "not
+  // ended" already says); both ends are literals that change once a day.
+  $window = '';
+  $when = $query->view->filter['field_when_end_value_1'] ?? NULL;
+  $chosen = $query->view->getExposedInput()['date_filter_id'] ?? NULL;
+  $item = $when && is_scalar($chosen) ? ($when->options['group_info']['group_items'][$chosen] ?? NULL) : NULL;
+  if ($item && ($item['operator'] ?? '') === 'between') {
+    $zone = new \DateTimeZone(date_default_timezone_get());
+    try {
+      $from = (new \DateTimeImmutable((string) $item['value']['min'], $zone))->getTimestamp();
+      $to = (new \DateTimeImmutable((string) $item['value']['max'], $zone))->getTimestamp();
+      if ($from > \Drupal::time()->getRequestTime()) {
+        $window .= " AND slnt_w.field_when_end_value >= $from";
+      }
+      $window .= " AND slnt_w.field_when_end_value <= $to";
+    }
+    catch (\Exception) {
+      // Wording the date parser cannot read: no window, the plain rule.
+    }
+  }
   $is_container = customsolent_helpers_sub_events()->isContainerSql("$alias.entity_id");
   $query->addWhereExpression($group,
-    "($alias.field_when_rrule IS NULL AND NOT ($is_container) AND " . $not_ended($alias) . ")
+    "($alias.field_when_rrule IS NULL AND NOT ($is_container) AND $alias.delta = (
+      SELECT slnt_w.delta FROM {node__field_when} slnt_w
+      WHERE slnt_w.entity_id = $alias.entity_id
+        AND slnt_w.field_when_rrule IS NULL
+        AND " . $not_ended('slnt_w') . $window . "
+      ORDER BY slnt_w.field_when_value, slnt_w.delta LIMIT 1
+    ))
      OR $alias.field_when_end_value = (
       SELECT MIN(slnt_w.field_when_end_value) FROM {node__field_when} slnt_w
       WHERE slnt_w.entity_id = $alias.entity_id

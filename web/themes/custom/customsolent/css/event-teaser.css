@@ -280,3 +280,8 @@
   font-weight: 700;
   color: var(--solent-blue, #2c4f6e);
 }
+
+/* A run of separate dates: how many follow the next one, on its own line. */
+.slnt-event-teaser__more-dates {
+  display: block;
+}
