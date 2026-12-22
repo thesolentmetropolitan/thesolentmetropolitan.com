@@ -434,3 +434,11 @@
   font-weight: 700;
   color: var(--solent-blue, #2c4f6e);
 }
+
+/* A run of separate dates: "12 more dates until Fri 1 Jan" on its own line
+   under "Next:", in the ordinary weight so the next date stays the
+   headline. */
+.slnt-event-compact__more-dates {
+  display: block;
+  font-weight: 400;
+}

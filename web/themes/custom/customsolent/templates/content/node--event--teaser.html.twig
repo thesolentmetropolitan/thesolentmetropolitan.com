@@ -86,6 +86,18 @@
         </div>
       {% endif %}
       {% set _when = content.field_when|render %}
+    {# A run: the next date and how many follow. #}
+    {% elseif event_run %}
+      <div class="slnt-event-teaser__row slnt-event-teaser__when">
+        {% include '@customsolent/components/when-icon.html.twig' with { icon: 'calendar', class: 'slnt-event-teaser__icon' } only %}
+        <span class="slnt-event-teaser__label">{{ event_run.more and not is_past_event ? 'Next'|t : 'When'|t }}</span>
+        <span class="slnt-event-teaser__value">{% if is_past_event %}<span class="slnt-past-pill">{{ 'Past'|t }}</span> {% endif %}{{ event_run.next }}
+          {% if event_run.more %}<span class="slnt-event-teaser__more-dates">{{ event_run.more }}</span>{% endif %}
+          {% for special in series_specials %}<span class="slnt-event-teaser__special">{{ special }}</span>{% endfor %}
+          {% if event_arrival %}<span class="slnt-event-teaser__arrival">{{ event_arrival }}</span>{% endif %}
+        </span>
+      </div>
+      {% set _when = content.field_when|render %}
     {% elseif content.field_when|render|striptags|trim %}
       <div class="slnt-event-teaser__row slnt-event-teaser__when">
         {% include '@customsolent/components/when-icon.html.twig' with { icon: 'calendar', class: 'slnt-event-teaser__icon' } only %}

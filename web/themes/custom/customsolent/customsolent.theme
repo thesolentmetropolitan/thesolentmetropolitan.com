@@ -963,6 +963,16 @@ function _customsolent_preprocess_event_shared_extras($node, array &$variables):
     }
   }
   if ($rule_id === NULL || !$instances) {
+    // A run (several separate dates, no pattern): the cards say which date
+    // is next and how many follow, and are built again when it is over.
+    if ($run = \Drupal::service('customsolent_helpers.event_run')->summary($node)) {
+      $variables['event_run'] = $run;
+      $variables['event_card_date'] = $run['card_date'];
+      if ($run['expires'] !== NULL) {
+        $variables['event_when_cache']['#cache']['max-age'] = max(60, $run['expires'] - $now + 1);
+      }
+      return;
+    }
     // A one-off event leaves the listings when it ends (the events query
     // alter applies the same clock), so its rendered card must expire then
     // too, or the cached listing keeps showing it. No end time (end =

@@ -33,3 +33,8 @@ services:
     arguments: ['@customsolent_helpers.sub_events', '@current_route_match']
     tags:
       - { name: event_subscriber }
+  # A run: one event with several separate dates (a pantomime's
+  # performances). What a card says about it.
+  customsolent_helpers.event_run:
+    class: Drupal\customsolent_helpers\EventRun
+    arguments: ['@datetime.time', '@customsolent_helpers.sub_events']
