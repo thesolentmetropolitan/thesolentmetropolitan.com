@@ -2993,6 +2993,90 @@ taxonomies:
           latlon: '50.9355,-1.3976'
     -
       vid: location
+      tid: '509'
+      langcode: en
+      name: 'Building 58 (Murray Building)'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '187'
+      uuid: b3a9ce12-d834-44c6-94ac-a44f223fcb39
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Southampton
+          dependent_locality: null
+          postal_code: 'SO17 1TW'
+          sorting_code: null
+          address_line1: 'Murray Building'
+          address_line2: '59 Salisbury Rd'
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.39838 50.93662)'
+          geo_type: Point
+          lat: 50.93662
+          lon: -1.39838
+          left: -1.39838
+          top: 50.93662
+          right: -1.39838
+          bottom: 50.93662
+          geohash: gcp1b0txr6
+          latlon: '50.93662,-1.39838'
+    -
+      vid: location
+      tid: '510'
+      langcode: en
+      name: 'Building 60 (Gower)'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '187'
+      uuid: c7af6cd0-e3f1-4b51-a3b9-e2e668c731c7
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Southampton
+          dependent_locality: null
+          postal_code: 'SO17 1BJ'
+          sorting_code: null
+          address_line1: 'Building 60 (Gower)'
+          address_line2: 'University Road'
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.39762 50.93775)'
+          geo_type: Point
+          lat: 50.93775
+          lon: -1.39762
+          left: -1.39762
+          top: 50.93775
+          right: -1.39762
+          bottom: 50.93775
+          geohash: gcp1b0ymch
+          latlon: '50.93775,-1.39762'
+    -
+      vid: location
       tid: '186'
       langcode: en
       name: 'Carlton Place'
@@ -3934,6 +4018,48 @@ taxonomies:
       field_area: {  }
       field_extent: {  }
       field_point: {  }
+    -
+      vid: location
+      tid: '508'
+      langcode: en
+      name: 'Everest Cuisine'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '139'
+      uuid: 10365263-e98c-4a73-a6db-8ab91fb1798c
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Southampton
+          dependent_locality: null
+          postal_code: 'SO14 3AQ'
+          sorting_code: null
+          address_line1: '1 Queensway'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.401723 50.898198)'
+          geo_type: Point
+          lat: 50.898198
+          lon: -1.401723
+          left: -1.401723
+          top: 50.898198
+          right: -1.401723
+          bottom: 50.898198
+          geohash: gcp181er3rz9
+          latlon: '50.898198,-1.401723'
     -
       vid: location
       tid: '230'
@@ -5657,20 +5783,22 @@ taxonomies:
           given_name: null
           additional_name: null
           family_name: null
-      field_area: {  }
+      field_area:
+        -
+          value: '0'
       field_extent: {  }
       field_point:
         -
-          value: 'POINT (-1.3887 50.9061)'
+          value: 'POINT (-1.3878792986194 50.909613023916)'
           geo_type: Point
-          lat: 50.9061
-          lon: -1.3887
-          left: -1.3887
-          top: 50.9061
-          right: -1.3887
-          bottom: 50.9061
-          geohash: gcp187hv8
-          latlon: '50.9061,-1.3887'
+          lat: 50.909613023916
+          lon: -1.3878792986194
+          left: -1.3878792986194
+          top: 50.909613023916
+          right: -1.3878792986194
+          bottom: 50.909613023916
+          geohash: gcp187v3updny40q
+          latlon: '50.909613023916,-1.3878792986194'
     -
       vid: location
       tid: '170'
@@ -6388,6 +6516,48 @@ taxonomies:
           latlon: '50.813105,-1.091082'
     -
       vid: location
+      tid: '506'
+      langcode: en
+      name: 'Portsmouth Irish Club'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '257'
+      uuid: 1f91f45b-9d18-4f04-bdc2-7fda5dc75918
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Southsea
+          dependent_locality: null
+          postal_code: ''
+          sorting_code: null
+          address_line1: '77 Elm Grove'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.087429 50.790206)'
+          geo_type: Point
+          lat: 50.790206
+          lon: -1.087429
+          left: -1.087429
+          top: 50.790206
+          right: -1.087429
+          bottom: 50.790206
+          geohash: gcp0zq04mhdh
+          latlon: '50.790206,-1.087429'
+    -
+      vid: location
       tid: '167'
       langcode: en
       name: 'Portsmouth Rail Social Club'
@@ -7079,6 +7249,48 @@ taxonomies:
           latlon: '50.9084072,-1.4064592'
     -
       vid: location
+      tid: '511'
+      langcode: en
+      name: 'Southampton College - SHCG'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '139'
+      uuid: ba661f78-f6c9-45bf-b710-338c0f3a7003
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Southampton
+          dependent_locality: null
+          postal_code: 'SO14 1AR'
+          sorting_code: null
+          address_line1: 'Southampton College'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.39512 50.90343)'
+          geo_type: Point
+          lat: 50.90343
+          lon: -1.39512
+          left: -1.39512
+          top: 50.90343
+          right: -1.39512
+          bottom: 50.90343
+          geohash: gcp1868jgr
+          latlon: '50.90343,-1.39512'
+    -
+      vid: location
       tid: '257'
       langcode: en
       name: Southsea
@@ -7727,16 +7939,16 @@ taxonomies:
       field_extent: {  }
       field_point:
         -
-          value: 'POINT (1.6049 50.7812)'
+          value: 'POINT (-1.6049 50.7812)'
           geo_type: Point
           lat: 50.7812
-          lon: 1.6049
-          left: 1.6049
+          lon: -1.6049
+          left: -1.6049
           top: 50.7812
-          right: 1.6049
+          right: -1.6049
           bottom: 50.7812
-          geohash: u110us2tu
-          latlon: '50.7812,1.6049'
+          geohash: gcnbgkrmg
+          latlon: '50.7812,-1.6049'
     -
       vid: location
       tid: '328'
@@ -7841,6 +8053,48 @@ taxonomies:
           bottom: 50.785616
           geohash: gcp0vt4rwhfx
           latlon: '50.785616,-1.1612'
+    -
+      vid: location
+      tid: '504'
+      langcode: en
+      name: 'The Attic'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '139'
+      uuid: 308488e2-ecff-4fdd-88d2-e6b76dd0ceb8
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Southampton
+          dependent_locality: null
+          postal_code: 'SO40 9HQ'
+          sorting_code: null
+          address_line1: '32 Winsor Rd, '
+          address_line2: Totton
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.48624 50.914921)'
+          geo_type: Point
+          lat: 50.914921
+          lon: -1.48624
+          left: -1.48624
+          top: 50.914921
+          right: -1.48624
+          bottom: 50.914921
+          geohash: gcncwhvbbj5n
+          latlon: '50.914921,-1.48624'
     -
       vid: location
       tid: '473'
@@ -8165,7 +8419,7 @@ taxonomies:
       description__value: null
       description__format: null
       weight: '0'
-      parent: '0'
+      parent: '220'
       uuid: c40b4cff-7d8f-497c-9ada-a8b61a6366b2
       field_address:
         -
@@ -8306,6 +8560,48 @@ taxonomies:
           bottom: 50.9292
           geohash: gcncwxqs0
           latlon: '50.9292,-1.4632'
+    -
+      vid: location
+      tid: '507'
+      langcode: en
+      name: 'The Social'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '139'
+      uuid: 3521e6ea-2aea-4de6-83bc-d214d2e68b81
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Southampton
+          dependent_locality: null
+          postal_code: 'SO15 2EH'
+          sorting_code: null
+          address_line1: '21 Lower Banister Street'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.405185 50.912304)'
+          geo_type: Point
+          lat: 50.912304
+          lon: -1.405185
+          left: -1.405185
+          top: 50.912304
+          right: -1.405185
+          bottom: 50.912304
+          geohash: gcp18h2c8v65
+          latlon: '50.912304,-1.405185'
     -
       vid: location
       tid: '300'
@@ -9335,16 +9631,16 @@ taxonomies:
       field_extent: {  }
       field_point:
         -
-          value: 'POINT (-1.3669023 50.9305277)'
+          value: 'POINT (-1.37483 50.93543)'
           geo_type: Point
-          lat: 50.9305277
-          lon: -1.3669023
-          left: -1.3669023
-          top: 50.9305277
-          right: -1.3669023
-          bottom: 50.9305277
-          geohash: gcp18zseuf7z8
-          latlon: '50.9305277,-1.3669023'
+          lat: 50.93543
+          lon: -1.37483
+          left: -1.37483
+          top: 50.93543
+          right: -1.37483
+          bottom: 50.93543
+          geohash: gcp1b8wbkh
+          latlon: '50.93543,-1.37483'
     -
       vid: location
       tid: '168'
@@ -9586,6 +9882,19 @@ taxonomies:
           value: 'How to get in touch with The Solent Metropolitan team.'
     -
       vid: topic
+      tid: '505'
+      langcode: en
+      name: 'About / Contributor Terms'
+      description__value: null
+      description__format: null
+      weight: '8'
+      parent: '33'
+      uuid: 7215630b-1ed7-4279-aeac-ad30d4c4b062
+      field_reader_summary:
+        -
+          value: 'What stays yours when you write or photograph for us, and what we may do with it.'
+    -
+      vid: topic
       tid: '114'
       langcode: en
       name: 'About / Editorial Policy'
@@ -9662,19 +9971,6 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Terms governing use of The Solent Metropolitan website.'
-    -
-      vid: topic
-      tid: '504'
-      langcode: en
-      name: 'About / Contributor Terms'
-      description__value: null
-      description__format: null
-      weight: '8'
-      parent: '33'
-      uuid: 7215630b-1ed7-4279-aeac-ad30d4c4b062
-      field_reader_summary:
-        -
-          value: 'What stays yours when you write or photograph for us, and what we may do with it.'
     -
       vid: topic
       tid: '29'
