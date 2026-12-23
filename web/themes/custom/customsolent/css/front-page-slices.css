@@ -5,10 +5,10 @@
    so no other page changes, and the old front page is untouched if it comes back.
    ══════════════════════════════════════ */
 .field--name-field-content-component:has(> .field__item > .hero-split) {
-  --fp-gap: clamp(2rem, 4vw, 3.5rem);        /* the space between slices: change it here */
+  --fp-gap: clamp(1rem, 2vw, 1.75rem);       /* the space between slices: change it here */
   --fp-inset: clamp(1rem, 2.5vw, 2rem);      /* a panel's words inside its edge */
   padding-top: var(--fp-gap);                /* under the menu */
-  padding-bottom: calc(var(--fp-gap) / 2);   /* above the footer */
+  padding-bottom: var(--fp-gap);             /* above the footer */
 }
 /* A slice that is not shown (a hero with too few events prints nothing) takes no gap. */
 .field--name-field-content-component:has(> .field__item > .hero-split) > .field__item + .field__item:has(> *) { margin-top: var(--fp-gap); }
@@ -25,6 +25,19 @@
 /* How far a panel's words sit inside its edge: one figure for all three kinds. */
 .field--name-field-content-component:has(> .field__item > .hero-split) > .field__item > :is(.hero-split, .slnt-front-intro-2col) > * { --align-floor: var(--fp-inset); }
 .field--name-field-content-component:has(> .field__item > .hero-split) > .field__item > .paragraph--type--enclosure\.gradient-warm { padding-left: var(--fp-inset) !important; padding-right: var(--fp-inset) !important; }
+
+/* ── The welcome line: a Heading paragraph (the page's h1) above the first slice ──
+   Two typed lines: the welcome, in bold, then what the site covers. They run on
+   as one line where there is room and wrap, or stack on a phone, where there is not. */
+.field--name-field-content-component:has(> .field__item > .hero-split) > .field__item .paragraph--type--heading:has(h1) {
+  padding: 0 max(var(--align-floor, 1em), calc((100% - var(--container-max, 1200px)) / 2));
+}
+.field--name-field-content-component:has(> .field__item > .hero-split) > .field__item .paragraph--type--heading h1 {
+  margin: 0; font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.3; font-weight: 400;
+  display: flex; flex-wrap: wrap; column-gap: .9em; row-gap: .1em; align-items: baseline;
+}
+.field--name-field-content-component:has(> .field__item > .hero-split) > .field__item .paragraph--type--heading h1 .slnt-heading__line { display: inline; }
+.field--name-field-content-component:has(> .field__item > .hero-split) > .field__item .paragraph--type--heading h1 .slnt-heading__line:first-child { font-weight: 700; }
 
 /* ── Mission slice: same two columns, on the tagline's own gradient ── */
 .field--name-field-content-component:has(> .field__item > .hero-split) .slnt-front-intro-2col {

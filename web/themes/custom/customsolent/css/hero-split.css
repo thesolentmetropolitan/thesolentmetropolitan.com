@@ -2,8 +2,8 @@
    Hero: artwork on one side, boxes on the other
    Three colourways: culture (the default), wellbeing, everything.
 
-   >= 1100px    side by side, 50/50; colours run across
-   600-1099px   stacked, wide artwork; colours run downwards
+   >= 800px     side by side, 50/50; colours run across
+   600-799px   stacked, wide artwork; colours run downwards
    < 600px      stacked, phone artwork
    ══════════════════════════════════════ */
 
@@ -108,7 +108,7 @@
 @media (max-width: 599px) { .hero-split__cards [class*="js-view-dom-id-"] { gap: .75rem; } }
 @media (min-width: 600px) { .hero-split__events { padding: 1.75rem 2rem 2.5rem; } .hero-split__cards [class*="js-view-dom-id-"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hero-split__heading { font-size: 1.75rem; } }
 
-@media (min-width: 1100px) {
+@media (min-width: 800px) {
   .hero-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
   .hero-split::before { background: linear-gradient(to right, var(--hs-ramp)); }
   .hero-split__cards [class*="js-view-dom-id-"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -159,12 +159,12 @@
 .hero-split .hero-split__org:focus-visible { outline: 3px solid var(--hs-ink); outline-offset: 2px; }
 @media (max-width: 339px) { .hero-split .hero-split__links { grid-template-columns: 1fr; } }
 @media (max-width: 599px) { .hero-split .hero-split__links { gap: .75rem; } .hero-split .hero-split__org { padding: .8rem; } .hero-split__org-name { font-size: 1.05rem; } }
-@media (min-width: 1100px) { .hero-split--wellbeing .hero-split__art { --hs-ratio: 720 / 520; } }
+@media (min-width: 800px) { .hero-split--wellbeing .hero-split__art { --hs-ratio: 720 / 520; } }
 
 /* Artwork on the right, with a soft curve instead of the diagonal */
 .hero-split--wellbeing .hero-split__night { top: -110%; left: 44cqw; width: 260cqw; height: 320%; border-radius: 50%; clip-path: none; background: radial-gradient(circle 60cqw at 30cqw 55%, #0b5a45, #032a20); }
 .hero-split--wellbeing .hero-split__say { left: 53cqw; }
-@media (min-width: 1100px) {
+@media (min-width: 800px) {
   .hero-split--wellbeing::before { background: linear-gradient(to left, var(--hs-ramp)); }
   .hero-split--wellbeing .hero-split__art { order: 2; justify-self: start; }
   .hero-split--wellbeing .hero-split__events { order: 1; padding: 2rem 2.5rem 2rem max(var(--align-floor, 2rem), calc(100% - var(--container-max, 1200px) / 2)); }
@@ -174,7 +174,7 @@
 .hero-split--everything { --hs-ramp: #b0d0fc 12%, #a1c6f9 27%, #91bcf6 41%, #82b2f3 56%, #72a8f0 71%, #629eec 85%, #5293e9 100%; --hs-card: #d3e4ff; background-color: #5293e9; }
 .hero-split--everything .hero-split__night { display: none; }
 .hero-split--everything .hero-split__say { left: 41.67%; top: 51.5%; bottom: auto; transform: translate(-50%, -50%); text-align: center; font-size: 6cqw; white-space: nowrap; }
-@media (max-width: 1099px) { .hero-split--everything .hero-split__say { left: 50%; top: 50%; } }
+@media (max-width: 799px) { .hero-split--everything .hero-split__say { left: 50%; top: 50%; } }
 @media (max-width: 599px) { .hero-split--everything .hero-split__say { font-size: 7cqw; } }
 
 /* ══ 4. On the site ══ */
@@ -185,3 +185,12 @@
 .layout-content .hero-split .hero-split__org { color: var(--hs-ink); text-decoration: none; }
 .layout-content .hero-split .hero-split__link:hover,
 .layout-content .hero-split .hero-split__link:focus-visible { color: var(--hs-ink); text-decoration: underline; }
+
+/* ══ 5. Just above the menu's own breakpoint ══
+   Side by side starts where the desktop menu does (800px). Up to 1100px the
+   window is narrow for two equal halves, so the artwork takes two fifths
+   and the boxes three: it is drawn in container units and simply gets smaller. */
+@media (min-width: 800px) and (max-width: 1099px) {
+  .hero-split { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .hero-split--wellbeing { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+}
