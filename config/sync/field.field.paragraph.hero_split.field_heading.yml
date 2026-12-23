@@ -1,0 +1,19 @@
+uuid: c2bc5642-8b2f-4738-a313-2ec12ae8ea97
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_heading
+    - paragraphs.paragraphs_type.hero_split
+id: paragraph.hero_split.field_heading
+field_name: field_heading
+entity_type: paragraph
+bundle: hero_split
+label: Heading
+description: 'Above the boxes.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

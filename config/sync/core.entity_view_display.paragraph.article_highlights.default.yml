@@ -1,0 +1,16 @@
+uuid: a023c774-87dc-4451-95ff-749723162d98
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.article_highlights.field_heading
+    - field.field.paragraph.article_highlights.field_link
+    - paragraphs.paragraphs_type.article_highlights
+id: paragraph.article_highlights.default
+targetEntityType: paragraph
+bundle: article_highlights
+mode: default
+content: {  }
+hidden:
+  field_heading: true
+  field_link: true

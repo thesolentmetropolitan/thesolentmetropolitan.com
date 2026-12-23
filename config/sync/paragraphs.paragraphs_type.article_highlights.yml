@@ -1,0 +1,10 @@
+uuid: 3c8290a3-393f-42f9-ae3c-3347622d8495
+langcode: en
+status: true
+dependencies: {  }
+id: article_highlights
+label: 'Article highlights'
+icon_uuid: null
+icon_default: null
+description: 'A swipeable row of the articles promoted to the front page (Sticky ones first, then the newest), ending in a box that leads to all articles.'
+behavior_plugins: {  }

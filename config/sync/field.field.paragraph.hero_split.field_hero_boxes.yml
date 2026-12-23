@@ -1,0 +1,31 @@
+uuid: 1a754706-848a-4863-b545-9dfa80bf4e0d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_hero_boxes
+    - paragraphs.paragraphs_type.hero_box
+    - paragraphs.paragraphs_type.hero_split
+  module:
+    - entity_reference_revisions
+id: paragraph.hero_split.field_hero_boxes
+field_name: field_hero_boxes
+entity_type: paragraph
+bundle: hero_split
+label: 'Boxes: links'
+description: 'Links to organisations, used when no listing is chosen above.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      hero_box: hero_box
+    negate: 0
+    target_bundles_drag_drop:
+      hero_box:
+        weight: 0
+        enabled: true
+field_type: entity_reference_revisions

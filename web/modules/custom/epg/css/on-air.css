@@ -11,6 +11,9 @@
   /* The band the row sits on (the enclosure's warm grey): the faded ends
      fade into it. */
   --on-air-bg: var(--warm-grey, #f5f3f0);
+  /* What the shared swipe row reads (the theme's css/swipe-row.css). */
+  --swipe-pad: var(--on-air-pad);
+  --swipe-bg: var(--on-air-bg);
   /* As wide as the content column (.layout-content is the query
      container, page.css), stepping out of the enclosure's padding on
      either side: the row runs to the window's edges. */
@@ -86,140 +89,9 @@
   vertical-align: -0.05em;
 }
 
-/* The row (the theme's swiper-formatter--stations.html.twig): the clipped
-   container with the cards, and from 800px the arrows over its two ends
-   (Swiper positions them against the nearest positioned ancestor, the
-   row). On a phone there are no arrows: a card and a half shows and the
-   row swipes. The container is padded on the left by the page's gutter:
-   Swiper takes the padding off the width it lays the cards out in, and
-   a card swiped past stays in view there, under the fade, as the BBC's
-   rows do. */
-.slnt-on-air__row {
-  position: relative;
-}
-
-.slnt-on-air .swiper-container,
-.slnt-on-air .swiper {
-  margin: 0;
-  padding-left: var(--on-air-pad);
-}
-
-.slnt-on-air__row > .swiper-button-prev {
-  left: 0.75rem;
-}
-
-.slnt-on-air__row > .swiper-button-next {
-  right: 0.75rem;
-}
-
-/* The arrows show on a phone too (Rob, 1 Dec 2026): Swiper disables the
-   back arrow at the start, so it appears once the row has been swiped
-   and says there is a way back; the forward arrow stays until the end.
-   The left fade is not shown on a phone: over a card that fills most of
-   a narrow screen it read as something wrong with the card. The right
-   fade stays, saying there is more. */
-@media (max-width: 799px) {
-  .slnt-on-air__row::before {
-    display: none;
-  }
-}
-
-/* The faded ends: the card cut at either edge fades into the page, as
-   the BBC's rows do, so the arrow over it stands out. Shown while that
-   side's arrow is not disabled (Swiper disables the arrow at the start
-   and the end); the fade is a sibling of the arrows, so :has() on the
-   row does it with no script. --on-air-bg is the band the row sits on. */
-.slnt-on-air__row::before,
-.slnt-on-air__row::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 5rem;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 150ms;
-  z-index: 2;
-}
-
-.slnt-on-air__row::before {
-  left: 0;
-  background: linear-gradient(to right, var(--on-air-bg, #fff) 0%, rgba(255, 255, 255, 0) 100%);
-}
-
-.slnt-on-air__row::after {
-  right: 0;
-  background: linear-gradient(to left, var(--on-air-bg, #fff) 0%, rgba(255, 255, 255, 0) 100%);
-}
-
-.slnt-on-air__row:has(> .swiper-button-prev:not(.swiper-button-disabled, .swiper-button-lock))::before,
-.slnt-on-air__row:has(> .swiper-button-next:not(.swiper-button-disabled, .swiper-button-lock))::after {
-  opacity: 1;
-}
-
-/* The arrows above the fades. */
-.slnt-on-air__row > .swiper-button-prev,
-.slnt-on-air__row > .swiper-button-next {
-  z-index: 3;
-}
-
-/* The arrows: a white disc with a thick caret (Phosphor caret-right,
-   bold) in the site blue, over the faded end; Swiper's thin glyph is
-   replaced. At the start or the end of the row the arrow is not drawn
-   (Swiper marks it disabled). */
-.slnt-on-air__row > .swiper-button-prev,
-.slnt-on-air__row > .swiper-button-next {
-  --swiper-navigation-size: 2.75rem;
-  width: 2.75rem;
-  height: 2.75rem;
-  margin-top: -1.375rem;
-  border-radius: 50%;
-  background: #fff;
-  color: var(--solent-blue, #2c4f6e);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
-}
-
-.slnt-on-air__row > .swiper-button-prev::after,
-.slnt-on-air__row > .swiper-button-next::after {
-  content: "";
-  width: 1.5rem;
-  height: 1.5rem;
-  background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-
-.slnt-on-air__row > .swiper-button-prev::after {
-  transform: scaleX(-1);
-}
-
-/* Swiper (11 and later) also puts its own thin arrow in the button as an
-   SVG: not wanted beside the caret. */
-.slnt-on-air__row > .swiper-button-prev > svg,
-.slnt-on-air__row > .swiper-button-next > svg {
-  display: none;
-}
-
-.slnt-on-air__row > .swiper-button-prev:hover,
-.slnt-on-air__row > .swiper-button-next:hover {
-  color: var(--explore, #BC4A08);
-}
-
-.slnt-on-air__row > .swiper-button-disabled {
-  display: none;
-}
-
-.slnt-on-air__row > .swiper-button-prev:focus-visible,
-.slnt-on-air__row > .swiper-button-next:focus-visible {
-  outline: 3px solid var(--explore, #BC4A08);
-  outline-offset: 2px;
-}
-
-/* Cards the same height across the row. */
-.slnt-on-air .swiper-slide {
-  height: auto;
-  display: flex;
-}
+/* The row itself (arrows, faded ends, equal-height cards) is the theme's
+   css/swipe-row.css, shared with the front page's Article highlights; it
+   reads the two variables set on .slnt-on-air above. */
 
 .slnt-station-card {
   flex: 1;

@@ -1,0 +1,187 @@
+/* ══════════════════════════════════════
+   Hero: artwork on one side, boxes on the other
+   Three colourways: culture (the default), wellbeing, everything.
+
+   >= 1100px    side by side, 50/50; colours run across
+   600-1099px   stacked, wide artwork; colours run downwards
+   < 600px      stacked, phone artwork
+   ══════════════════════════════════════ */
+
+/* ══ 1. The component, and the culture colourway (grapefruit) ══ */
+.hero-split {
+  /* Palette: one hue, seven even steps (equal lightness and strength steps in OKLCH). Override per colourway. */
+  --hs-ramp: #f49b7e 12%, #f39071 27%, #f18464 41%, #ef7856 56%, #ed6c49 71%, #eb5e3b 85%, #e8502b;
+  --hs-ink: #111;               /* all text on the events side */
+  --hs-card: #ffc8a6;
+  position: relative;
+  overflow: hidden;
+  background-color: #e8502b;
+}
+
+/* ── Sunrise ── */
+.hero-split::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, var(--hs-ramp));
+}
+
+/* ── Poster box: everything inside is sized in its container units ── */
+.hero-split__art {
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  aspect-ratio: var(--hs-ratio);
+  --hs-ratio: 800 / 440;
+  --hs-split-a: 0.000cqw; --hs-split-b: 100.000cqw;
+  --hs-years-top: 3.750cqw; --hs-years-size: 5.750cqw; --hs-from-right: 73.037cqw;
+  --hs-arrow-left: 28.462cqw; --hs-arrow-width: 5.125cqw; --hs-to-left: 35.087cqw;
+  --hs-cap-size: 3.500cqw; --hs-line1-top: 44.000cqw; --hs-line1-right: 36.750cqw;
+  --hs-line2-top: 48.200cqw; --hs-line2-right: 32.938cqw;
+  --hs-capyear-top: 48.200cqw; --hs-capyear-left: 74.388cqw;
+}
+@media (max-width: 599px) {
+  .hero-split__art {
+    --hs-ratio: 390 / 430;
+    --hs-split-a: 20.513cqw; --hs-split-b: 92.308cqw;
+    --hs-years-top: 9.231cqw; --hs-years-size: 9.231cqw; --hs-from-right: 64.205cqw;
+    --hs-arrow-left: 38.872cqw; --hs-arrow-width: 8.205cqw; --hs-to-left: 50.154cqw;
+    --hs-cap-size: 5.385cqw; --hs-line1-top: 90.256cqw; --hs-line1-right: 35.744cqw;
+    --hs-line2-top: 96.718cqw; --hs-line2-right: 33.641cqw;
+    --hs-capyear-top: 96.718cqw; --hs-capyear-left: 75.641cqw;
+  }
+}
+
+/* ── Night ──
+   Drawn half a poster taller than the box above and below, and running on to the left, along the same
+   diagonal. Side by side, that lets the split carry on to the hero's own edges when the events column is
+   the taller of the two, or when the browser is very wide. Stacked, the box clips it. */
+.hero-split__night {
+  position: absolute;
+  top: -50%;
+  left: -200cqw;
+  width: 300cqw;
+  height: 200%;
+  background: radial-gradient(circle 73cqw at 225cqw 65%, #1d3660, #0a1428);
+  clip-path: polygon(0 0, calc(200cqw + var(--hs-split-a)) 0, calc(200cqw + var(--hs-split-b)) 100%, 0 100%);
+}
+.hero-split__feet { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* ── Event boxes: the site's compact card, tinted, all text black, no top rule ── */
+.hero-split .slnt-event-compact-card { background: var(--hs-card); border-top: 0; }
+.hero-split .slnt-event-compact-card,
+.hero-split .slnt-event-compact-card * { color: var(--hs-ink) !important; }   /* also beats the kicker's inline section colour */
+.hero-split .slnt-event-compact__link:hover { background: rgba(255, 255, 255, .45); }
+
+.hero-split .views-row { display: flex; min-width: 0; }
+.hero-split .slnt-event-compact__organiser { display: none; }          /* usually repeats the venue; it is on the event's own page */
+.hero-split .slnt-event-compact__link:hover .slnt-event-compact__title-text,
+.hero-split .slnt-event-compact__link:hover .slnt-event-compact__value { text-decoration-color: currentColor; }
+
+/* ── Words on the poster ── */
+.hero-split__years, .hero-split__caption { margin: 0; font-weight: 700; }
+.hero-split__years > *, .hero-split__caption > * { position: absolute; line-height: 1; white-space: nowrap; }
+.hero-split__years { font-size: var(--hs-years-size); }
+.hero-split__from { top: var(--hs-years-top); right: var(--hs-from-right); color: #c4a7ff; }
+.hero-split__arrow { top: var(--hs-years-top); left: var(--hs-arrow-left); width: var(--hs-arrow-width); height: var(--hs-years-size); }
+.hero-split__arrow svg { width: 100%; height: 100%; display: block; }
+.hero-split__to { top: var(--hs-years-top); left: var(--hs-to-left); color: #14284a; }
+.hero-split__caption { font-size: var(--hs-cap-size); }
+.hero-split__caption > * { line-height: 1.2; }
+.hero-split__line1 { top: var(--hs-line1-top); right: var(--hs-line1-right); color: #fff; }
+.hero-split__line2 { top: var(--hs-line2-top); right: var(--hs-line2-right); color: #fff; }
+.hero-split__capyear { top: var(--hs-capyear-top); left: var(--hs-capyear-left); color: #14284a; }
+
+/* ── Events ── */
+.hero-split__events { position: relative; box-sizing: border-box; padding: 1.5rem 1.2rem 2rem; }
+.hero-split__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1.5rem; margin: 0 0 1rem; }
+.hero-split__heading { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.2; color: var(--hs-ink); }
+.hero-split__cards [class*="js-view-dom-id-"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.hero-split__all { margin: 1.25rem 0 0; }
+/* The site's "View more" text link and chevron, in black. No underline until hover or focus. */
+.hero-split .hero-split__link { display: inline-flex; align-items: center; gap: .35em; min-height: 24px; font-size: 1.1rem; font-weight: 700; color: var(--hs-ink); text-decoration: none; }
+.hero-split .hero-split__link:hover, .hero-split .hero-split__link:focus-visible { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.hero-split .hero-split__link:focus-visible { outline: 3px solid var(--hs-ink); outline-offset: 3px; border-radius: 2px; }
+.hero-split__chevron { width: .7em; height: .7em; transform: rotate(-90deg); }
+
+@media (max-width: 339px) { .hero-split__cards [class*="js-view-dom-id-"] { grid-template-columns: 1fr; } }
+@media (max-width: 599px) { .hero-split__cards [class*="js-view-dom-id-"] { gap: .75rem; } }
+@media (min-width: 600px) { .hero-split__events { padding: 1.75rem 2rem 2.5rem; } .hero-split__cards [class*="js-view-dom-id-"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hero-split__heading { font-size: 1.75rem; } }
+
+@media (min-width: 1100px) {
+  .hero-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+  .hero-split::before { background: linear-gradient(to right, var(--hs-ramp)); }
+  .hero-split__cards [class*="js-view-dom-id-"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-split__head { column-gap: .75rem; }
+  .hero-split__heading { font-size: 1.4rem; }          /* keeps the link on the heading's line in the narrow column */
+  .hero-split .hero-split__link { font-size: .95rem; }
+  .hero-split__art {
+    justify-self: end;
+    width: 100%;
+    max-width: 800px;
+    overflow: visible;
+    --hs-ratio: 720 / 660;
+    --hs-split-a: 0.000cqw; --hs-split-b: 100.000cqw;
+    --hs-years-top: 6.667cqw; --hs-years-size: 7.222cqw; --hs-from-right: 74.319cqw;
+    --hs-arrow-left: 27.347cqw; --hs-arrow-width: 6.528cqw; --hs-to-left: 35.542cqw;
+    --hs-cap-size: 4.444cqw; --hs-line1-top: 75.000cqw; --hs-line1-right: 36.042cqw;
+    --hs-line2-top: 80.333cqw; --hs-line2-right: 33.125cqw;
+    --hs-capyear-top: 80.333cqw; --hs-capyear-left: 73.667cqw;
+  }
+  /* Right edge on the site's content column (--container-max), never nearer the window than the site's gutter */
+  .hero-split__events { padding: 2rem max(var(--align-floor, 2rem), calc(100% - var(--container-max, 1200px) / 2)) 2rem 2.5rem; }
+}
+
+@media (min-width: 1280px) {
+  .hero-split__heading { font-size: 1.75rem; }
+  .hero-split .hero-split__link { font-size: 1rem; }
+}
+
+/* ══ 2. Wellbeing (green), with links to organisations instead of events ══ */
+.hero-split--wellbeing {
+  --hs-ramp: #8edbb3 12%, #7fd2a8 27%, #6fca9d 41%, #5ec293 56%, #4cb988 71%, #36b17d 85%, #17a973 100%;
+  --hs-card: #c9f2dc;
+  background-color: #17a973;
+}
+.hero-split__say { position: absolute; left: 7cqw; bottom: 7cqw; margin: 0; font-size: 5.8cqw; font-weight: 700; line-height: 1.15; color: #fff; }
+.hero-split__say span { display: block; }
+
+/* ── Links: one box per organisation, the whole box is the link ── */
+.hero-split .hero-split__links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.hero-split .hero-split__org { font-weight: 400; display: flex; flex-direction: column; gap: .3rem; height: 100%; box-sizing: border-box; padding: 1rem; background: var(--hs-card); color: var(--hs-ink); text-decoration: none; }
+.hero-split__org-icon { width: 2.75rem; height: 2.75rem; margin-bottom: .35rem; color: #064e3b; }
+.hero-split__org-name { font-size: 1.15rem; font-weight: 700; line-height: 1.25; }
+.hero-split__org-name svg { width: .8em; height: .8em; margin-left: .3em; }
+.hero-split__nowrap { white-space: nowrap; }
+.hero-split__org-area { font-size: .9375rem; line-height: 1.3; }
+.hero-split .hero-split__org:hover { background: #e2f9ed; }
+.hero-split .hero-split__org:hover .hero-split__org-name, .hero-split .hero-split__org:focus-visible .hero-split__org-name { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.hero-split .hero-split__org:focus-visible { outline: 3px solid var(--hs-ink); outline-offset: 2px; }
+@media (max-width: 339px) { .hero-split .hero-split__links { grid-template-columns: 1fr; } }
+@media (max-width: 599px) { .hero-split .hero-split__links { gap: .75rem; } .hero-split .hero-split__org { padding: .8rem; } .hero-split__org-name { font-size: 1.05rem; } }
+@media (min-width: 1100px) { .hero-split--wellbeing .hero-split__art { --hs-ratio: 720 / 520; } }
+
+/* Artwork on the right, with a soft curve instead of the diagonal */
+.hero-split--wellbeing .hero-split__night { top: -110%; left: 44cqw; width: 260cqw; height: 320%; border-radius: 50%; clip-path: none; background: radial-gradient(circle 60cqw at 30cqw 55%, #0b5a45, #032a20); }
+.hero-split--wellbeing .hero-split__say { left: 53cqw; }
+@media (min-width: 1100px) {
+  .hero-split--wellbeing::before { background: linear-gradient(to left, var(--hs-ramp)); }
+  .hero-split--wellbeing .hero-split__art { order: 2; justify-self: start; }
+  .hero-split--wellbeing .hero-split__events { order: 1; padding: 2rem 2.5rem 2rem max(var(--align-floor, 2rem), calc(100% - var(--container-max, 1200px) / 2)); }
+}
+
+/* ══ 3. Everything else going on (blue) ══ */
+.hero-split--everything { --hs-ramp: #b0d0fc 12%, #a1c6f9 27%, #91bcf6 41%, #82b2f3 56%, #72a8f0 71%, #629eec 85%, #5293e9 100%; --hs-card: #d3e4ff; background-color: #5293e9; }
+.hero-split--everything .hero-split__night { display: none; }
+.hero-split--everything .hero-split__say { left: 41.67%; top: 51.5%; bottom: auto; transform: translate(-50%, -50%); text-align: center; font-size: 6cqw; white-space: nowrap; }
+@media (max-width: 1099px) { .hero-split--everything .hero-split__say { left: 50%; top: 50%; } }
+@media (max-width: 599px) { .hero-split--everything .hero-split__say { font-size: 7cqw; } }
+
+/* ══ 4. On the site ══ */
+/* In place of the boxes when the listing has nothing: "No culture events listed yet". */
+.hero-split__none { margin: 0; font-size: 1.1rem; color: var(--hs-ink); }
+/* The site's links are magenta and underlined (.layout-content a); the hero's are its own ink, underlined on hover. */
+.layout-content .hero-split .hero-split__link,
+.layout-content .hero-split .hero-split__org { color: var(--hs-ink); text-decoration: none; }
+.layout-content .hero-split .hero-split__link:hover,
+.layout-content .hero-split .hero-split__link:focus-visible { color: var(--hs-ink); text-decoration: underline; }

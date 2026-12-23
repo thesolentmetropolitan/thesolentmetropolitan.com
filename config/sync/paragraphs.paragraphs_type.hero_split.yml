@@ -1,0 +1,10 @@
+uuid: 740fd644-919f-41a6-bcf5-659170a4de51
+langcode: en
+status: true
+dependencies: {  }
+id: hero_split
+label: 'Hero: artwork beside boxes'
+icon_uuid: null
+icon_default: null
+description: 'A full-width band with artwork and a caption on one side and, on the other, a heading over boxes: events from a listing, or links to organisations. Top level of a composite page only.'
+behavior_plugins: {  }

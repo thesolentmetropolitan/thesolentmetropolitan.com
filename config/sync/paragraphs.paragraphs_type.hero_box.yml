@@ -1,0 +1,10 @@
+uuid: a111ba66-142b-4e37-9d0d-5a90fc7b5be9
+langcode: en
+status: true
+dependencies: {  }
+id: hero_box
+label: 'Hero box: a link'
+icon_uuid: null
+icon_default: null
+description: 'One box in a "Hero: artwork beside boxes": a link, the area it serves and an icon. The whole box is the link.'
+behavior_plugins: {  }

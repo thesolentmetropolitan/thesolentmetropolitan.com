@@ -1,0 +1,23 @@
+uuid: 70baddb8-3aa8-4a5a-8785-ee97e5b7a40b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_link
+    - paragraphs.paragraphs_type.hero_split
+  module:
+    - link
+id: paragraph.hero_split.field_link
+field_name: field_link
+entity_type: paragraph
+bundle: hero_split
+label: 'Link beside the heading'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 2
+  link_type: 17
+field_type: link

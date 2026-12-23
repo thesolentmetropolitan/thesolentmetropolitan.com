@@ -1,0 +1,19 @@
+uuid: 254693d5-b248-4af5-a307-3f41c286e0a9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_box_area
+    - paragraphs.paragraphs_type.hero_box
+id: paragraph.hero_box.field_box_area
+field_name: field_box_area
+entity_type: paragraph
+bundle: hero_box
+label: Area
+description: 'The area served, printed under the name.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

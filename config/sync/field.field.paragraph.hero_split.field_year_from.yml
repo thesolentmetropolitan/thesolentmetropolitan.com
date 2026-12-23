@@ -1,0 +1,19 @@
+uuid: 85b11fc5-a17d-4418-8f93-7b21e99a7c24
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_year_from
+    - paragraphs.paragraphs_type.hero_split
+id: paragraph.hero_split.field_year_from
+field_name: field_year_from
+entity_type: paragraph
+bundle: hero_split
+label: 'Year from'
+description: 'Culture design only: the year the arrow leaves, top left of the artwork.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,23 @@
+uuid: 2a7d77aa-bdcc-4744-8841-0ccff27d4eff
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_link_below
+    - paragraphs.paragraphs_type.hero_split
+  module:
+    - link
+id: paragraph.hero_split.field_link_below
+field_name: field_link_below
+entity_type: paragraph
+bundle: hero_split
+label: 'Link below the boxes'
+description: Optional.
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 2
+  link_type: 17
+field_type: link

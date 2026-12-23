@@ -1,0 +1,38 @@
+{#
+/**
+ * @file
+ * Article highlights (paragraph type article_highlights): the articles
+ * promoted to the front page, Sticky ones first and then the newest, as
+ * cards in the same swipe row as the radio stations, ending in a box that
+ * leads to all articles.
+ *
+ * The same link is met twice at any width: beside the heading from 800px
+ * or under the row below that (the site's view-more wide / narrow pair),
+ * and as the row's last box.
+ *
+ * Variables (customsolent_preprocess_paragraph__article_highlights):
+ *   - highlights_heading, highlights_link {title, url}
+ *   - highlights_swiper: the row (empty when there are no articles)
+ *   - highlights_cache
+ */
+#}
+{{ highlights_cache }}
+{% if highlights_swiper %}
+{% set heading_id = 'article-highlights-heading-' ~ paragraph.id() %}
+{% set more %}
+  {% if highlights_link %}
+    <a href="{{ highlights_link.url }}" class="slnt-text-link">
+      <span class="slnt-text-link__text">{{ highlights_link.title }}</span>
+      <svg class="slnt-text-link__caret slnt-cta__chevron" role="presentation" focusable="false" aria-hidden="true"><use href="#tvip-down-triangle"></use></svg>
+    </a>
+  {% endif %}
+{% endset %}
+<section{{ attributes.addClass('slnt-highlights') }} aria-labelledby="{{ heading_id }}">
+  <div class="slnt-highlights__head">
+    <h2 id="{{ heading_id }}" class="slnt-highlights__heading slnt-heading-gradient-section-sweep">{{ highlights_heading }}</h2>
+    {% if highlights_link %}<div class="slnt-text-link-outer slnt-view-more slnt-view-more--wide">{{ more }}</div>{% endif %}
+  </div>
+  {{ highlights_swiper }}
+  {% if highlights_link %}<div class="slnt-text-link-outer slnt-view-more slnt-view-more--narrow">{{ more }}</div>{% endif %}
+</section>
+{% endif %}

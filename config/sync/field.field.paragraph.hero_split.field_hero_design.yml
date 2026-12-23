@@ -1,0 +1,23 @@
+uuid: be2ae3ee-d60f-4c66-ad48-43b96b368730
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_hero_design
+    - paragraphs.paragraphs_type.hero_split
+  module:
+    - options
+id: paragraph.hero_split.field_hero_design
+field_name: field_hero_design
+entity_type: paragraph
+bundle: hero_split
+label: Design
+description: 'The colours and the artwork.'
+required: true
+translatable: true
+default_value:
+  -
+    value: culture
+default_value_callback: ''
+settings: {  }
+field_type: list_string

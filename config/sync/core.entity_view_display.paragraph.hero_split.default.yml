@@ -1,0 +1,32 @@
+uuid: 3feb58f2-98bd-432c-9694-8be642684eea
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.hero_split.field_caption_line_1
+    - field.field.paragraph.hero_split.field_caption_line_2
+    - field.field.paragraph.hero_split.field_heading
+    - field.field.paragraph.hero_split.field_hero_boxes
+    - field.field.paragraph.hero_split.field_hero_design
+    - field.field.paragraph.hero_split.field_link
+    - field.field.paragraph.hero_split.field_link_below
+    - field.field.paragraph.hero_split.field_view
+    - field.field.paragraph.hero_split.field_year_from
+    - field.field.paragraph.hero_split.field_year_to
+    - paragraphs.paragraphs_type.hero_split
+id: paragraph.hero_split.default
+targetEntityType: paragraph
+bundle: hero_split
+mode: default
+content: {  }
+hidden:
+  field_caption_line_1: true
+  field_caption_line_2: true
+  field_heading: true
+  field_hero_boxes: true
+  field_hero_design: true
+  field_link: true
+  field_link_below: true
+  field_view: true
+  field_year_from: true
+  field_year_to: true

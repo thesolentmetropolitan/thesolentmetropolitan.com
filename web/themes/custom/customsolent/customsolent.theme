@@ -2099,6 +2099,64 @@ function customsolent_preprocess_paragraph__on_air(array &$variables): void {
 }
 
 /**
+ * Implements hook_preprocess_HOOK() for paragraph--hero-split.html.twig.
+ *
+ * Hero: artwork beside boxes. What it shows comes from the module's
+ * front_page service; the theme adds the artwork for the chosen design
+ * (three shapes each: desktop, tablet, phone) and the styles.
+ */
+function customsolent_preprocess_paragraph__hero_split(array &$variables): void {
+  $hero = \Drupal::service('customsolent_helpers.front_page')->hero($variables['paragraph']);
+  $variables['hero'] = $hero;
+  $art = ['culture' => 'feet', 'wellbeing' => 'talk', 'everything' => 'everything'][$hero['design']] ?? 'feet';
+  $base = \Drupal::service('file_url_generator')->generateString(\Drupal::service('extension.list.theme')->getPath('customsolent') . '/images/hero-split/' . $art);
+  $variables['hero_art'] = ['desktop' => $base . '-desktop.svg', 'tablet' => $base . '-tablet.svg', 'mobile' => $base . '-mobile.svg'];
+  // Printed by the template even when the hero is hidden, so the page
+  // knows to build it again when there is something to show.
+  $variables['hero_cache'] = ['#cache' => $hero['cache']];
+  $variables['#attached']['library'][] = 'customsolent/hero-split';
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for paragraph--article-highlights.html.twig.
+ *
+ * Article highlights: the promoted articles as cards in the same swipe
+ * row as the radio stations (the Swiper formatter module's "Stations row"
+ * template), ending in an outlined box that leads to all articles.
+ */
+function customsolent_preprocess_paragraph__article_highlights(array &$variables): void {
+  $paragraph = $variables['paragraph'];
+  /** @var \Drupal\customsolent_helpers\FrontPage $front_page */
+  $front_page = \Drupal::service('customsolent_helpers.front_page');
+  $highlights = $front_page->highlights();
+  $variables['highlights_heading'] = trim((string) $paragraph->get('field_heading')->value);
+  $variables['highlights_link'] = $front_page->link($paragraph, 'field_link');
+  $variables['highlights_swiper'] = [];
+  $variables['highlights_cache'] = ['#cache' => ['tags' => $highlights['tags']]];
+  $variables['#attached']['library'][] = 'customsolent/hero-split';
+  $slides = [];
+  $builder = \Drupal::entityTypeManager()->getViewBuilder('node');
+  foreach ($highlights['nodes'] as $node) {
+    $slides[] = $builder->view($node, 'compact');
+  }
+  if (!$slides) {
+    return;
+  }
+  if ($variables['highlights_link']) {
+    $slides[] = ['#theme' => 'slnt_highlights_all', '#link' => $variables['highlights_link']];
+  }
+  if (\Drupal::hasService('swiper_formatter.base')) {
+    /** @var \Drupal\swiper_formatter\Service\SwiperInterface $swiper */
+    $swiper = \Drupal::service('swiper_formatter.base');
+    $template = $swiper->getSwiper('stations');
+    if ($template) {
+      $settings = ['template' => 'stations', 'field_type' => 'highlight', 'field_name' => '', 'id' => 'article-highlights-' . $paragraph->id()] + $template->get('swiper_options');
+      $variables['highlights_swiper'] = $swiper->renderSwiper($paragraph, $slides, $settings);
+    }
+  }
+}
+
+/**
  * Implements hook_preprocess_HOOK() for paragraph--link.html.twig.
  *
  * Sets link_context to the text of the nearest heading paragraph that
@@ -4132,6 +4190,12 @@ function customsolent_theme($existing, $type, $theme, $path): array {
       ],
       'path' => $path . '/templates/components',
       'template' => 'collaborator-row',
+    ],
+    // The last box of the Article highlights row: the way to all articles.
+    'slnt_highlights_all' => [
+      'variables' => ['link' => []],
+      'path' => $path . '/templates/components',
+      'template' => 'highlights-all',
     ],
     'slnt_listing_map' => [
       'variables' => [

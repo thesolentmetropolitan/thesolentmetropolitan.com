@@ -1,0 +1,30 @@
+uuid: 9fcb5446-5886-4923-b84a-8e5079b5402b
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_hero_design
+field_name: field_hero_design
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: culture
+      label: 'Culture (grapefruit, dancing feet)'
+    -
+      value: wellbeing
+      label: 'Wellbeing (green, speech bubbles)'
+    -
+      value: everything
+      label: 'Everything else (blue, orbit)'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

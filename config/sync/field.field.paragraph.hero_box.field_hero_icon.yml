@@ -1,0 +1,23 @@
+uuid: 377ce9bf-d0e8-40d3-9bb2-dbe05b8c03aa
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_hero_icon
+    - paragraphs.paragraphs_type.hero_box
+  module:
+    - options
+id: paragraph.hero_box.field_hero_icon
+field_name: field_hero_icon
+entity_type: paragraph
+bundle: hero_box
+label: Icon
+description: ''
+required: true
+translatable: true
+default_value:
+  -
+    value: chats
+default_value_callback: ''
+settings: {  }
+field_type: list_string

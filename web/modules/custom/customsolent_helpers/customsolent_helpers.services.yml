@@ -38,3 +38,7 @@ services:
   customsolent_helpers.event_run:
     class: Drupal\customsolent_helpers\EventRun
     arguments: ['@datetime.time', '@customsolent_helpers.sub_events']
+  # The front page's heroes and article highlights: what they show.
+  customsolent_helpers.front_page:
+    class: Drupal\customsolent_helpers\FrontPage
+    arguments: ['@entity_type.manager', '@datetime.time', '@config.factory']

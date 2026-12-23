@@ -80,3 +80,21 @@ venue-map:
   dependencies:
     - core/drupal
     - core/once
+
+# Hero: artwork beside boxes (the hero_split paragraph), and the spacing
+# and recolouring of the front page built from it. Attached by the hero's
+# preprocess, so a page without a hero never loads it.
+hero-split:
+  version: 1.0
+  css:
+    component:
+      css/hero-split.css: {}
+      css/front-page-slices.css: {}
+
+# The swipe row shared by the radio stations and the Article highlights.
+# Attached by the Swiper "Stations row" template.
+swipe-row:
+  version: 1.0
+  css:
+    component:
+      css/swipe-row.css: {}

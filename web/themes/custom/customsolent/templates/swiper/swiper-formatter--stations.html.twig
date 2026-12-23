@@ -13,12 +13,17 @@
  * (.on-air-stations-prev / -next) so Swiper finds them wherever they are.
  * No pagination or scrollbar on this template.
  *
+ * The row is shared: the radio stations and the front page's Article
+ * highlights both use it, and its look (arrows, faded ends, equal-height
+ * cards) is css/swipe-row.css, written once.
+ *
  * Variables: as the module's template (attributes, content,
  * content_attributes, navigation_attributes, settings).
  */
 #}
 {%- if content is not empty -%}
-  <div class="slnt-on-air__row">
+  {{ attach_library('customsolent/swipe-row') }}
+  <div class="slnt-swipe-row">
     <div{{ attributes.addClass(settings.slidesPerView > 1 or settings.has_breakpoint_slides_per_view > 1 ? 'slides-multiple' : 'slide-single') }}>
       <div{{ content_attributes }}>
         {{ content }}

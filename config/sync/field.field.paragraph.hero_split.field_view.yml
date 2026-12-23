@@ -1,0 +1,37 @@
+uuid: 86e7edf0-9ec3-49a5-acd4-89d5cf921b76
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_view
+    - paragraphs.paragraphs_type.hero_split
+  module:
+    - viewsreference
+id: paragraph.hero_split.field_view
+field_name: field_view
+entity_type: paragraph
+bundle: hero_split
+label: 'Boxes: events from a listing'
+description: 'The listing whose events fill the boxes. Leave empty when the boxes are links (below).'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:view'
+  handler_settings:
+    target_bundles: null
+    auto_create: false
+  plugin_types:
+    block: block
+  preselect_views:
+    articles_listing: articles_listing
+    events_listing: events_listing
+    organisations_listing: organisations_listing
+    links_listing: links_listing
+    directory_listing: directory_listing
+    series_listing: series_listing
+    people_listing: people_listing
+    collaborations_listing: collaborations_listing
+  enabled_settings: {  }
+field_type: viewsreference

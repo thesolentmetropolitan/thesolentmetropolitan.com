@@ -1,0 +1,66 @@
+/* ══════════════════════════════════════
+   Front page slices: space above, between and below them, on the site's normal background.
+
+   Everything is scoped to a page whose top level contains a .hero-split,
+   so no other page changes, and the old front page is untouched if it comes back.
+   ══════════════════════════════════════ */
+.field--name-field-content-component:has(> .field__item > .hero-split) {
+  --fp-gap: clamp(2rem, 4vw, 3.5rem);        /* the space between slices: change it here */
+  padding-top: var(--fp-gap);                /* under the menu */
+  padding-bottom: calc(var(--fp-gap) / 2);   /* above the footer */
+}
+/* A slice that is not shown (a hero with too few events prints nothing) takes no gap. */
+.field--name-field-content-component:has(> .field__item > .hero-split) > .field__item + .field__item:has(> *) { margin-top: var(--fp-gap); }
+.field--name-field-content-component:has(> .field__item > .hero-split) .slnt-on-air { margin-bottom: 0; }
+
+/* ── Mission slice: same two columns, on the tagline's own gradient ── */
+.field--name-field-content-component:has(> .field__item > .hero-split) .slnt-front-intro-2col {
+  background: linear-gradient(135deg, #9c0040 0%, #c5007a 50%, #bc4a08 100%);   /* = .slnt-heading-gradient-warm-deep */
+  color: #fff;
+}
+.field--name-field-content-component:has(> .field__item > .hero-split) .slnt-front-intro-2col .slnt-content-2-column {
+  background: none; border-top: 0; margin: 0; padding-top: 2.5rem; padding-bottom: .7rem;
+  /* The page's gutter, as the heroes and the radio row have: the words line up with theirs. */
+  padding-left: max(var(--align-floor, 1em), calc((100% - var(--container-max, 1200px)) / 2));
+  padding-right: max(var(--align-floor, 1em), calc((100% - var(--container-max, 1200px)) / 2));
+}
+.field--name-field-content-component:has(> .field__item > .hero-split) .slnt-front-intro-2col .slnt-heading-gradient-warm-deep { background: none; -webkit-text-fill-color: currentColor; color: #fff; font-size: clamp(1.6rem, 2.6vw, 2.25rem); line-height: 1.15; }
+.field--name-field-content-component:has(> .field__item > .hero-split) .slnt-front-intro-2col h4, .layout-content .field--name-field-content-component:has(> .field__item > .hero-split) .slnt-front-intro-2col .slnt-column-right a { color: #fff; text-decoration-color: currentColor; }
+
+/* ── Article highlights: a swipe row, ending in an outlined "View all articles" box ──
+   The row is the radio stations' (css/swipe-row.css; Swiper sets the card
+   widths). The same link also sits beside the heading from 800px, and
+   under the row below that, using the site's .slnt-view-more--wide /
+   --narrow pair. */
+.slnt-highlights {
+  /* The page's gutter and the colour the row sits on, for the swipe row. */
+  --swipe-pad: max(var(--align-floor, 1em), calc((100% - var(--container-max, 1200px)) / 2));
+  --swipe-bg: var(--warm-grey, #f5f3f0);
+}
+.slnt-highlights__head,
+.slnt-highlights > .slnt-view-more--narrow { padding-left: var(--swipe-pad); padding-right: var(--swipe-pad); }
+.slnt-highlights__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; margin-bottom: .8rem; }
+.slnt-highlights__heading { margin: 0; }
+.slnt-highlights > .slnt-view-more--narrow { margin-top: .9rem; }
+/* A card fills its slide, so the row's cards are one height. */
+.slnt-highlights .swiper-slide > * { flex: 1; min-width: 0; }
+.layout-content .slnt-highlights__all,
+.slnt-highlights__all {
+  min-height: 17rem; box-sizing: border-box; padding: 1rem;
+  display: flex; align-items: center; justify-content: center; gap: .4em;
+  border: 2px solid var(--explore, #bc4a08); color: var(--explore, #bc4a08); background: transparent;
+  font-weight: 700; font-size: 1.2rem; text-align: center; text-decoration: none;
+}
+.layout-content .slnt-highlights__all:hover,
+.slnt-highlights__all:hover { background: var(--explore, #bc4a08); color: #fff; }
+.slnt-highlights__all:focus-visible { outline: 3px solid #1a1a1a; outline-offset: 2px; }
+.slnt-highlights__chevron { width: .7em; height: .7em; transform: rotate(-90deg); }
+/* Without JavaScript Swiper never lays the row out: let it scroll sideways. */
+html:not(.js) .slnt-highlights .swiper,
+html:not(.js) .slnt-highlights .swiper-container { overflow-x: auto; }
+html:not(.js) .slnt-highlights .swiper-slide { width: 19.4rem; margin-right: 1rem; }
+
+/* ── Three dimensions: the warm gradient stays; its text goes a touch darker for contrast on the pink ── */
+.field--name-field-content-component:has(> .field__item > .hero-split) .paragraph--type--enclosure\.gradient-warm h3, .field--name-field-content-component:has(> .field__item > .hero-split) .paragraph--type--enclosure\.gradient-warm h4 { color: #111 !important; }
+/* Its words start on the page's gutter, with the other slices': the boxes inside the band give up their own side padding. */
+.field--name-field-content-component:has(> .field__item > .hero-split) .paragraph--type--enclosure\.gradient-warm .paragraph--type--enclosure { padding-left: 0 !important; padding-right: 0 !important; }

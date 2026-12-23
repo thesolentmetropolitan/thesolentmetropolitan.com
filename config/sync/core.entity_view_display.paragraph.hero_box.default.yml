@@ -1,0 +1,18 @@
+uuid: 8be37f1e-88e2-4646-88be-cdb7b798f45f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.hero_box.field_box_area
+    - field.field.paragraph.hero_box.field_hero_icon
+    - field.field.paragraph.hero_box.field_link
+    - paragraphs.paragraphs_type.hero_box
+id: paragraph.hero_box.default
+targetEntityType: paragraph
+bundle: hero_box
+mode: default
+content: {  }
+hidden:
+  field_box_area: true
+  field_hero_icon: true
+  field_link: true
