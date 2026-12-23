@@ -6,12 +6,25 @@
    ══════════════════════════════════════ */
 .field--name-field-content-component:has(> .field__item > .hero-split) {
   --fp-gap: clamp(2rem, 4vw, 3.5rem);        /* the space between slices: change it here */
+  --fp-inset: clamp(1rem, 2.5vw, 2rem);      /* a panel's words inside its edge */
   padding-top: var(--fp-gap);                /* under the menu */
   padding-bottom: calc(var(--fp-gap) / 2);   /* above the footer */
 }
 /* A slice that is not shown (a hero with too few events prints nothing) takes no gap. */
 .field--name-field-content-component:has(> .field__item > .hero-split) > .field__item + .field__item:has(> *) { margin-top: var(--fp-gap); }
 .field--name-field-content-component:has(> .field__item > .hero-split) .slnt-on-air { margin-bottom: 0; }
+/* A coloured slice is a panel: it stops at the page's gutter on both sides, so the
+   space between slices reads as space all round it. Its words then sit one gutter
+   inside it (each slice's own padding falls back to --align-floor). The two swipe
+   rows have no colour of their own: their headings stay on the gutter, in line with
+   the panels' edges, and their cards run on to the window's edge. */
+.field--name-field-content-component:has(> .field__item > .hero-split) > .field__item > :is(.hero-split, .slnt-front-intro-2col, .paragraph--type--enclosure\.gradient-warm) {
+  margin-left: max(var(--align-floor, 1em), calc((100% - var(--container-max, 1200px)) / 2));
+  margin-right: max(var(--align-floor, 1em), calc((100% - var(--container-max, 1200px)) / 2));
+}
+/* How far a panel's words sit inside its edge: one figure for all three kinds. */
+.field--name-field-content-component:has(> .field__item > .hero-split) > .field__item > :is(.hero-split, .slnt-front-intro-2col) > * { --align-floor: var(--fp-inset); }
+.field--name-field-content-component:has(> .field__item > .hero-split) > .field__item > .paragraph--type--enclosure\.gradient-warm { padding-left: var(--fp-inset) !important; padding-right: var(--fp-inset) !important; }
 
 /* ── Mission slice: same two columns, on the tagline's own gradient ── */
 .field--name-field-content-component:has(> .field__item > .hero-split) .slnt-front-intro-2col {
