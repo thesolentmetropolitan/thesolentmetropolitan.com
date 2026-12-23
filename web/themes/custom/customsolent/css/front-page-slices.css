@@ -26,18 +26,30 @@
 .field--name-field-content-component:has(> .field__item > .hero-split) > .field__item > :is(.hero-split, .slnt-front-intro-2col) > * { --align-floor: var(--fp-inset); }
 .field--name-field-content-component:has(> .field__item > .hero-split) > .field__item > .paragraph--type--enclosure\.gradient-warm { padding-left: var(--fp-inset) !important; padding-right: var(--fp-inset) !important; }
 
-/* ── The welcome line: a Heading paragraph (the page's h1) above the first slice ──
-   Two typed lines: the welcome, in bold, then what the site covers. They run on
-   as one line where there is room and wrap, or stack on a phone, where there is not. */
-.field--name-field-content-component:has(> .field__item > .hero-split) > .field__item .paragraph--type--heading:has(h1) {
+/* ── The welcome line: a Heading paragraph (the page's h1) and, after it, a Text paragraph ──
+   The heading floats, so the text runs on beside it as one line where there is
+   room and carries on, or starts, underneath where there is not. Both are the
+   same size; the heading is the bold one. The line sits closer to the menu and
+   to the first slice than the slices do to each other. */
+.field--name-field-content-component:has(> .field__item > .hero-split) { padding-top: .7rem; }
+.field--name-field-content-component:has(> .field__item > .hero-split) > .field__item:has(.paragraph--type--heading h1) {
+  float: left; margin: 0 .9em 0 0;
+  padding-left: max(var(--align-floor, 1em), calc((100% - var(--container-max, 1200px)) / 2));
+}
+.field--name-field-content-component:has(> .field__item > .hero-split) > .field__item:has(.paragraph--type--heading h1) + .field__item:has(> .paragraph--type--text) {
+  margin-top: 0;
   padding: 0 max(var(--align-floor, 1em), calc((100% - var(--container-max, 1200px)) / 2));
 }
-.field--name-field-content-component:has(> .field__item > .hero-split) > .field__item .paragraph--type--heading h1 {
-  margin: 0; font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.3; font-weight: 400;
-  display: flex; flex-wrap: wrap; column-gap: .9em; row-gap: .1em; align-items: baseline;
+.field--name-field-content-component:has(> .field__item > .hero-split) > .field__item:has(.paragraph--type--heading h1) + .field__item:has(> .paragraph--type--text) + .field__item { clear: both; margin-top: 0; padding-top: .7rem; }
+.field--name-field-content-component:has(> .field__item > .hero-split) > .field__item:has(.paragraph--type--heading h1) :is(.paragraph, .slnt-text),
+.field--name-field-content-component:has(> .field__item > .hero-split) > .field__item:has(.paragraph--type--heading h1) + .field__item :is(.paragraph, .slnt-text) { margin: 0; padding: 0; }
+.field--name-field-content-component:has(> .field__item > .hero-split) > .field__item .paragraph--type--heading h1,
+.field--name-field-content-component:has(> .field__item > .hero-split) > .field__item:has(.paragraph--type--heading h1) + .field__item p {
+  margin: 0; padding: 0; font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.35;
 }
+.field--name-field-content-component:has(> .field__item > .hero-split) > .field__item:has(.paragraph--type--heading h1) + .field__item p a { font-size: inherit; }
+.field--name-field-content-component:has(> .field__item > .hero-split) > .field__item .paragraph--type--heading h1 { font-weight: 700; }
 .field--name-field-content-component:has(> .field__item > .hero-split) > .field__item .paragraph--type--heading h1 .slnt-heading__line { display: inline; }
-.field--name-field-content-component:has(> .field__item > .hero-split) > .field__item .paragraph--type--heading h1 .slnt-heading__line:first-child { font-weight: 700; }
 
 /* ── Mission slice: same two columns, on the tagline's own gradient ── */
 .field--name-field-content-component:has(> .field__item > .hero-split) .slnt-front-intro-2col {

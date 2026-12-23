@@ -65,6 +65,7 @@
   background: radial-gradient(circle 73cqw at 225cqw 65%, #1d3660, #0a1428);
   clip-path: polygon(0 0, calc(200cqw + var(--hs-split-a)) 0, calc(200cqw + var(--hs-split-b)) 100%, 0 100%);
 }
+.hero-split__poster { display: contents; }
 .hero-split__feet { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
 /* ── Event boxes: the site's compact card, tinted, all text black, no top rule ── */
@@ -193,4 +194,52 @@
 @media (min-width: 800px) and (max-width: 1099px) {
   .hero-split { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
   .hero-split--wellbeing { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+}
+
+/* ══ 6. Culture, side by side: the diagonal runs from the hero's top edge to its bottom edge ══
+   When the boxes make the hero taller than the poster (most of all just above
+   800px), the split is re-drawn steeper, so the night still starts at the top
+   edge and ends at the bottom edge. The poster follows it: the feet turn by
+   the difference between the two angles, about the poster's centre (both lines
+   pass through it), and each line of words slides sideways by as much as the
+   line has moved at its height, staying level.
+
+   The poster wrapper fills the artwork's (stretched) column and is a size
+   container, so 100cqh is the hero's height. Two lengths cannot be divided
+   in calc(), so a ratio is taken as tan(atan2(a, b)).
+     --hs-h    the poster's height        --hs-run  how far the split travels across the poster
+     --hs-off  the poster's top, centred  --hs-r    poster height / hero height (1 = no change)
+   Browsers without the trigonometry keep section 1's drawing. */
+@supports (rotate: atan2(1px, 1px)) and (width: calc(1px * tan(45deg))) {
+  @media (min-width: 800px) {
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__art { aspect-ratio: auto; align-self: stretch; }
+    /* In place of the box's own ratio: the poster's height is still the least the artwork can be. */
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__art::before { content: ""; display: block; aspect-ratio: var(--hs-ratio); }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__night {
+      top: 0; height: 100%;
+      background: radial-gradient(circle 73cqw at 225cqw calc(50% + 27.5cqw), #1d3660, #0a1428);
+      clip-path: polygon(0 0, calc(200cqw + var(--hs-split-a) + (var(--hs-split-b) - var(--hs-split-a)) / 4) 0, calc(200cqw + var(--hs-split-b) - (var(--hs-split-b) - var(--hs-split-a)) / 4) 100%, 0 100%);
+    }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__poster {
+      display: block; position: absolute; inset: 0; container-type: size;
+      --hs-h: calc(100cqw / (var(--hs-ratio)));
+      --hs-run: calc((var(--hs-split-b) - var(--hs-split-a)) / 2);
+      --hs-off: calc(50cqh - var(--hs-h) / 2);
+      --hs-r: tan(atan2(var(--hs-h), 100cqh));
+      /* How far the split has moved at the height of the years, and of each caption line. */
+      --hs-shift-years: calc((.5 - tan(atan2(var(--hs-years-top) + var(--hs-years-size) / 2, var(--hs-h)))) * (1 - var(--hs-r)) * var(--hs-run));
+      --hs-shift-line1: calc((.5 - tan(atan2(var(--hs-line1-top) + var(--hs-cap-size) * .6, var(--hs-h)))) * (1 - var(--hs-r)) * var(--hs-run));
+      --hs-shift-line2: calc((.5 - tan(atan2(var(--hs-line2-top) + var(--hs-cap-size) * .6, var(--hs-h)))) * (1 - var(--hs-r)) * var(--hs-run));
+    }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__feet {
+      inset: auto; left: 0; top: var(--hs-off); width: 100%; height: var(--hs-h);
+      rotate: calc(atan2(var(--hs-run), var(--hs-h)) - atan2(var(--hs-run), 100cqh));
+    }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__from { top: calc(var(--hs-off) + var(--hs-years-top)); right: calc(var(--hs-from-right) - var(--hs-shift-years)); }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__arrow { top: calc(var(--hs-off) + var(--hs-years-top)); left: calc(var(--hs-arrow-left) + var(--hs-shift-years)); }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__to { top: calc(var(--hs-off) + var(--hs-years-top)); left: calc(var(--hs-to-left) + var(--hs-shift-years)); }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__line1 { top: calc(var(--hs-off) + var(--hs-line1-top)); right: calc(var(--hs-line1-right) - var(--hs-shift-line1)); }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__line2 { top: calc(var(--hs-off) + var(--hs-line2-top)); right: calc(var(--hs-line2-right) - var(--hs-shift-line2)); }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__capyear { top: calc(var(--hs-off) + var(--hs-capyear-top)); left: calc(var(--hs-capyear-left) + var(--hs-shift-line2)); }
+  }
 }

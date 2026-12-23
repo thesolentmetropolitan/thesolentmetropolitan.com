@@ -30,6 +30,10 @@
 <section{{ attributes.addClass('hero-split', hero.design != 'culture' ? 'hero-split--' ~ hero.design|clean_class) }} aria-labelledby="{{ caption_id }}">
   <div class="hero-split__art">
     <div class="hero-split__night" aria-hidden="true"></div>
+    {# The poster: the drawing and its words. A wrapper with no box of its
+       own, except in the culture design side by side, where it measures
+       the hero's height (css/hero-split.css, section 6). #}
+    <div class="hero-split__poster">
     <picture>
       <source media="(max-width: 599px)" srcset="{{ hero_art.mobile }}">
       <source media="(max-width: 799px)" srcset="{{ hero_art.tablet }}">
@@ -54,6 +58,7 @@
     {% else %}
       <h2 class="hero-split__say" id="{{ caption_id }}">{% for line in hero.caption %}<span>{{ line }}</span>{% if not loop.last %} {% endif %}{% endfor %}</h2>
     {% endif %}
+    </div>
   </div>
   <div class="hero-split__events">
     <div class="hero-split__head">
