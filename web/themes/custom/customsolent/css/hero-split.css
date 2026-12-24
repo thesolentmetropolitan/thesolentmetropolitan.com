@@ -206,8 +206,18 @@
   .hero-split__cards [class*="js-view-dom-id-"] { grid-template-columns: 1fr; }
   .hero-split .slnt-event-compact__row:not(.slnt-event-compact__organiser) { display: inline-flex; vertical-align: top; margin-right: 1.1rem; }
 }
-/* Every event in the culture hero is a culture event: its topic line is left for the event's own page. */
-.hero-split:not(.hero-split--wellbeing, .hero-split--everything) .slnt-topic-trail { display: none; }
+/* The culture hero's boxes carry a title, a date and a place, no more: the kind
+   of event, its series and its topic are on the event's own page and on the
+   listings. That leaves room for six, three across where the column is wide
+   enough for three (about 1100px of window), else two; the boxes start a
+   little nearer the artwork. */
+.hero-split:not(.hero-split--wellbeing, .hero-split--everything) :is(.slnt-topic-trail, .slnt-format-line, .slnt-series-line) { display: none; }
+/* With no topic line at its foot, a box needs no more room below its words than above them. */
+.hero-split:not(.hero-split--wellbeing, .hero-split--everything) .slnt-event-compact { padding-bottom: 0; }
+@media (min-width: 800px) {
+  .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__events { padding-left: 1.25rem; }
+  .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__cards [class*="js-view-dom-id-"] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr)); }
+}
 
 /* ══ 6. Culture, side by side: the diagonal runs from the hero's top edge to its bottom edge ══
    When the boxes make the hero taller than the poster (most of all just above
