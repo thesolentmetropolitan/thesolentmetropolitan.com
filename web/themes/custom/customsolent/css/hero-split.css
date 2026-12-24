@@ -251,16 +251,19 @@
       display: block; position: absolute; inset: 0; container-type: size;
       --hs-h: calc(100cqw / (var(--hs-ratio)));
       --hs-run: calc((var(--hs-split-b) - var(--hs-split-a)) / 2);
+      --hs-k: .5;   /* where the poster sits in the hero's height: .5 = centred, 0 = at the top (section 7) */
       --hs-off: calc(50cqh - var(--hs-h) / 2);
       --hs-r: tan(atan2(var(--hs-h), 100cqh));
       /* How far the split has moved at the height of the years, and of each caption line. */
-      --hs-shift-years: calc((.5 - tan(atan2(var(--hs-years-top) + var(--hs-years-size) / 2, var(--hs-h)))) * (1 - var(--hs-r)) * var(--hs-run));
-      --hs-shift-line1: calc((.5 - tan(atan2(var(--hs-line1-top) + var(--hs-cap-size) * .6, var(--hs-h)))) * (1 - var(--hs-r)) * var(--hs-run));
-      --hs-shift-line2: calc((.5 - tan(atan2(var(--hs-line2-top) + var(--hs-cap-size) * .6, var(--hs-h)))) * (1 - var(--hs-r)) * var(--hs-run));
+      --hs-shift-years: calc((var(--hs-k) - tan(atan2(var(--hs-years-top) + var(--hs-years-size) / 2, var(--hs-h)))) * (1 - var(--hs-r)) * var(--hs-run));
+      --hs-shift-line1: calc((var(--hs-k) - tan(atan2(var(--hs-line1-top) + var(--hs-cap-size) * .6, var(--hs-h)))) * (1 - var(--hs-r)) * var(--hs-run));
+      --hs-shift-line2: calc((var(--hs-k) - tan(atan2(var(--hs-line2-top) + var(--hs-cap-size) * .6, var(--hs-h)))) * (1 - var(--hs-r)) * var(--hs-run));
     }
     .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__feet {
       inset: auto; left: 0; top: var(--hs-off); width: 100%; height: var(--hs-h);
       rotate: calc(atan2(var(--hs-run), var(--hs-h)) - atan2(var(--hs-run), 100cqh));
+      /* The point both lines pass through: on the split, at the poster's centre or its top. */
+      transform-origin: calc(var(--hs-split-a) + var(--hs-run) / 2 + var(--hs-k) * var(--hs-run)) calc(var(--hs-k) * var(--hs-h));
     }
     .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__from { top: calc(var(--hs-off) + var(--hs-years-top)); right: calc(var(--hs-from-right) - var(--hs-shift-years)); }
     .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__arrow { top: calc(var(--hs-off) + var(--hs-years-top)); left: calc(var(--hs-arrow-left) + var(--hs-shift-years)); }
@@ -268,5 +271,30 @@
     .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__line1 { top: calc(var(--hs-off) + var(--hs-line1-top)); right: calc(var(--hs-line1-right) - var(--hs-shift-line1)); }
     .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__line2 { top: calc(var(--hs-off) + var(--hs-line2-top)); right: calc(var(--hs-line2-right) - var(--hs-shift-line2)); }
     .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__capyear { top: calc(var(--hs-off) + var(--hs-capyear-top)); left: calc(var(--hs-capyear-left) + var(--hs-shift-line2)); }
+  }
+}
+
+/* ══ 7. Culture, from 1100px: the years and the events' heading on one line ══
+   "2026 → 2027" leads into "Culture events coming up", so they are read
+   across. The poster sits at the top of the hero (not centred), the events
+   start at the top too, and the heading's middle is put level with the
+   years' middle: the years are 6.667cqw down a poster 9/20 of the hero wide
+   and 7.222cqw tall, which is 8.41% of the events' 11/20; percentage padding
+   is measured on that width. Wider windows give the poster height to spare,
+   and the words on the events side grow into it. */
+@supports (rotate: atan2(1px, 1px)) and (width: calc(1px * tan(45deg))) {
+  @media (min-width: 1100px) {
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__poster { --hs-k: 0; --hs-off: 0px; }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__night { background: radial-gradient(circle 73cqw at 225cqw 73.3cqw, #1d3660, #0a1428); }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__events {
+      --hs-hd: clamp(1.4rem, 2.15vw, 2.15rem);
+      align-self: start;
+      padding-top: calc(8.41% - var(--hs-hd) * .6);
+    }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__heading { font-size: var(--hs-hd); }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__head { margin-bottom: clamp(1rem, 1.6vw, 1.6rem); }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__link { font-size: clamp(.95rem, 1.3vw, 1.25rem); }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .slnt-event-compact__title { font-size: clamp(1rem, 1.3vw, 1.2rem); }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__all { margin-top: clamp(1.25rem, 1.8vw, 1.75rem); }
   }
 }
