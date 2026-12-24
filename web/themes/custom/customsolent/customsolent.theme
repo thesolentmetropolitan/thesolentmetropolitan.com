@@ -2107,6 +2107,14 @@ function customsolent_preprocess_paragraph__on_air(array &$variables): void {
  */
 function customsolent_preprocess_paragraph__hero_split(array &$variables): void {
   $hero = \Drupal::service('customsolent_helpers.front_page')->hero($variables['paragraph']);
+  // "@count" in a link's words is the number of coming events on the page
+  // it leads to: the figure that page's own section strip gives.
+  foreach (['link', 'link_below'] as $key) {
+    if ($hero[$key] && str_contains($hero[$key]['title'], '@count')) {
+      $count = _customsolent_events_listing_count($hero[$key]['url']);
+      $hero[$key]['title'] = trim(preg_replace('/\s+/', ' ', str_replace('@count', $count > 0 ? (string) $count : '', $hero[$key]['title'])));
+    }
+  }
   $variables['hero'] = $hero;
   $art = ['culture' => 'feet', 'wellbeing' => 'talk', 'everything' => 'everything'][$hero['design']] ?? 'feet';
   $base = \Drupal::service('file_url_generator')->generateString(\Drupal::service('extension.list.theme')->getPath('customsolent') . '/images/hero-split/' . $art);
@@ -2115,6 +2123,32 @@ function customsolent_preprocess_paragraph__hero_split(array &$variables): void 
   // knows to build it again when there is something to show.
   $variables['hero_cache'] = ['#cache' => $hero['cache']];
   $variables['#attached']['library'][] = 'customsolent/hero-split';
+}
+
+/**
+ * How many coming events the events listing at an address holds: a section
+ * or topic page's ("/culture/events"), or the whole site's
+ * ("/explore/events"). The same count as the section strip's Events item
+ * (_customsolent_topic_scope_stats()). 0 when the address is not one.
+ */
+function _customsolent_events_listing_count(string $url): int {
+  $path = rtrim((string) parse_url($url, PHP_URL_PATH), '/');
+  $base = rtrim(base_path(), '/');
+  if ($base !== '' && str_starts_with($path, $base . '/')) {
+    $path = substr($path, strlen($base));
+  }
+  if (!str_ends_with($path, '/events')) {
+    return 0;
+  }
+  if ($path === '/explore/events') {
+    $scope = _customsolent_topic_context_all()['scope_ids'] ?? [];
+  }
+  else {
+    $internal = \Drupal::service('path_alias.manager')->getPathByAlias(substr($path, 0, -strlen('/events')));
+    $node = preg_match('#^/node/(\d+)$#', $internal, $m) ? \Drupal::entityTypeManager()->getStorage('node')->load($m[1]) : NULL;
+    $scope = $node ? (_customsolent_node_topic_context($node)['scope_ids'] ?? []) : [];
+  }
+  return $scope ? (int) _customsolent_topic_scope_stats($scope)['events'] : 0;
 }
 
 /**

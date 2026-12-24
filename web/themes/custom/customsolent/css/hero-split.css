@@ -211,12 +211,16 @@
    listings. That leaves room for six, three across where the column is wide
    enough for three (about 1100px of window), else two; the boxes start a
    little nearer the artwork. */
-.hero-split:not(.hero-split--wellbeing, .hero-split--everything) :is(.slnt-topic-trail, .slnt-format-line, .slnt-series-line) { display: none; }
+.hero-split:not(.hero-split--wellbeing, .hero-split--everything) :is(.slnt-topic-trail, .slnt-format-line, .slnt-series-line, .slnt-event-compact__where-area) { display: none; }
 /* With no topic line at its foot, a box needs no more room below its words than above them. */
 .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .slnt-event-compact { padding-bottom: 0; }
 @media (min-width: 800px) {
   .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__events { padding-left: 1.25rem; }
-  .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__cards [class*="js-view-dom-id-"] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr)); }
+  .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__cards [class*="js-view-dom-id-"] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.5rem), 1fr)); }
+}
+/* With boxes this short the artwork can have more of the width. */
+@media (min-width: 1100px) {
+  .hero-split:not(.hero-split--wellbeing, .hero-split--everything) { grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); }
 }
 
 /* ══ 6. Culture, side by side: the diagonal runs from the hero's top edge to its bottom edge ══

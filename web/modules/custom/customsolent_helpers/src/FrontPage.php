@@ -8,6 +8,7 @@ use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Cache\Cache;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\Security\TrustedCallbackInterface;
 use Drupal\Core\Url;
 use Drupal\paragraphs\ParagraphInterface;
 use Drupal\views\Plugin\views\query\Sql;
@@ -31,7 +32,31 @@ use Drupal\views\Views;
  * Everything about what these components show lives in this class; the
  * theme prints it.
  */
-final class FrontPage {
+final class FrontPage implements TrustedCallbackInterface {
+
+  /**
+   * Hero designs whose event boxes are an at-a-glance list: dates without
+   * the day of the week ("17 Oct - 31 Jan", "Next: 24 Dec, 12 - 2:30pm").
+   * The boxes are the site's compact cards, whose own cached copies are
+   * left as they are; the days are taken out of the hero's copy.
+   */
+  const BRIEF_DESIGNS = ['culture'];
+
+  /**
+   * {@inheritdoc}
+   */
+  public static function trustedCallbacks() {
+    return ['briefDates'];
+  }
+
+  /**
+   * Post-render callback: a day's short name before a day of the month
+   * ("Thu 24 Dec") goes; "Every Thursday" and the like are not touched.
+   */
+  public static function briefDates($markup, array $element) {
+    return \Drupal\Core\Render\Markup::create(preg_replace('/\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) (?=\d{1,2} [A-Z][a-z]{2}\b)/', '', (string) $markup));
+  }
+
 
   /**
    * The events displays made for a hero, and the rule each one follows.
@@ -173,6 +198,9 @@ final class FrontPage {
         $hero['cache']['tags'] = Cache::mergeTags($hero['cache']['tags'], $view->getCacheTags(), ['node_list:event']);
         if ($count && $count >= $rule['min']) {
           $hero['events'] = $view->render();
+          if ($hero['events'] && in_array($hero['design'], self::BRIEF_DESIGNS, TRUE)) {
+            $hero['events']['#post_render'][] = [static::class, 'briefDates'];
+          }
         }
       }
       if ($count < $rule['min']) {
