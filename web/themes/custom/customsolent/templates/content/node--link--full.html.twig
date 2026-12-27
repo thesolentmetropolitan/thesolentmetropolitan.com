@@ -85,6 +85,10 @@
     </div>
   {% endif %}
 
+  {# The organisation(s) that count this link among what they include. #}
+  {% include '@customsolent/components/part-of-block.html.twig' with { parent_organisations: parent_organisations|default([]) } only %}
+  {{ organisation_links_cache }}
+
   {# Collaborations this link is part of (reverse lookup). #}
   {% include '@customsolent/components/collaborations-block.html.twig' with {
     collaboration_items: collaboration_items,

@@ -1,0 +1,22 @@
+{#
+/**
+ * @file
+ * "Part of": the organisation(s) that list this page among what they
+ * include (reverse lookup on their field_subsidiary_organisations), as
+ * directory cards. On an organisation, an event (a programme a charity
+ * makes for a station) and a link.
+ *
+ * Variables:
+ *   - parent_organisations: render arrays (compact cards)
+ */
+#}
+{% if parent_organisations is not empty %}
+  <section class="slnt-series-items slnt-org-full__parents" aria-labelledby="org-parents-heading">
+    <h2 id="org-parents-heading" class="slnt-series-items__heading">{{ 'Part of'|t }}</h2>
+    <div class="slnt-series-items__grid slnt-series-items__grid--links">
+      {% for item in parent_organisations %}
+        <div class="slnt-series-items__cell">{{ item }}</div>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}

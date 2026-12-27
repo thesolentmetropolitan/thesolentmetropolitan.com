@@ -325,11 +325,28 @@
             map.setView([50.85, -1.25], 10);
           }
         }
-        else if (group.getLayers().length) {
-          map.fitBounds(group.getBounds().pad(0.05));
-        }
         else {
-          map.setView([50.85, -1.25], 10);
+          // Every peg and, on a listing, the middle of each area that has
+          // items of its own (an area has no peg). Never closer than a
+          // town: a listing with one peg opened on the roof of its
+          // building (Rob, 27 Dec 2026).
+          var all = L.latLngBounds([]);
+          if (group.getLayers().length) {
+            all.extend(group.getBounds());
+          }
+          if (listing) {
+            data.forEach(function (p) {
+              if ((p.items || []).length && p.lat !== null && p.lon !== null) {
+                all.extend([p.lat, p.lon]);
+              }
+            });
+          }
+          if (all.isValid()) {
+            map.fitBounds(all.pad(0.05), { maxZoom: 13 });
+          }
+          else {
+            map.setView([50.85, -1.25], 10);
+          }
         }
       });
     }

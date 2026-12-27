@@ -70,15 +70,16 @@
 
   {# Related topics, each as its full chain (the primary is the kicker). #}
   {% include '@customsolent/components/topics-list.html.twig' with { related_topic_chains: related_topic_chains|default([]) } only %}
-  {# Below the topics, the way to all articles. #}
-  {% if listing_url %}
-    {% include '@customsolent/components/more-links.html.twig' with { links: [{ label: 'View all articles'|t, url: listing_url }] } only %}
-  {% endif %}
 
   {# Collaborations this article is part of (reverse lookup). #}
   {% include '@customsolent/components/collaborations-block.html.twig' with {
     collaboration_items: collaboration_items,
     collaborations_cache: collaborations_cache,
   } only %}
+
+  {# The way to all articles, after everything about this one. #}
+  {% if listing_url %}
+    {% include '@customsolent/components/more-links.html.twig' with { links: [{ label: 'View all articles'|t, url: listing_url }] } only %}
+  {% endif %}
 
 </article>

@@ -356,13 +356,8 @@ function customsolent_preprocess_node(array &$variables): void {
       $variables['organiser_events_cache']['#cache']['tags'] = \Drupal\Core\Cache\Cache::mergeTags($variables['organiser_events_cache']['#cache']['tags'], $info['broadcaster']->getCacheTags());
     }
 
-    // Part of a larger organisation (reverse lookup: the parent lists its
-    // subsidiaries), and the organisations that are part of this one. Both
-    // as the directory cards used for organisations everywhere else.
-    $variables['parent_organisations'] = [];
-    foreach ($relations->parentOrganisationsOf($node) as $parent) {
-      $variables['parent_organisations'][] = $view_builder->view($parent, 'compact');
-    }
+    // The organisations and content that are part of this one, as the
+    // directory cards used for organisations everywhere else.
     $variables['subsidiary_organisations'] = [];
     if ($node->hasField('field_subsidiary_organisations')) {
       foreach ($node->get('field_subsidiary_organisations')->referencedEntities() as $child) {
@@ -371,10 +366,23 @@ function customsolent_preprocess_node(array &$variables): void {
         }
       }
     }
-    $variables['organisation_links_cache'] = ['#cache' => ['tags' => $relations->parentOrganisationsCacheTags()]];
     // "See also": the events (and anything else carrying the Related
     // field) that have related themselves to this organisation.
     _customsolent_preprocess_related_content($node, $variables);
+  }
+
+  // "Part of": the organisations that list this page among what they
+  // include (reverse lookup). The field takes events and links as well as
+  // organisations, so all three say it: Saints Foundation's exercise
+  // programme on Voice FM is part of Saints Foundation.
+  if (in_array($node->bundle(), ['organisation', 'event', 'link'], TRUE) && ($variables['view_mode'] ?? '') === 'full') {
+    /** @var \Drupal\customsolent_helpers\ContentRelations $relations */
+    $relations = \Drupal::service('customsolent_helpers.content_relations');
+    $variables['parent_organisations'] = [];
+    foreach ($relations->parentOrganisationsOf($node) as $parent) {
+      $variables['parent_organisations'][] = \Drupal::entityTypeManager()->getViewBuilder('node')->view($parent, 'compact');
+    }
+    $variables['organisation_links_cache'] = ['#cache' => ['tags' => $relations->parentOrganisationsCacheTags()]];
   }
 
   // Event page: the organiser's other upcoming events at the foot — the
@@ -4285,6 +4293,8 @@ function customsolent_theme($existing, $type, $theme, $path): array {
       'variables' => [
         'tree' => [],
         'places_json' => '',
+        'area_names' => [],
+        'area_more' => FALSE,
                 'count_items' => '',
         'count_places' => '',
         'base_url' => '',
@@ -4385,8 +4395,15 @@ function _customsolent_listing_map(string $view_name, string $display_id, string
       'items' => $items_at[$tid] ?? [],
     ];
   }
+  // Items pinned to a whole area (Gosport, Hampshire) have no peg: the map
+  // says so, or they seem to be missing from it.
+  $for_areas = array_filter(array_keys($items_at), static fn(int $tid): bool => $places[$tid]['area'] || $places[$tid]['lat'] === NULL || $places[$tid]['lon'] === NULL);
+  $area_names = array_map(static fn(int $tid): string => (string) $places[$tid]['name'], array_values($for_areas));
+  sort($area_names);
   return [
     '#theme' => 'slnt_listing_map',
+    '#area_names' => count($area_names) > 3 ? array_slice($area_names, 0, 2) : $area_names,
+    '#area_more' => count($area_names) > 3,
     '#tree' => $build(0),
     '#places_json' => json_encode($data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
         '#count_items' => \Drupal::translation()->formatPlural($count_items, '1 item', '@count items'),

@@ -14,6 +14,8 @@
  *     an item, and the places above them
  *   - places_json: those places for the script, each with its items
   *   - count_items, count_places: "20 items", "11 places"
+ *   - area_names, area_more: the areas with items of their own, which
+ *     have no peg, and whether there are more than are named
  *   - base_url: /explore/locations (a place's own page)
  *   - empty: TRUE when nothing in the listing has a place
  */
@@ -41,6 +43,9 @@
     <div class="slnt-place-panel slnt-place-panel--none">
       <h2 class="slnt-place-panel__name">{{ 'Choose a place'|t }}</h2>
             <p class="slnt-place-panel__empty">{{ '@items at @places. Pick a venue on the map or a place in the list to see what is there.'|t({'@items': count_items, '@places': count_places}) }}</p>
+      {% if area_names is not empty %}
+        <p class="slnt-place-panel__empty">{{ 'What covers a whole area has no pin (@areas): pick the area in the list.'|t({'@areas': area_names|join(', ') ~ (area_more ? ' ' ~ 'and others'|t : '')}) }}</p>
+      {% endif %}
     </div>
   </aside>
   <nav class="slnt-location-map__places" aria-label="{{ 'Places'|t }}">

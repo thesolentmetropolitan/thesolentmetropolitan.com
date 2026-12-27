@@ -162,9 +162,8 @@
     </section>
   {% endif %}
 
-  {# The topics, then the way to all series below them. #}
+  {# The topics. #}
   {% include '@customsolent/components/topics-list.html.twig' with { related_topic_chains: related_topic_chains|default([]) } only %}
-  {% include '@customsolent/components/more-links.html.twig' with { links: [{ label: 'View all series'|t, url: type_home_url }] } only %}
 
   {{ series_cache }}
 
@@ -174,6 +173,9 @@
     collaboration_items: collaboration_items,
     collaborations_cache: collaborations_cache,
   } only %}
+
+  {# The way to all series, after everything about this one. #}
+  {% include '@customsolent/components/more-links.html.twig' with { links: [{ label: 'View all series'|t, url: type_home_url }] } only %}
 
   {# Rendered by hand above; suppress the defaults. #}
   {{ content|without('field_standfirst', 'field_series_start', 'field_series_end',

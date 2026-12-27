@@ -307,6 +307,12 @@
   {{ content|without('field_when', 'field_where', 'field_standfirst', 'field_urls', 'field_image',
      'field_primary_topic', 'field_related_topics', 'field_related_content', 'field_organisers', 'field_arrival', 'links') }}
 
+  {# The organisation(s) that count this among what they include: the
+     charity behind a radio programme, say, where the page otherwise names
+     only the station. #}
+  {% include '@customsolent/components/part-of-block.html.twig' with { parent_organisations: parent_organisations|default([]) } only %}
+  {{ organisation_links_cache }}
+
   {# Series that have ended which this event was part of (the Halloween
      week of a weekly night, last year's Black History Month): at the foot,
      away from the date, so what is over is not read as what is on. Series
@@ -323,15 +329,8 @@
   {% endif %}
 
   {# Every topic, primary first, each as its full chain: why the item
-     appears where it does; then, below them (a more general way on than
-     the topics, which are this event's), the listing: the guide for a
-     programme, all events otherwise. #}
+     appears where it does. #}
   {% include '@customsolent/components/topics-list.html.twig' with { related_topic_chains: related_topic_chains|default([]) } only %}
-  {% if is_programme %}
-    {% if guide_url %}{% include '@customsolent/components/more-links.html.twig' with { links: [{ label: 'Local radio guide'|t, url: guide_url }] } only %}{% endif %}
-  {% elseif events_url %}
-    {% include '@customsolent/components/more-links.html.twig' with { links: [{ label: 'View all events'|t, url: events_url }] } only %}
-  {% endif %}
 
   {# What this event is related to, both ways (the Related field). #}
   {% include '@customsolent/components/see-also-block.html.twig' with {
@@ -346,7 +345,7 @@
   } only %}
 
   {# The organiser's other upcoming events (the organisation page's
-     "Coming up" list minus this event), as compact cards. Last on the page.
+     "Coming up" list minus this event), as compact cards.
      organiser_events_cache is printed in every branch: the list changes
      when events are saved and when a day passes. #}
   {% if organiser_other_events is not empty %}
@@ -360,5 +359,14 @@
     </section>
   {% endif %}
   {{ organiser_events_cache }}
+
+  {# The way on, last of all: the guide for a programme, all events
+     otherwise. It leads away from this event, so it comes after everything
+     that is about it (Rob, 27 Dec 2026). #}
+  {% if is_programme %}
+    {% if guide_url %}{% include '@customsolent/components/more-links.html.twig' with { links: [{ label: 'Local radio guide'|t, url: guide_url }] } only %}{% endif %}
+  {% elseif events_url %}
+    {% include '@customsolent/components/more-links.html.twig' with { links: [{ label: 'View all events'|t, url: events_url }] } only %}
+  {% endif %}
 
 </article>
