@@ -46,3 +46,9 @@ services:
   customsolent_helpers.front_page:
     class: Drupal\customsolent_helpers\FrontPage
     arguments: ['@entity_type.manager', '@datetime.time', '@config.factory']
+  # Choosing content in a reference field: each suggestion says what kind
+  # of content it is, with its next date, place and node number.
+  customsolent_helpers.autocomplete_matcher:
+    class: Drupal\customsolent_helpers\ContentAutocompleteMatcher
+    decorates: entity.autocomplete_matcher
+    arguments: ['@customsolent_helpers.autocomplete_matcher.inner', '@entity_type.manager']
