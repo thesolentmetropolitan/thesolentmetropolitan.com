@@ -48,20 +48,20 @@ final class RegularDates {
    *   '' when nothing follows the dates shown.
    */
   public function tail(string $freq, string $phrase, bool $unlimited, int $more, ?int $last, \DateTimeZone $tz): string {
+    // The rule in its own words, so "Every 2 months" stays every two
+    // months. "Monthly on the second Sunday" is already said on the line
+    // above: "monthly" is enough.
+    $again = $freq === 'MONTHLY' && !str_contains($phrase, (string) $this->t('months')) ? (string) $this->t('monthly') : mb_strtolower(mb_substr($phrase, 0, 1)) . mb_substr($phrase, 1);
+    if ($again === '') {
+      return '';
+    }
     if ($unlimited) {
-      // "Monthly on the second Sunday" is already said on the line above:
-      // "and monthly after" is enough.
-      $again = $freq === 'MONTHLY' && !str_contains($phrase, (string) $this->t('months')) ? (string) $this->t('monthly') : mb_strtolower(mb_substr($phrase, 0, 1)) . mb_substr($phrase, 1);
-      return $again === '' ? '' : (string) $this->t('and @again after', ['@again' => $again]);
+      return (string) $this->t('and @again after', ['@again' => $again]);
     }
     if ($more < 1 || $last === NULL) {
       return '';
     }
-    $words = ['DAILY' => $this->t('daily'), 'WEEKLY' => $this->t('weekly'), 'MONTHLY' => $this->t('monthly'), 'YEARLY' => $this->t('yearly')];
-    $until = (new \DateTimeImmutable('@' . $last))->setTimezone($tz)->format('F Y');
-    return isset($words[$freq])
-      ? (string) $this->t('then @often until @month', ['@often' => $words[$freq], '@month' => $until])
-      : (string) $this->t('then until @month', ['@month' => $until]);
+    return (string) $this->t('then @again until @month', ['@again' => $again, '@month' => (new \DateTimeImmutable('@' . $last))->setTimezone($tz)->format('F Y')]);
   }
 
   /**
