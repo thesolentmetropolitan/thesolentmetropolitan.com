@@ -23,11 +23,84 @@
         var bar = root.querySelector('.epg__scrollbar');
         var barInner = root.querySelector('.epg__scrollbar-inner');
         var nowButton = root.querySelector('.epg__scroll--now');
+        var stickyBar = root.querySelector('.epg__bar');
+        var headCopy = root.querySelector('.epg__head');
+
+        // The bar over the grid stays at the top of the window (CSS). Under
+        // it, once the grid's own head has scrolled away, hangs a copy of
+        // that head: the hours (with the peg of the line for now) in the
+        // timeline, the station names in the columns. A copy, as the real
+        // head can only stick to the box that scrolls sideways. It is for
+        // the eye and the pointer: hidden from assistive technology and
+        // left out of the tab order, since the real one is still there.
+        function fillHead() {
+          if (!headCopy || !grid) {
+            return;
+          }
+          headCopy.textContent = '';
+          var view = root.getAttribute('data-view');
+          if (view === 'list') {
+            return;
+          }
+          var copy = grid.cloneNode(false);
+          if (view === 'timeline') {
+            copy.appendChild(grid.querySelector('.epg__hours').cloneNode(true));
+            if (nowLine) {
+              copy.appendChild(nowLine.cloneNode(true));
+            }
+          }
+          else {
+            copy.appendChild(grid.querySelector('.epg__corner').cloneNode(true));
+            grid.querySelectorAll('.epg__station-name').forEach(function (name) {
+              var n = name.cloneNode(true);
+              n.removeAttribute('id');
+              copy.appendChild(n);
+            });
+          }
+          copy.querySelectorAll('a').forEach(function (a) {
+            a.setAttribute('tabindex', '-1');
+          });
+          headCopy.appendChild(copy);
+        }
+        function placeHead() {
+          if (!headCopy || !grid || !stickyBar || !scroller) {
+            return;
+          }
+          // An editor's fixed toolbar pads the body by its height. (Drupal's
+          // own displace offset also counts Gin's second toolbar, which
+          // scrolls away, and left a gap.)
+          root.style.setProperty('--epg-top', window.getComputedStyle(document.body).paddingTop);
+          var view = root.getAttribute('data-view');
+          var under = stickyBar.getBoundingClientRect().bottom;
+          var box = grid.getBoundingClientRect();
+          headCopy.hidden = view === 'list' || box.top >= under || box.bottom < under + 80;
+          if (!headCopy.hidden) {
+            headCopy.scrollLeft = scroller.scrollLeft;
+            var line = headCopy.querySelector('.epg__now');
+            if (line && nowLine) {
+              line.hidden = nowLine.hidden;
+            }
+          }
+        }
+        // How much of the top of the window the bar and the copy cover, so
+        // that what is scrolled to is not put beneath them.
+        function covered() {
+          if (!stickyBar) {
+            return 0;
+          }
+          var top = parseFloat(window.getComputedStyle(stickyBar).top) || 0;
+          return top + stickyBar.offsetHeight + (root.getAttribute('data-view') === 'vertical' ? 60 : 30);
+        }
+        window.addEventListener('scroll', placeHead, { passive: true });
 
         // The days either side of the one shown, from the day links: a
         // chevron at the edge of the day names the next one and leads there.
         var days = Array.prototype.slice.call(root.querySelectorAll('.epg__day'));
         var dayIndex = days.findIndex(function (d) { return d.hasAttribute('aria-current'); });
+        // On a phone the days are one line, swiped: the one shown in view.
+        if (dayIndex > 0) {
+          days[dayIndex].parentNode.scrollLeft = days[dayIndex].offsetLeft - days[0].offsetLeft - 40;
+        }
         function dayBeyond(dir) {
           return dayIndex < 0 ? null : (days[dayIndex + dir] || null);
         }
@@ -67,7 +140,7 @@
           if (!nowLine.hidden) {
             var view = root.getAttribute('data-view');
             if (view === 'timeline') {
-              var side = root.querySelector('.epg__corner');
+              var side = grid.querySelector('.epg__corner');
               var x = nowLine.offsetLeft;
               var from = scroller.scrollLeft + (side ? side.offsetWidth : 0);
               var to = scroller.scrollLeft + scroller.clientWidth;
@@ -75,7 +148,7 @@
             }
             else if (view === 'vertical') {
               var y = grid.getBoundingClientRect().top + nowLine.offsetTop;
-              dir = y < 80 ? 'up' : (y > window.innerHeight ? 'down' : '');
+              dir = y < covered() ? 'up' : (y > window.innerHeight ? 'down' : '');
             }
           }
           nowButton.hidden = !dir;
@@ -109,7 +182,7 @@
             });
             return;
           }
-          var side = root.querySelector('.epg__corner');
+          var side = grid.querySelector('.epg__corner');
           var viewFrom = scroller.scrollLeft + (side ? side.offsetWidth : 0);
           var viewTo = scroller.scrollLeft + scroller.clientWidth;
           gaps.forEach(function (g) {
@@ -138,6 +211,7 @@
           }
           placeNowButton();
           placeGaps();
+          placeHead();
           var more = scroller.scrollWidth - scroller.clientWidth;
           frame.classList.toggle('can-scroll-left', scroller.scrollLeft > 2);
           frame.classList.toggle('can-scroll-right', scroller.scrollLeft < more - 2);
@@ -214,6 +288,7 @@
               window.history.replaceState(null, '', a.getAttribute('href'));
             }
             keepView(view);
+            fillHead();
             update(true);
             measure();
           });
@@ -237,9 +312,9 @@
           }
           var minutes = Math.floor((now - windowStart) / 60);
           root.style.setProperty('--now', String(minutes));
-          var head = root.querySelector('.epg__corner');
+          var head = grid.querySelector('.epg__corner');
           if (head && view === 'vertical') {
-            var name = root.querySelector('.epg__station-name');
+            var name = grid.querySelector('.epg__station-name');
             root.style.setProperty('--head', (name ? name.offsetHeight : head.offsetHeight) + 'px');
           }
           nowLine.hidden = false;
@@ -248,15 +323,15 @@
               // The line a third of the way across the part of the grid
               // past the station names (which stay put on the left): on a
               // phone a third of the whole width fell under the names.
-              var corner = root.querySelector('.epg__corner');
+              var corner = grid.querySelector('.epg__corner');
               var sideWidth = corner ? corner.offsetWidth : 0;
               var left = nowLine.offsetLeft - sideWidth - (scroller.clientWidth - sideWidth) / 3;
               scroller.scrollLeft = Math.max(0, left);
             }
             else if (view === 'vertical') {
-              var top = nowLine.offsetTop - 160;
+              var top = nowLine.offsetTop - covered() - 40;
               if (top > 0) {
-                window.scrollTo({ top: root.getBoundingClientRect().top + window.scrollY + top, behavior: 'auto' });
+                window.scrollTo({ top: grid.getBoundingClientRect().top + window.scrollY + top, behavior: 'auto' });
               }
             }
           }
@@ -384,7 +459,7 @@
           }
           // Past what stays put on the left: the station names in the
           // timeline, the ruler in the columns.
-          var side = root.querySelector(view === 'timeline' ? '.epg__corner' : '.epg__hours');
+          var side = grid.querySelector(view === 'timeline' ? '.epg__corner' : '.epg__hours');
           // A station's row in the timeline keeps its sideways scroll (at
           // now); its column in the columns view keeps its scroll down.
           if (scroller && view !== 'list' && !(targetIsStation && view === 'timeline')) {
@@ -393,7 +468,7 @@
           if (targetIsStation && view === 'vertical') {
             return;
           }
-          var top = el.getBoundingClientRect().top + window.scrollY - 160;
+          var top = el.getBoundingClientRect().top + window.scrollY - covered() - 40;
           window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
         }
         document.addEventListener('click', function (e) {
@@ -409,6 +484,7 @@
         });
 
         var fromBeyond = window.location.hash === '#late';
+        fillHead();
         update(!fromBeyond && (!target || targetIsStation));
         if (fromBeyond && scroller) {
           scroller.scrollLeft = scroller.scrollWidth;

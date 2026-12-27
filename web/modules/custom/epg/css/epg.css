@@ -22,6 +22,67 @@
   box-sizing: border-box;
 }
 
+/* The page's main region hides its overflow on a desktop, which makes it
+   the box a sticky element sticks to, so nothing sticks. On the guide's
+   page it clips instead (the same look), and stays a formatting context
+   of its own as hidden made it. */
+main:has(.epg) {
+  overflow: clip;
+  display: flow-root;
+}
+
+/* The bar over the grid (the days, the views, the day's name, the
+   chevrons) stays at the top of the window while the guide is on screen
+   (Rob, 27 Dec 2026), below an editor's toolbar when
+   there is one (--epg-top, from the script). */
+.epg__bar {
+  position: sticky;
+  top: var(--epg-top, 0px);
+  z-index: 8;
+  background: #fff;
+}
+
+/* The copy of the grid's head, hung under the bar so that showing it
+   moves nothing. The script fills it, scrolls it sideways in step with
+   the grid and shows it once the real head has gone under the bar. */
+.epg__head {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  background: #fff;
+  border-bottom: 1px solid var(--warm-grey, #e9e5df);
+  box-shadow: 0 4px 8px -4px rgba(0, 0, 0, 0.25);
+}
+
+.epg__head[hidden],
+.epg[data-view="list"] .epg__head {
+  display: none;
+}
+
+.epg[data-view="vertical"] .epg__head .epg__grid {
+  grid-template-rows: auto;
+}
+
+.epg[data-view="vertical"] .epg__head .epg__corner {
+  grid-column: 1;
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: #fff;
+}
+
+.epg[data-view="vertical"] .epg__head .epg__station-name {
+  border-bottom: 0;
+  border-left: 1px solid var(--warm-grey, #e9e5df);
+}
+
+/* The name is what the copy is for. */
+.epg__head .epg__frequency {
+  display: none;
+}
+
 /* The timeline and the columns run from edge to edge of the window, as
    the hero banner does (Rob, 30 Nov 2026: the day is a continuum, and the
    shaded edge on the right says there is more; a television guide fills
@@ -41,7 +102,9 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.75rem 1.5rem;
-  margin: 1rem 0 0.75rem;
+  margin: 0;
+  padding-top: 1rem;
+  padding-bottom: 0.75rem;
 }
 
 .epg__days,
@@ -103,7 +166,8 @@
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
-  margin: 0 0 0.5rem;
+  margin: 0;
+  padding-bottom: 0.5rem;
 }
 
 .epg__scroll-middle {
@@ -619,7 +683,12 @@
    focusing it pops the whole cell out over its neighbours, as in the
    columns, so its cut words can be read. The cell, not the link: the
    cell holds On now and the live link too, and they pop out with the
-   words (Rob, 30 Nov 2026: hovered, a live short programme lost them). */
+   words (Rob, 30 Nov 2026: hovered, a live short programme lost them).
+   The cell is laid over its block at rest as well as popped out, so it
+   never has a say in the row's height: when it did, a programme on now
+   (its live link wrapped in the narrow cell) made its row taller at rest
+   than popped out, the row shrank from under the pointer, the cell
+   closed, the row grew, and the two flickered (Rob, 27 Dec 2026). */
 .epg[data-view="timeline"] .epg__programme--short {
   position: relative;
 }
@@ -631,25 +700,36 @@
 }
 
 .epg[data-view="timeline"] .epg__programme--short .epg__cell {
-  /* The short cell's words are not sticky (nothing to keep in view in a
-     cell this narrow), so the popped-out cell anchors to its block. */
-  position: static;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.epg[data-view="timeline"] .epg__programme--short .epg__now-bar {
+  flex-wrap: nowrap;
 }
 
 .epg[data-view="timeline"] .epg__programme--short:hover .epg__cell,
 .epg[data-view="timeline"] .epg__programme--short:focus-within .epg__cell {
   /* Over the block it belongs to: anchored at the block's own top left
-     corner, at least as wide as the block, growing rightwards over the
-     neighbours. */
-  position: absolute;
-  top: 0;
-  left: 0;
+     corner, at least as large as the block, growing rightwards and down
+     over the neighbours. */
   width: max-content;
   min-width: 100%;
+  min-height: 100%;
   max-width: 18rem;
   background: var(--solent-blue-pale, #e8eef3);
   border-radius: 0.35rem;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+/* The last station's grows upwards: below it is the edge of the box that
+   scrolls, which would cut it off. */
+.epg[data-view="timeline"] .epg__station:last-of-type .epg__programme--short:hover .epg__cell,
+.epg[data-view="timeline"] .epg__station:last-of-type .epg__programme--short:focus-within .epg__cell {
+  top: auto;
+  bottom: 0;
 }
 
 .epg[data-view="timeline"] .epg__programme--short:hover .epg__title,
@@ -1122,6 +1202,37 @@
     --epg-track-x: 1.8rem;
     --epg-side: 7.5rem;
     --epg-col: 11rem;
+    --epg-views-row: 3rem;
+  }
+
+  /* The view switch on a row of its own, first, and as tall as the bar is
+     let slide off the top of the window; the days on one line, swiped. */
+  .epg__bar {
+    top: calc(var(--epg-top, 0px) - var(--epg-views-row));
+  }
+
+  .epg__controls {
+    flex-flow: column;
+    gap: 0;
+    padding-top: 0;
+    padding-bottom: 0.4rem;
+  }
+
+  .epg__views {
+    order: -1;
+    box-sizing: border-box;
+    height: var(--epg-views-row);
+    align-items: center;
+  }
+
+  .epg__days {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .epg__day {
+    flex: none;
   }
 
   /* The station column is narrow on a phone: half the left margin and a
