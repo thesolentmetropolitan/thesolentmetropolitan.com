@@ -1551,6 +1551,13 @@ function customsolent_helpers_recurrence_phrase($rule, int $first_start, \DateTi
       return (string) t('Every @n weeks on @day', ['@n' => $interval, '@day' => $day_list]);
 
     case 'MONTHLY':
+      // "Monthly on the second Sunday", "Monthly on the last Saturday":
+      // which one, when the rule names a weekday by its place in the month.
+      $places = ['1' => t('first'), '2' => t('second'), '3' => t('third'), '4' => t('fourth'), '5' => t('fifth'), '-1' => t('last')];
+      $named = customsolent_helpers_recurrence_day_names([(string) ($params['day'] ?? '')]);
+      if ($interval <= 1 && $named && isset($places[(string) ($params['which'] ?? '')])) {
+        return (string) t('Monthly on the @place @day', ['@place' => $places[(string) $params['which']], '@day' => reset($named)]);
+      }
       return $interval > 1 ? (string) t('Every @n months', ['@n' => $interval]) : (string) t('Monthly');
 
     case 'YEARLY':
