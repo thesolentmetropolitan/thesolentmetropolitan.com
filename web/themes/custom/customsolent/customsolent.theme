@@ -1002,6 +1002,9 @@ function _customsolent_preprocess_event_shared_extras($node, array &$variables):
   $season_to = $node->hasField('field_season_to') ? (int) $node->get('field_season_to')->value : 0;
   $nid = (int) $node->id();
   $advisories = [];
+  // Before the dates it does not run on are taken out: the page's list of
+  // every coming date says of each whether it is on (RegularDates).
+  $every_instance = $instances;
   $instances = array_values(array_filter($instances, static function (array $i) use ($nid, $fmt, $season_from, $season_to, &$advisories): bool {
     if (!customsolent_helpers_in_season((int) $fmt($i['start'], 'n'), $season_from ?: NULL, $season_to ?: NULL)) {
       return FALSE;
@@ -1060,10 +1063,12 @@ function _customsolent_preprocess_event_shared_extras($node, array &$variables):
   $variables['event_recurrence_text'] = '';
   $variables['event_recurrence_times'] = '';
   $variables['event_when_cache']['#cache']['tags'] = $variables['event_when_cache']['#cache']['tags'] ?? [];
+  $rules = [];
   foreach ($first_by_rule as $rid => $first) {
     $text = '';
     if ($has_recur && ($rule = \Drupal\smart_date_recur\Entity\SmartDateRule::load($rid))) {
       $text = _customsolent_recurrence_phrase($rule, $first['start'], $tz);
+      $rules[$rid] = ['rule' => $rule, 'phrase' => $text];
       $variables['event_when_cache']['#cache']['tags'] = array_merge($variables['event_when_cache']['#cache']['tags'], $rule->getCacheTags());
     }
     $times = $times_of($first);
@@ -1130,6 +1135,51 @@ function _customsolent_preprocess_event_shared_extras($node, array &$variables):
       }
       if ($listed === 6) {
         break;
+      }
+    }
+  }
+  // On the page, three dates after "Next:" must not read as all there
+  // is (Rob, 27 Dec 2026): words after them say it carries on, and a rule
+  // with an end gets every coming date in a list that opens on request.
+  // Then only the "not on" dates up to the last date shown stay by
+  // "Next:"; the later ones are in the list, in their place. Not for a
+  // programme (its rule ends with the schedule read so far) nor an event
+  // with sub-events (its rota is its list).
+  $variables['event_next_tail'] = '';
+  $variables['event_all_dates'] = NULL;
+  if (($variables['view_mode'] ?? '') === 'full' && $next_start !== NULL && $pool === $instances && count($rules) === 1 && empty($variables['is_programme']) && !$has_sub_events) {
+    $only = reset($rules);
+    $unlimited = (bool) $only['rule']->get('unlimited')->value || $only['rule']->get('limit')->isEmpty();
+    $on = array_values(array_filter($instances, static fn(array $i): bool => $i['end'] >= $now));
+    $regular = \Drupal::service('customsolent_helpers.regular_dates');
+    $variables['event_next_tail'] = $regular->tail((string) $only['rule']->get('freq')->getString(), $only['phrase'], $unlimited, count($on) - count($variables['event_next_dates']), $on ? end($on)['start'] : NULL, $tz);
+    if (!$unlimited && count($on) > count($variables['event_next_dates'])) {
+      $coming = [];
+      foreach ($every_instance as $instance) {
+        if ($instance['end'] < $now || !customsolent_helpers_in_season((int) $fmt($instance['start'], 'n'), $season_from ?: NULL, $season_to ?: NULL)) {
+          continue;
+        }
+        $break = customsolent_helpers_break_for($nid, $instance['start']);
+        $x = $exceptions ? customsolent_helpers_exception_for($node, $instance['start'], $instance['tz']) : NULL;
+        $off = $break && $break['kind'] === 'closure';
+        $coming[] = $instance + [
+          'off' => $off,
+          'note' => $off ? (string) $break['note'] : ($x ? customsolent_helpers_exception_notice($x, $instance) : ''),
+        ];
+      }
+      $moved_from = [];
+      foreach ($exceptions as $day => $rows) {
+        foreach ($rows as $row) {
+          if ($row['not_on'] && $row['venue'] === NULL) {
+            $moved_from[$day] = $row['note'];
+            break;
+          }
+        }
+      }
+      $variables['event_all_dates'] = $regular->allDates($coming, $moved_from, $fmt($now, 'Y-m-d'), $tz);
+      if ($variables['event_all_dates']) {
+        $shown_until = $on[count($variables['event_next_dates']) - 1]['start'];
+        $notices = array_filter($notices, static fn(int $at): bool => $at <= $shown_until, ARRAY_FILTER_USE_KEY);
       }
     }
   }

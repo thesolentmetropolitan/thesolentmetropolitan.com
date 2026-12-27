@@ -920,6 +920,62 @@
   margin-top: 0.2rem;
 }
 
+/* Every coming date of a regular event, closed until asked for. Sits
+   under "Next:" and its notes, indented to the text beside the icons;
+   the summary reads as a link (the standard purple underline). */
+.slnt-node-full__all-dates {
+  flex: 1 0 100%;
+  margin: 0.35rem 0 0.4rem;
+  padding: 0 0 0 1.35em;
+  font-family: 'Atkinson Hyperlegible Next', sans-serif;
+  font-size: 0.95rem;
+}
+
+.slnt-node-full__all-dates summary {
+  display: inline-block;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--solent-blue, #2c4f6e);
+  text-decoration: underline;
+  text-decoration-color: var(--magenta, #c5007a);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  list-style: none;
+}
+
+.slnt-node-full__all-dates summary::-webkit-details-marker {
+  display: none;
+}
+
+.slnt-node-full__all-dates summary::after {
+  content: ' +';
+  text-decoration: none;
+  display: inline-block;
+  padding-left: 0.3em;
+}
+
+.slnt-node-full__all-dates[open] summary::after {
+  content: ' \2212';
+}
+
+.slnt-node-full__all-dates ul,
+.layout-content .slnt-node-full__all-dates ul {
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+}
+
+.slnt-node-full__all-dates li {
+  margin: 0;
+  padding: 0.12rem 0;
+  font-weight: 400;
+  color: var(--text, #1a1a1a);
+}
+
+.slnt-node-full__all-dates-off {
+  color: var(--text-mid, #444);
+}
+
 /* Beside "On now": the station's live link, the play icon and the words in
    the Explore orange (Rob, 30 Nov 2026). Doubled selectors beat
    .layout-content a. */
