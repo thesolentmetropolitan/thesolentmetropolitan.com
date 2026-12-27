@@ -1917,7 +1917,7 @@ taxonomies:
       name: Broadcast
       description__value: "<p>Things you listen to or watch rather than attend: radio shows and stations' programmes, podcasts, TV programmes, live streams. An event that is also streamed keeps its own format with the Setting Online or Hybrid.</p>"
       description__format: basic_html
-      weight: '15'
+      weight: '18'
       parent: '0'
       uuid: 3c970a69-a632-476f-b4d0-ce9ce9823d84
       field_plural_label:
@@ -1930,18 +1930,18 @@ taxonomies:
       vid: format
       tid: '398'
       langcode: en
-      name: 'Class & Course'
-      description__value: '<p>Teaching that repeats or runs to a syllabus: dance and language classes, choirs you join to learn, evening courses, bootcamps. Add Drop-in when you can turn up to any one session without committing to the run; leave it off a course you sign up to. A single hands-on session is Workshop.</p>'
+      name: Class
+      description__value: '<p>Teaching that repeats, a session at a time: dance and language classes, pottery, life drawing. Add Drop-in when you can turn up to any one session without committing to the run. A set of sessions you sign up to as a whole is Course; add both when an evening has open classes and a course within it. A single hands-on session is Workshop.</p>'
       description__format: basic_html
-      weight: '8'
+      weight: '9'
       parent: '0'
       uuid: 97298708-8bb1-497d-8776-cfbdbc842a2c
       field_plural_label:
         -
-          value: 'Classes & Courses'
+          value: Classes
       field_reader_summary:
         -
-          value: 'Regular classes and courses: weekly lessons, night school, terms and bootcamps.'
+          value: 'Classes: regular lessons and taught sessions.'
     -
       vid: format
       tid: '391'
@@ -1965,7 +1965,7 @@ taxonomies:
       name: Conference
       description__value: '<p>A day or more of talks, panels and stands for a profession or industry: business shows, tech and music-industry conferences, trade exhibitions. A single talk is Talk; a public exhibition of work is Exhibition.</p>'
       description__format: basic_html
-      weight: '9'
+      weight: '11'
       parent: '0'
       uuid: c6ea2c2b-4547-4902-a452-3be705f2f5e8
       field_plural_label:
@@ -1976,12 +1976,28 @@ taxonomies:
           value: 'Conferences, summits and trade shows for a sector.'
     -
       vid: format
+      tid: '516'
+      langcode: en
+      name: Course
+      description__value: '<p>Teaching with a beginning and an end that you join for the whole of: a six-week introduction, an evening course, a bootcamp, a syllabus. Never with Drop-in for the course itself. Lessons you can take one at a time are Class.</p>'
+      description__format: basic_html
+      weight: '10'
+      parent: '0'
+      uuid: a1c5b0de-27d1-4e52-9a01-20261227f002
+      field_plural_label:
+        -
+          value: Courses
+      field_reader_summary:
+        -
+          value: 'Courses: a set of sessions you sign up to, from start to finish.'
+    -
+      vid: format
       tid: '406'
       langcode: en
       name: Drop-in
       description__value: "<p>A modifier: you can just turn up to a single session with no booking and no commitment to a run. Sits beside the format it modifies (a drop-in dance class is Class &amp; Course + Drop-in; a taster lesson likewise; a repair café's open afternoon is Workshop + Drop-in) and stands alone for an advice or support drop-in. Leave it off a course you sign up to for the run, and off anything ticketed in advance.</p>"
       description__format: basic_html
-      weight: '16'
+      weight: '19'
       parent: '0'
       uuid: 261c3194-38d3-4053-ad73-504bd2135a8e
       field_plural_label:
@@ -1997,7 +2013,7 @@ taxonomies:
       name: Exhibition
       description__value: '<p>Art, photography and museum exhibitions, degree shows, open studios, displays that run for days or weeks. A trade show for an industry is Conference; a one-day sale of work is Market &amp; Fair.</p>'
       description__format: basic_html
-      weight: '4'
+      weight: '5'
       parent: '0'
       uuid: b62f856d-a271-4499-a571-1b0ddb749103
       field_plural_label:
@@ -2006,6 +2022,22 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Exhibitions and shows of work on display, running for days or weeks.'
+    -
+      vid: format
+      tid: '515'
+      langcode: en
+      name: Fair
+      description__value: '<p>People come to meet exhibitors or to go on the rides, more than to shop: careers, jobs and volunteering fairs, comic cons, record and book fairs, funfairs. Stalls selling goods are Market. A trade show for an industry is Conference; work on display rather than for sale is Exhibition.</p>'
+      description__format: basic_html
+      weight: '4'
+      parent: '0'
+      uuid: a1c5b0de-27d1-4e52-9a01-20261227f001
+      field_plural_label:
+        -
+          value: Fairs
+      field_reader_summary:
+        -
+          value: 'Fairs of every kind: careers and jobs, volunteering, conventions, funfairs.'
     -
       vid: format
       tid: '392'
@@ -2029,7 +2061,7 @@ taxonomies:
       name: Fundraiser
       description__value: '<p>A modifier: the event raises money for a cause, whatever its shape. Sits beside the format of the thing itself (a charity rave is Club Night &amp; Party + Fundraiser; a sponsored run is Fundraiser with its sport in Topic; a charity quiz is Social &amp; Meet-up + Fundraiser). Not for a ticketed event that merely covers its costs.</p>'
       description__format: basic_html
-      weight: '17'
+      weight: '20'
       parent: '0'
       uuid: afe7b1a3-9239-4b4f-9176-59967ce36a04
       field_plural_label:
@@ -2045,7 +2077,7 @@ taxonomies:
       name: 'Guided Tour'
       description__value: "<p>Tours and trails with a guide: heritage and ghost tours, bus and boat tours, guided nature hikes, taster tours, open-studio trails. On foot, wheels or water, so the word is Tour, not Walk. A group that walks for the company is Social &amp; Meet-up; a band's tour is a Performance.</p>"
       description__format: basic_html
-      weight: '13'
+      weight: '15'
       parent: '0'
       uuid: 75b29d3b-d1cc-48dd-8bb2-2c8632ec4bb3
       field_plural_label:
@@ -2056,12 +2088,28 @@ taxonomies:
           value: 'Guided tours and trails: someone leads you round, on foot, wheels or water.'
     -
       vid: format
+      tid: '517'
+      langcode: en
+      name: Jam
+      description__value: '<p>People playing together, whoever turns up: jam sessions, Irish and folk sessions, singarounds, electronic jams, drum circles. Taking turns at a microphone is Open Mic.</p>'
+      description__format: basic_html
+      weight: '17'
+      parent: '0'
+      uuid: a1c5b0de-27d1-4e52-9a01-20261227f003
+      field_plural_label:
+        -
+          value: Jams
+      field_reader_summary:
+        -
+          value: 'Jams and sessions: bring an instrument and play together.'
+    -
+      vid: format
       tid: '408'
       langcode: en
       name: Launch
       description__value: "<p>A modifier: the event is the opening of something, an exhibition's launch night, a book or magazine launch, a season or venue opening. Sits beside the shape of the night (Exhibition + Launch, Performance + Launch). The thing it opens is its own item with its own run of dates.</p>"
       description__format: basic_html
-      weight: '18'
+      weight: '21'
       parent: '0'
       uuid: 382be625-3ecb-4588-a866-0a7ed2a91cc8
       field_plural_label:
@@ -2074,18 +2122,18 @@ taxonomies:
       vid: format
       tid: '393'
       langcode: en
-      name: 'Market & Fair'
-      description__value: "<p>Street and makers' markets, craft and record fairs, car-boot and jumble sales, Christmas markets, careers and jobs fairs. A trade show for an industry is Conference; work on display rather than for sale is Exhibition.</p>"
+      name: Market
+      description__value: "<p>Street, night and makers' markets, Christmas markets, car-boot and jumble sales, a pop-up shop. A fayre that is stalls is a Market. A careers or jobs fair, a convention or a funfair is Fair; add both when a market has rides or a fair has a market.</p>"
       description__format: basic_html
       weight: '3'
       parent: '0'
       uuid: 72eeb2ce-b78f-4e91-af2a-725c10ca211e
       field_plural_label:
         -
-          value: 'Markets & Fairs'
+          value: Markets
       field_reader_summary:
         -
-          value: 'Markets, fairs and sales: stalls to browse and buy from.'
+          value: 'Markets, sales and pop-ups: stalls to browse and buy from.'
     -
       vid: format
       tid: '400'
@@ -2093,7 +2141,7 @@ taxonomies:
       name: Networking
       description__value: '<p>Events whose point is meeting people in a trade or scene: business breakfasts, creative networking, meet-ups for an industry. A friendly gathering with no trade angle is Social &amp; Meet-up.</p>'
       description__format: basic_html
-      weight: '10'
+      weight: '12'
       parent: '0'
       uuid: 06c9b41c-5318-4e5b-a5c6-181eeca31b71
       field_plural_label:
@@ -2109,7 +2157,7 @@ taxonomies:
       name: 'New Releases'
       description__value: "<p>A modifier: the show or event is about what is new, releases out now and work just made, whoever made it. A new-music radio show that plays this week's releases; an exhibition of an artist's new work; a reading of new writing. Says what the material is, not who made it: a showcase for unsigned bands or first-time artists is Unsigned &amp; Emerging (add both when a new-music show leans to unsigned acts). Not for a new series, a new venue or a new night: those are Launch.</p>"
       description__format: basic_html
-      weight: '20'
+      weight: '23'
       parent: '0'
       uuid: a0a92945-367b-4c4b-9f80-071a2eb90e69
       field_plural_label:
@@ -2125,7 +2173,7 @@ taxonomies:
       name: 'On location'
       description__value: '<p>A modifier: the thing happens away from its usual home, at a place that is part of the point. A radio show broadcast live from a Christmas market or a football ground; a podcast recorded at a festival; a class held on the beach. Sits beside the shape of the thing (Broadcast + On location; Workshop + On location) and the place in Where. Not for a touring act playing a venue, nor for a walk or a tour, which are Guided Tour.</p>'
       description__format: basic_html
-      weight: '21'
+      weight: '24'
       parent: '0'
       uuid: e8e51cc7-3b60-431c-9453-e9850f68a4d3
       field_plural_label:
@@ -2138,18 +2186,18 @@ taxonomies:
       vid: format
       tid: '403'
       langcode: en
-      name: 'Open Mic & Jam'
-      description__value: '<p>Nights where the bill is whoever turns up: music, poetry and comedy open mics, jam sessions, singarounds, electronic jams. The subject stays in Topic (Open Mic &amp; Spoken Word, a music genre, Comedy).</p>'
+      name: 'Open Mic'
+      description__value: '<p>Nights where the bill is whoever signs up, one act after another: music, poetry, spoken word and comedy open mics, open decks. Playing together is Jam; add both when a night has both. The subject stays in Topic (Open Mic &amp; Spoken Word, a music genre, Comedy).</p>'
       description__format: basic_html
-      weight: '14'
+      weight: '16'
       parent: '0'
       uuid: 31385f38-205c-4632-93b4-7b9279684543
       field_plural_label:
         -
-          value: 'Open Mics & Jams'
+          value: 'Open Mics'
       field_reader_summary:
         -
-          value: 'Open mics, jams and sessions where anyone can get up.'
+          value: 'Open mics: sign up and take a turn, or come to listen.'
     -
       vid: format
       tid: '390'
@@ -2173,7 +2221,7 @@ taxonomies:
       name: 'Public Meeting'
       description__value: "<p>Meetings open to the public about shared concerns: police and community meetings, residents' and tenants' meetings, community assemblies, council consultations, hustings, AGMs. People come to raise and settle things, not for the company (Social &amp; Meet-up) or to hear an expert (Talk).</p>"
       description__format: basic_html
-      weight: '12'
+      weight: '14'
       parent: '0'
       uuid: d8e6985d-0872-4218-b96b-0388dfcf31e0
       field_plural_label:
@@ -2189,7 +2237,7 @@ taxonomies:
       name: Screening
       description__value: '<p>Films, documentaries and shorts shown to an audience, with or without a talk or discussion after. A film festival is Festival, with Screening on its individual events.</p>'
       description__format: basic_html
-      weight: '5'
+      weight: '6'
       parent: '0'
       uuid: 322f95f5-c71c-4ffb-8ae6-6323e70423ac
       field_plural_label:
@@ -2205,7 +2253,7 @@ taxonomies:
       name: 'Social & Meet-up'
       description__value: "<p>Gatherings you turn up to for the company and the shared interest: coffee mornings, peer support groups, hobby clubs' regular meets, community assemblies, quiz nights, the social dancing after a dance class. Networking for work is Networking; a night that exists for the dancefloor is Club Night &amp; Party.</p>"
       description__format: basic_html
-      weight: '11'
+      weight: '13'
       parent: '0'
       uuid: a0dcb4f4-0fe8-4422-9f60-a42b864ec896
       field_plural_label:
@@ -2221,7 +2269,7 @@ taxonomies:
       name: Talk
       description__value: '<p>Talks, lectures, panels, Q&amp;As, seminars, TEDx events, café-science evenings, author events and readings. Online or in a room is the Setting, not the format. A hands-on session is Workshop; a day of talks for a sector is Conference.</p>'
       description__format: basic_html
-      weight: '6'
+      weight: '7'
       parent: '0'
       uuid: 701aa039-ac68-4cf7-9191-15b4913b415a
       field_plural_label:
@@ -2237,7 +2285,7 @@ taxonomies:
       name: 'Unsigned & Emerging'
       description__value: '<p>A modifier: the event showcases people at the start, unsigned bands and new artists, open showcases for emerging acts, first exhibitions, degree shows, new-writing nights. Sits beside the shape of the night (Performance + Unsigned &amp; Emerging; Exhibition + Unsigned &amp; Emerging) and the subject in Topic (the genre, Art &amp; Design). Not for an open mic, which is Open Mic &amp; Jam, nor for a touring act that simply is not famous.</p>'
       description__format: basic_html
-      weight: '19'
+      weight: '22'
       parent: '0'
       uuid: bf9cf631-b330-4151-862a-3e7aca970699
       field_plural_label:
@@ -2253,7 +2301,7 @@ taxonomies:
       name: Workshop
       description__value: '<p>A one-off (or short) session where you do the thing: a drawing workshop, a zine workshop, a repair café, a coding dojo, a masterclass. Teaching that runs weekly or as a course is Class &amp; Course; listening to an expert is Talk.</p>'
       description__format: basic_html
-      weight: '7'
+      weight: '8'
       parent: '0'
       uuid: 1d744142-1757-4ec8-a7ea-3c378c22b35a
       field_plural_label:
@@ -9519,6 +9567,48 @@ taxonomies:
           bottom: 50.900091
           geohash: gcp1sfpds0xv
           latlon: '50.900091,-1.187028'
+    -
+      vid: location
+      tid: '514'
+      langcode: en
+      name: 'Wickham Community Centre'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '384'
+      uuid: 94765bde-f191-4f0b-b319-7a6c7b3bd3e9
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Wickham
+          dependent_locality: null
+          postal_code: 'PO17 5AL'
+          sorting_code: null
+          address_line1: 'Mill Lane'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.186599 50.903589)'
+          geo_type: Point
+          lat: 50.903589
+          lon: -1.186599
+          left: -1.186599
+          top: 50.903589
+          right: -1.186599
+          bottom: 50.903589
+          geohash: gcp1sfxyyhz8
+          latlon: '50.903589,-1.186599'
     -
       vid: location
       tid: '147'
