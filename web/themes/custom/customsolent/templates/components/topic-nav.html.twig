@@ -21,8 +21,12 @@
 <div class="slnt-filter-section">
   <a href="{{ filter_all_url }}" class="slnt-filter-item{{ filter_all_active ? ' is-active' : '' }}"{% if filter_all_active %} aria-current="page"{% endif %}>{{ 'All Topics'|t }}</a>
   {% for option in filter_options %}
+    {# A branch whose sub-topics are not in this list (Music, whose genres are
+       under the section strip) has nothing beneath it to fill, so it takes
+       the fill itself on their pages: aria-current "true", not "page". #}
+    {% set stands_in = option.branch_active and not option.active and option.children is empty %}
     <a href="{{ option.url }}"
-       class="slnt-filter-item{{ option.active ? ' is-active' : '' }}{{ option.branch_active ? ' is-branch-active' : '' }}"{% if option.active %} aria-current="page"{% endif %}>
+       class="slnt-filter-item{{ option.active or stands_in ? ' is-active' : '' }}{{ option.branch_active ? ' is-branch-active' : '' }}"{% if option.active %} aria-current="page"{% elseif stands_in %} aria-current="true"{% endif %}>
       {{ option.label }}
     </a>
     {# The option's children show when its branch is current (the option

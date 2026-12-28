@@ -46,7 +46,7 @@
           {% if group.url %}
             <a class="slnt-subtopics__group slnt-subtopics__group--link" href="{{ group.url }}"{% if group.current %} aria-current="page"{% endif %}>{{ group.label }}</a>
           {% else %}
-            <details class="slnt-subtopics__drawer"{% if group.current %} open{% endif %}>
+            <details class="slnt-subtopics__drawer{{ group.current ? ' slnt-subtopics__drawer--current' }}"{% if group.current %} open{% endif %}>
               <summary class="slnt-subtopics__group"><span>{{ group.label }}</span> <span class="slnt-subtopics__count">{{ group.items|length }}<span class="visually-hidden"> {{ 'topics'|t }}</span></span></summary>
               <div class="slnt-subtopics__panel"><div class="slnt-subtopics__box"><ul class="slnt-subtopics__list">
                 {% for option in group.items %}

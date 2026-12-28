@@ -226,8 +226,10 @@
     gap: 0.5rem 1.4rem;
     background: white;
     border-bottom: 1px solid #e0e0e0;
-    padding: 0.6rem var(--content-pad-mobile, 1.2rem);
-    margin: 0 calc(-1 * var(--content-pad-mobile, 1.2rem)) 0.8rem;
+    /* Edge to edge: out over the 1rem the page has either side on a phone.
+       Any more and the page scrolls sideways. */
+    padding: 0.6rem 1rem;
+    margin: 0 -1rem 0.8rem;
     position: sticky;
     top: 38px;
     z-index: 9;
@@ -1059,14 +1061,27 @@ summary.slnt-subtopics__group::-webkit-details-marker {
   transform: translateY(0.12em) rotate(225deg);
 }
 
-/* Open: the button and its topics are one shape in the sub-menu's colour for
-   the page you are on. */
-.slnt-subtopics__drawer[open] > .slnt-subtopics__group {
+/* The menu's language: blue is open, magenta is where you are. An open
+   drawer and its topics are one blue shape; the drawer with the topic you
+   are on is magenta, and its button stays so when it is closed. */
+.slnt-subtopics__drawer {
+  --slnt-drawer: var(--solent-blue, #2c4f6e);
+}
+
+.slnt-subtopics__drawer--current {
+  --slnt-drawer: var(--magenta-dark, #a30065);
+}
+
+.slnt-subtopics__drawer[open] > .slnt-subtopics__group,
+.slnt-subtopics__drawer--current > .slnt-subtopics__group {
   position: relative;
-  border-color: var(--magenta-dark, #a30065);
-  border-radius: 4px 4px 0 0;
-  background: var(--magenta-dark, #a30065);
+  border-color: var(--slnt-drawer);
+  background: var(--slnt-drawer);
   color: #fff;
+}
+
+.slnt-subtopics__drawer[open] > .slnt-subtopics__group {
+  border-radius: 4px 4px 0 0;
 }
 
 /* The join: over the space between the button and its topics, and a corner's
@@ -1078,10 +1093,11 @@ summary.slnt-subtopics__group::-webkit-details-marker {
   left: -1px;
   right: -1px;
   height: calc(0.45rem + 4px);
-  background: var(--magenta-dark, #a30065);
+  background: var(--slnt-drawer);
 }
 
-.slnt-subtopics__drawer[open] .slnt-subtopics__count {
+.slnt-subtopics__drawer[open] .slnt-subtopics__count,
+.slnt-subtopics__drawer--current .slnt-subtopics__count {
   color: inherit;
 }
 
@@ -1110,7 +1126,7 @@ summary.slnt-subtopics__group::-webkit-details-marker {
   margin-bottom: 0.45rem;
   padding: 0.75rem;
   border-radius: 4px;
-  background: var(--magenta-dark, #a30065);
+  background: var(--slnt-drawer);
 }
 
 /* Nothing moves under the pointer. The drawer's button and its contents are
@@ -1197,6 +1213,7 @@ a.slnt-subtopics__item {
 
 .layout-content a.slnt-subtopics__item:not([aria-current]):hover,
 .layout-content a.slnt-subtopics__item:not([aria-current]):focus-visible {
+  border-color: #fff;
   background: var(--solent-blue, #2c4f6e);
   color: #f5b0d8;
   text-decoration: none;
