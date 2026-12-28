@@ -1027,6 +1027,12 @@ a.slnt-section-strip__item {
   cursor: pointer;
 }
 
+/* Every topic by name: two places wide, which also fills Music's last line
+   at every width (ten groups in fours, threes or twos). */
+.slnt-subtopics__drawer--all {
+  grid-column: span 2;
+}
+
 summary.slnt-subtopics__group {
   list-style: none;
 }
@@ -1144,6 +1150,10 @@ summary.slnt-subtopics__group::-webkit-details-marker {
 
   .slnt-subtopics__drawer {
     display: contents;
+  }
+
+  .slnt-subtopics__drawer--all > .slnt-subtopics__group {
+    grid-column: span 2;
   }
 
   .slnt-subtopics__drawer::details-content {

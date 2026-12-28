@@ -3533,12 +3533,14 @@ function _customsolent_topic_has_subtopic_groups($term): bool {
  * a level of the topics: it has no page and no part in an address. One with
  * a single sub-topic of the same name (Latin) is that sub-topic's link; a
  * sub-topic with no group has a button of its own after them, so a new one
- * is never lost. The drawer with the current sub-topic comes open. NULL
- * when the sidebar's list will do.
+ * is never lost. The drawer with the current sub-topic comes open. Last,
+ * every sub-topic in one drawer by name, for a reader who knows what they
+ * want and not which group we put it in. NULL when the sidebar's list will
+ * do.
  *
  * @return array{heading: \Drupal\Core\StringTranslation\TranslatableMarkup, groups: array}|null
  *   Each group {label, current, items: [{label, url, current}]}, with 'url'
- *   when it is a link rather than a drawer.
+ *   when it is a link rather than a drawer, and 'all' on the last.
  */
 function _customsolent_subtopic_groups($term): ?array {
   if (!$term) {
@@ -3554,12 +3556,14 @@ function _customsolent_subtopic_groups($term): ?array {
   }
   $groups = [];
   $alone = [];
+  $all = [];
   foreach (_customsolent_load_topic_children_sorted($parent->id()) as $child) {
     $item = [
       'label' => _customsolent_strip_term_prefix($child->getName()),
       'url' => _customsolent_topic_option_url((int) $child->id(), TRUE),
       'current' => (int) $child->id() === (int) $term->id(),
     ];
+    $all[] = $item;
     $group = $child->hasField('field_topic_group') ? $child->get('field_topic_group')->entity : NULL;
     if (!$group) {
       $alone[] = $item;
@@ -3579,6 +3583,10 @@ function _customsolent_subtopic_groups($term): ?array {
   foreach ($alone as $item) {
     $groups[] = $item + ['items' => []];
   }
+  usort($all, static fn(array $a, array $b) => strnatcasecmp($a['label'], $b['label']));
+  // Never 'current': the drawer of the topic's own group is the one that
+  // comes open and is marked.
+  $groups[] = ['label' => t('All, A to Z'), 'current' => FALSE, 'all' => TRUE, 'items' => $all];
   return [
     'heading' => t('Topics in @topic', ['@topic' => _customsolent_strip_term_prefix($parent->getName())]),
     'groups' => $groups,
