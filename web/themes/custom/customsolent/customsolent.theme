@@ -326,7 +326,6 @@ function customsolent_preprocess_node(array &$variables): void {
     if (\Drupal::moduleHandler()->moduleExists('epg') && epg_is_station($node)) {
       $info = epg_station_info($node);
             $tz = new \DateTimeZone(\Drupal::config('system.date')->get('timezone.default') ?: 'Europe/London');
-      $today = epg_today($tz);
       $variables['station'] = [
         'kind_label' => $info['kind'] === 'tv' ? t('TV channel') : t('Radio station'),
         'frequency' => $info['frequency'],
@@ -340,13 +339,12 @@ function customsolent_preprocess_node(array &$variables): void {
         'schedule_url' => $info['schedule'],
         // Today's programmes, from the guide, in place of the "Coming up"
         // cards (a station's day as cards is a wall of text).
-        'today' => epg_station_day($node, $today),
+        'today' => epg_station_today($node, $tz),
         'guide_url' => \Drupal\Core\Url::fromRoute('epg.guide')->toString(),
         // The guide with this station's row ringed (the script reads the
         // fragment, as it does a programme's #epg-p-…).
         'find_url' => \Drupal\Core\Url::fromRoute('epg.guide', [], ['fragment' => epg_anchor((string) $node->label())])->toString(),
         'organisations_url' => \Drupal\Core\Url::fromUserInput('/explore/organisations')->toString(),
-        'day_label' => $today->format('l'),
       ];
       usort($variables['node_links'], fn(array $a, array $b) => ($a['kind'] === 'web') <=> ($b['kind'] === 'web'));
       // The name is the page's title already: the button says what it is.
@@ -3459,7 +3457,7 @@ function _customsolent_build_section_strip($node, string $current): ?array {
       $items[] = ['key' => $key, 'label' => $kind['label'], 'url' => $base . '/' . $key, 'count' => $stats[$kind['stat']]];
     }
   }
-  $subtopics = _customsolent_subtopic_buttons($context['term']);
+  $subtopics = _customsolent_subtopic_buttons($context['term'], $current === 'overview');
   if (count($items) < 2) {
     if (!$subtopics) {
       return NULL;
@@ -3507,11 +3505,14 @@ function _customsolent_topic_has_subtopic_buttons($term): bool {
 
 /**
  * The sub-topic buttons for a topic's page, or for the page of one of its
- * sub-topics: "All Music", then the dozen with the most on the site, and the
- * rest under "More in Music", both in alphabetical order. The one the reader
- * is on is always among the first. NULL when the sidebar's list will do.
+ * sub-topics. The topic's own page ($overview) shows every one, A to Z: it
+ * is where readers come to see what there is (Rob, 28 Dec 2026). On a
+ * listing or a sub-topic's page, where the content matters more: "All
+ * Music", the dozen with the most on the site and the one the reader is on,
+ * and the rest folded away, each in alphabetical order. NULL when the
+ * sidebar's list will do.
  */
-function _customsolent_subtopic_buttons($term): ?array {
+function _customsolent_subtopic_buttons($term, bool $overview): ?array {
   if (!$term) {
     return NULL;
   }
@@ -3544,7 +3545,8 @@ function _customsolent_subtopic_buttons($term): ?array {
     $counts[$tid] = count($nids[$tid] ?? []);
   }
   arsort($counts);
-  $first = array_slice($counts, 0, CUSTOMSOLENT_SUBTOPICS_IN_SIDEBAR, TRUE) + [$current => 0];
+  $show_all = $overview && $current === (int) $parent->id();
+  $first = $show_all ? $counts : array_slice($counts, 0, CUSTOMSOLENT_SUBTOPICS_IN_SIDEBAR, TRUE) + [$current => 0];
 
   $label = _customsolent_strip_term_prefix($parent->getName());
   $main = [[

@@ -151,17 +151,28 @@
             <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg>
           </a>
         </h2>
-        {% if station.today %}
-          <ol class="slnt-station-today__list">
-            {% for p in station.today %}
-              <li class="slnt-station-today__item{% if p.is_now %} is-now{% endif %}">
-                <span class="slnt-station-today__time">{{ p.times ?: p.time }}</span>
-                <span class="slnt-station-today__title"><a href="{{ p.url }}">{{ p.title }}</a>{% if p.is_now %} <span class="slnt-station-today__now">{{ 'On now'|t }}</span>{% if station.live_url %} <a class="slnt-station-today__live" href="{{ station.live_url }}" target="_blank" rel="noopener noreferrer">{% include '@epg/epg-icon-play.html.twig' with { class: 'slnt-station-today__play' } only %}{{ station.live_label }}{% include '@epg/epg-icon-ext.html.twig' with { class: 'slnt-station-today__ext' } only %}</a>{% endif %}{% endif %}</span>
-              </li>
-            {% endfor %}
-          </ol>
+        {# The calendar day by name; what has been, folded away; what is on
+           now and the rest of the day; then the small hours under their own
+           date, so a time after midnight is never read as today's (Rob,
+           28 Dec 2026). The folding is a <details>: no script. #}
+        {% set _day = station.today %}
+        <h3 class="slnt-station-today__day">{{ _day.date }}</h3>
+        {% if _day.earlier %}
+          <details class="slnt-station-today__earlier">
+            <summary>{{ 'Earlier today'|t }} ({% trans %}1 show{% plural _day.earlier|length %}{{ count }} shows{% endtrans %})</summary>
+            {{ _self.programmes(_day.earlier, station) }}
+          </details>
+        {% endif %}
+        {% if _day.coming %}
+          {{ _self.programmes(_day.coming, station) }}
+        {% elseif _day.earlier %}
+          <p class="slnt-station-today__none">{{ 'No more scheduled show info available to us for today.'|t }}</p>
         {% else %}
           <p class="slnt-station-today__none">{{ 'No scheduled show info available to us for today.'|t }}</p>
+        {% endif %}
+        {% if _day.after %}
+          <h3 class="slnt-station-today__day">{{ 'After midnight, @day'|t({'@day': _day.after_date}) }}</h3>
+          {{ _self.programmes(_day.after, station) }}
         {% endif %}
       </section>
       <section class="slnt-station-links" aria-labelledby="station-links-heading">
@@ -287,3 +298,16 @@
      'field_subsidiary_organisations', 'field_primary_topic', 'field_related_topics', 'links') }}
 
 </article>
+
+{# A station's programmes as timed rows, the one on now marked with the live
+   link beside it. #}
+{% macro programmes(rows, station) %}
+  <ol class="slnt-station-today__list">
+    {% for p in rows %}
+      <li class="slnt-station-today__item{% if p.is_now %} is-now{% endif %}">
+        <span class="slnt-station-today__time">{{ p.times ?: p.time }}</span>
+        <span class="slnt-station-today__title"><a href="{{ p.url }}">{{ p.title }}</a>{% if p.is_now %} <span class="slnt-station-today__now">{{ 'On now'|t }}</span>{% if station.live_url %} <a class="slnt-station-today__live" href="{{ station.live_url }}" target="_blank" rel="noopener noreferrer">{% include '@epg/epg-icon-play.html.twig' with { class: 'slnt-station-today__play' } only %}{{ station.live_label }}{% include '@epg/epg-icon-ext.html.twig' with { class: 'slnt-station-today__ext' } only %}</a>{% endif %}{% endif %}</span>
+      </li>
+    {% endfor %}
+  </ol>
+{% endmacro %}

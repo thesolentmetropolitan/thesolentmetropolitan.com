@@ -870,6 +870,56 @@ function epg_station_day(NodeInterface $station, \DateTimeImmutable $day): array
 }
 
 /**
+ * A station's day as its own page tells it: the calendar day, midnight to
+ * midnight, not the guide's 6am to 6am, then the small hours after it.
+ *
+ * @return array{date: string, earlier: array, coming: array, after: array, after_date: string}
+ *   The day's name; the programmes that have ended; the one on now and
+ *   those still to start before midnight; those after midnight, up to 6am,
+ *   and the name of that day. Each programme is a schedule row whose
+ *   'times' name the day of a start or an end that falls on another one
+ *   ("11pm - 1am Wed").
+ */
+function epg_station_today(NodeInterface $station, \DateTimeZone $tz, ?int $now = NULL): array {
+  $now ??= \Drupal::time()->getRequestTime();
+  $midnight = (new \DateTimeImmutable('@' . $now))->setTimezone($tz)->setTime(0, 0);
+  $next_midnight = $midnight->modify('+1 day');
+  $day = ['date' => $midnight->format('l j F'), 'earlier' => [], 'coming' => [], 'after' => [], 'after_date' => $next_midnight->format('l j F')];
+  $rows = [];
+  // The guide's day that began yesterday morning holds this day's small hours.
+  foreach ([$midnight->modify('-1 day'), $midnight] as $window) {
+    foreach (epg_station_day($station, $window) as $p) {
+      $rows[$p['start'] . ':' . $p['nid']] = $p;
+    }
+  }
+  usort($rows, static fn(array $a, array $b) => $a['start'] <=> $b['start']);
+  foreach ($rows as $p) {
+    if ($p['end'] <= $midnight->getTimestamp()) {
+      continue;
+    }
+    $is_after = $p['start'] >= $next_midnight->getTimestamp();
+    $p['is_now'] = $p['start'] <= $now && $now < $p['end'];
+    $p['times'] = epg_times_with_days($p['start'], $p['end'], $is_after ? $next_midnight : $midnight);
+    $day[$is_after ? 'after' : ($p['end'] <= $now ? 'earlier' : 'coming')][] = $p;
+  }
+  return $day;
+}
+
+/**
+ * A programme's times as listed under a day, naming the day of a start or
+ * an end on another one: "10pm Sun - 7am", "11pm - 1am Wed". Midnight
+ * itself still belongs to the day it ends.
+ */
+function epg_times_with_days(int $start, int $end, \DateTimeImmutable $day): string {
+  $tz = $day->getTimezone();
+  $text = static function (int $ts, int $which) use ($day, $tz): string {
+    $other = (new \DateTimeImmutable('@' . $which))->setTimezone($tz);
+    return customsolent_helpers_time_text($ts, $tz->getName()) . ($other->format('Y-m-d') === $day->format('Y-m-d') ? '' : ' ' . $other->format('D'));
+  };
+  return $text($start, $start) . ' - ' . $text($end, $end - 1);
+}
+
+/**
  * The State keys the schedule updates write: one entry per station keyed
  * by the organisation's nid ({name, time, level ok|warn|fail, code, note,
  * counts {new, updated, unchanged, pruned, kept}, new, pruned, kept
