@@ -65,8 +65,10 @@
       </div>
     {% endif %}
     {% if station %}
+        {# No topic here: every station's is Media & Publishing, which is
+           among the topics at the foot (Rob, 28 Dec 2026). #}
         <div class="slnt-node-full__kind-line">
-          {% include '@customsolent/components/kind-label.html.twig' with { label: station.kind_label, icon: 'radio', after: '', url: station.guide_url, topic: primary_topic_chain|default(null) } only %}
+          {% include '@customsolent/components/kind-label.html.twig' with { label: station.kind_label, icon: 'radio', after: '', url: station.guide_url } only %}
         </div>
         {% if station.tune_in %}
         <div class="slnt-node-full__station">

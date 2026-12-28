@@ -593,6 +593,12 @@ function customsolent_preprocess_node(array &$variables): void {
   if (($variables['view_mode'] ?? '') === 'full'
     && in_array($node->bundle(), ['event', 'link', 'organisation'], TRUE)) {
     _customsolent_extract_field_url_meta($node, $variables);
+    // A Link's button says where it goes ("Visit southampton.gov.uk"): its
+    // own words are nearly always the page's title over again.
+    if ($node->bundle() === 'link' && !empty($variables['field_url_external'])
+      && ($host = parse_url($variables['field_url_href'], PHP_URL_HOST))) {
+      $variables['field_url_text'] = t('Visit @site', ['@site' => preg_replace('/^www\./', '', $host)]);
+    }
     // (is_past_event for events is set in _customsolent_preprocess_event_shared_extras.)
   }
 
