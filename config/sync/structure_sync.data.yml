@@ -1976,7 +1976,7 @@ taxonomies:
           value: 'Conferences, summits and trade shows for a sector.'
     -
       vid: format
-      tid: '516'
+      tid: '514'
       langcode: en
       name: Course
       description__value: '<p>Teaching with a beginning and an end that you join for the whole of: a six-week introduction, an evening course, a bootcamp, a syllabus. Never with Drop-in for the course itself. Lessons you can take one at a time are Class.</p>'
@@ -2024,7 +2024,7 @@ taxonomies:
           value: 'Exhibitions and shows of work on display, running for days or weeks.'
     -
       vid: format
-      tid: '515'
+      tid: '513'
       langcode: en
       name: Fair
       description__value: '<p>People come to meet exhibitors or to go on the rides, more than to shop: careers, jobs and volunteering fairs, comic cons, record and book fairs, funfairs. Stalls selling goods are Market. A trade show for an industry is Conference; work on display rather than for sale is Exhibition.</p>'
@@ -2088,7 +2088,7 @@ taxonomies:
           value: 'Guided tours and trails: someone leads you round, on foot, wheels or water.'
     -
       vid: format
-      tid: '517'
+      tid: '515'
       langcode: en
       name: Jam
       description__value: '<p>People playing together, whoever turns up: jam sessions, Irish and folk sessions, singarounds, electronic jams, drum circles. Taking turns at a microphone is Open Mic.</p>'
@@ -9569,7 +9569,7 @@ taxonomies:
           latlon: '50.900091,-1.187028'
     -
       vid: location
-      tid: '514'
+      tid: '512'
       langcode: en
       name: 'Wickham Community Centre'
       description__value: null
@@ -10390,7 +10390,7 @@ taxonomies:
           vid: topic_group
     -
       vid: topic
-      tid: '518'
+      tid: '516'
       langcode: en
       name: 'Culture / Music / Britpop'
       description__value: '<p>Britpop: the British guitar pop of the mid 1990s, its bands and tribute acts, Britpop nights, and the radio shows that say they play it. Indie as a wider scene is Indie; a 90s show or night that ranges across styles is Retro &amp; Decades, with Britpop related when it says so.</p>'
@@ -12239,7 +12239,7 @@ taxonomies:
   topic_group:
     -
       vid: topic_group
-      tid: '519'
+      tid: '517'
       langcode: en
       name: 'Classical, Stage & Screen'
       description__value: null
@@ -12249,7 +12249,7 @@ taxonomies:
       uuid: cdecb1bf-d0b2-4925-8925-240ea7b8dcae
     -
       vid: topic_group
-      tid: '520'
+      tid: '518'
       langcode: en
       name: 'Country, Folk & Roots'
       description__value: null
@@ -12259,7 +12259,7 @@ taxonomies:
       uuid: 70672fff-142d-4d8b-8dbc-1f9e00852251
     -
       vid: topic_group
-      tid: '521'
+      tid: '519'
       langcode: en
       name: 'Dance & Electronic'
       description__value: null
@@ -12269,7 +12269,7 @@ taxonomies:
       uuid: 064df5c8-5d3d-4cfd-81ff-86c18886e562
     -
       vid: topic_group
-      tid: '522'
+      tid: '520'
       langcode: en
       name: 'Hip Hop & Rap'
       description__value: null
@@ -12279,7 +12279,7 @@ taxonomies:
       uuid: ca67f725-4cb6-4ca3-91f5-07221b71aa4c
     -
       vid: topic_group
-      tid: '523'
+      tid: '521'
       langcode: en
       name: Latin
       description__value: null
@@ -12289,7 +12289,7 @@ taxonomies:
       uuid: f58fcd33-f1b8-4ad0-810b-7c8cd1685e64
     -
       vid: topic_group
-      tid: '524'
+      tid: '522'
       langcode: en
       name: 'Pop & Retro'
       description__value: null
@@ -12299,7 +12299,7 @@ taxonomies:
       uuid: a7f5510c-2a59-4387-8aeb-33558869a1ba
     -
       vid: topic_group
-      tid: '525'
+      tid: '523'
       langcode: en
       name: 'Reggae & Caribbean'
       description__value: null
@@ -12309,7 +12309,7 @@ taxonomies:
       uuid: b90b98a2-2603-4fbf-b355-9e3e6fbca6a9
     -
       vid: topic_group
-      tid: '526'
+      tid: '524'
       langcode: en
       name: 'Rock & Indie'
       description__value: null
@@ -12319,7 +12319,7 @@ taxonomies:
       uuid: 45f2aad0-ca63-4488-bf3a-a6555090657b
     -
       vid: topic_group
-      tid: '527'
+      tid: '525'
       langcode: en
       name: 'Soul, Funk, Jazz, Blues & R&B'
       description__value: null
@@ -12329,7 +12329,7 @@ taxonomies:
       uuid: a934ba1f-f816-472c-849e-a17a2aeb2c3f
     -
       vid: topic_group
-      tid: '528'
+      tid: '526'
       langcode: en
       name: World
       description__value: null
