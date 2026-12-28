@@ -221,6 +221,15 @@
   background-size: 120px 103.92px, cover;
 }
 
+/* Culture - Shopping */
+/* Icons: shopping-bag, storefront, tag, basket */
+.hero-art-style--culture-shopping {
+  background:
+    url('../images/hero-tiles/culture_shopping.svg') repeat,
+    linear-gradient(135deg, #6B21A8 0%, #7C3AED 50%, #A855F7 100%);
+  background-size: 120px 103.92px, cover;
+}
+
 /* Culture - Style */
 /* Icons: t-shirt, sunglasses, sneaker, coat-hanger */
 .hero-art-style--culture-style {

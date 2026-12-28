@@ -176,6 +176,7 @@ PAGE_MAP = {
     'culture_screen': ['film-strip', 'monitor-play', 'video-camera'],
     'culture_sport': ['trophy', 'football', 'medal'],
     'culture_stage': ['mask-happy', 'microphone-stage', 'ticket'],
+    'culture_shopping': ['shopping-bag', 'storefront', 'tag', 'basket'],
     'culture_style': ['t-shirt', 'sunglasses', 'sneaker', 'coat-hanger'],
     'culture_talks': ['chats', 'megaphone', 'presentation-chart'],
     'culture_technology': ['cpu', 'code', 'laptop', 'device-mobile'],

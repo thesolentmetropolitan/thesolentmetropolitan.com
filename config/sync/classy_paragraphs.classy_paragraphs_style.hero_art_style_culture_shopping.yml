@@ -1,0 +1,7 @@
+uuid: 2bd3fbbd-e4d8-4fe6-9578-b48907f87f45
+langcode: en
+status: true
+dependencies: {  }
+id: hero_art_style_culture_shopping
+label: 'Culture - Shopping'
+classes: hero-art-style--culture-shopping

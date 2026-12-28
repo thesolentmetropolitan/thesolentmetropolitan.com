@@ -198,6 +198,8 @@ ICONS=(
   "bird"
   "desk"
   "door-open"
+  "shopping-bag"
+  "basket"
 )
 
 echo "Fetching ${#ICONS[@]} unique Phosphor Bold icons..."
