@@ -20,8 +20,9 @@
  *     other a drawer that opens to its items, the buttons staying where
  *     they are. The same block in the same place on the topic's page, its sub-topics' pages and
  *     all their listings, so a choice lights a button rather than moving the
- *     reader somewhere new. Links and <details>, which need no script; js/topic-groups.js only
- *     closes the neighbour in the same line.
+ *     reader somewhere new. Links and <details>, which need no script: they
+ *     share a name, so the browser keeps one open at a time, as the menu
+ *     does. js/topic-groups.js keeps the button under the pointer still.
  */
 #}
 <div class="slnt-section-strip"{% if section_key %} data-section="{{ section_key }}"{% endif %}>
@@ -46,7 +47,7 @@
           {% if group.url %}
             <a class="slnt-subtopics__group slnt-subtopics__group--link" href="{{ group.url }}"{% if group.current %} aria-current="page"{% endif %}>{{ group.label }}</a>
           {% else %}
-            <details class="slnt-subtopics__drawer{{ group.current ? ' slnt-subtopics__drawer--current' }}"{% if group.current %} open{% endif %}>
+            <details name="slnt-subtopics" class="slnt-subtopics__drawer{{ group.current ? ' slnt-subtopics__drawer--current' }}"{% if group.current %} open{% endif %}>
               <summary class="slnt-subtopics__group"><span>{{ group.label }}</span> <span class="slnt-subtopics__count">{{ group.items|length }}<span class="visually-hidden"> {{ 'topics'|t }}</span></span></summary>
               <div class="slnt-subtopics__panel"><div class="slnt-subtopics__box"><ul class="slnt-subtopics__list">
                 {% for option in group.items %}

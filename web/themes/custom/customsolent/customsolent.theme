@@ -510,9 +510,15 @@ function customsolent_preprocess_node(array &$variables): void {
     // its label: the map then agrees with "Next:" beside it.
     $off = [];
     $off_date = '';
+    $online_that_date = FALSE;
     if (!empty($variables['event_card_date'])) {
       $x = customsolent_helpers_exception_for($node, (int) $variables['event_card_date']);
       $off = $x['venues_off'] ?? [];
+      // Online that date: at none of its venues.
+      $online_that_date = !empty($x['online']);
+      if ($online_that_date) {
+        $off = array_column($variables['where_list'] ?? [], 'name');
+      }
       $off_date = $variables['event_next_dates'][0] ?? '';
     }
     foreach ($online || !empty($variables['event_next_venues']) ? [] : ($variables['where_list'] ?? []) as $venue) {
@@ -520,7 +526,7 @@ function customsolent_preprocess_node(array &$variables): void {
         $peg = ['name' => $venue['name'], 'lat' => $venue['lat'], 'lon' => $venue['lon'], 'url' => $venue['url']];
         if (in_array($venue['name'], $off, TRUE)) {
           $peg['off'] = TRUE;
-          $peg['label'] = (string) t('@venue: not on @date', ['@venue' => $venue['name'], '@date' => $off_date]);
+          $peg['label'] = (string) t($online_that_date ? '@venue: online on @date' : '@venue: not on @date', ['@venue' => $venue['name'], '@date' => $off_date]);
         }
         $variables['venue_pegs'][] = $peg;
       }
@@ -1036,6 +1042,8 @@ function _customsolent_preprocess_event_shared_extras($node, array &$variables):
   }));
   $variables['event_break_notice'] = NULL;
   $variables['event_break_notices'] = [];
+  // The card leaves the venue out when the one date it shows is online.
+  $variables['event_next_online'] = FALSE;
   if (!$instances) {
     return;
   }
@@ -1114,6 +1122,7 @@ function _customsolent_preprocess_event_shared_extras($node, array &$variables):
       if ($x && ($text = customsolent_helpers_exception_notice($x, $instance)) !== '') {
         if ($instance['start'] === $next_start) {
           $variables['event_break_notice'] ??= $text;
+          $variables['event_next_online'] = $x['online'];
         }
         $notices[$instance['start']][] = $fmt($instance['start'], 'D j M') . ': ' . $text;
       }
@@ -1325,7 +1334,16 @@ function _customsolent_preprocess_event_rota(\Drupal\node\NodeInterface $node, a
     $day = (new \DateTimeImmutable('@' . ($row['usual_start'] ?? $row['start'])))->setTimezone(new \DateTimeZone($row['tz']))->format('Y-m-d');
     $note = '';
     foreach ($all_exceptions[$day] ?? [] as $x_row) {
-      if ($x_row['note'] !== '' && ($x_row['venue'] === NULL || in_array($x_row['venue'], $venue_tids, TRUE))) {
+      if ($x_row['venue'] !== NULL && !in_array($x_row['venue'], $venue_tids, TRUE)) {
+        continue;
+      }
+      // Online that date: said in place of the venue.
+      if ($x_row['online']) {
+        $venues = [];
+        $note = t('Online') . ($x_row['note'] !== '' ? ' (' . $x_row['note'] . ')' : '');
+        break;
+      }
+      if ($x_row['note'] !== '') {
         $note = $x_row['note'];
         break;
       }

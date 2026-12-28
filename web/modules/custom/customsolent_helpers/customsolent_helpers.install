@@ -1,0 +1,30 @@
+<?php
+
+/**
+ * @file
+ * Install and update functions for the Customsolent helpers module.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Adds "Online" to an event's changes to particular dates.
+ *
+ * A column cannot be added to a field that holds data by importing its
+ * configuration, so it is added here, before the import: the storage then
+ * already matches the sync folder.
+ */
+function customsolent_helpers_update_11001(): string {
+  $storage = \Drupal\field\Entity\FieldStorageConfig::loadByName('node', 'field_exceptions');
+  if (!$storage) {
+    return 'No field_exceptions on this site: nothing to do.';
+  }
+  if (isset($storage->getSetting('columns')['online'])) {
+    return 'field_exceptions already has "online".';
+  }
+  // The service copies the rows out, empties the tables and puts the rows
+  // back in a batch that runs after this function returns, so they cannot
+  // be counted here. It logs how many it restored.
+  \Drupal::service('custom_field.update_manager')->addColumn('node', 'field_exceptions', 'online', 'boolean');
+  return 'Added "online" to field_exceptions.';
+}

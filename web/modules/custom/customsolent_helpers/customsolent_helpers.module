@@ -605,10 +605,10 @@ function customsolent_helpers_times_text(int $start, int $end_entered, string $t
 
 /**
  * An event's changes to particular dates (field_exceptions, issue 502):
- * a date it is not on, is at another venue, or runs at other times, with
- * a note for readers. One row per date; an event at several venues may
+ * a date it is not on, is at another venue, is online, or runs at other
+ * times, with a note for readers. One row per date; an event at several venues may
  * have a row per venue ("At"). Keyed by date (Y-m-d), each a list of
- * rows {venue, not_on, new_venue, start, end, note}: venue and new_venue
+ * rows {venue, not_on, new_venue, online, start, end, note}: venue and new_venue
  * are Location term ids or NULL, start and end seconds from midnight or
  * NULL (blank = unchanged).
  *
@@ -630,6 +630,7 @@ function customsolent_helpers_event_exceptions(\Drupal\node\NodeInterface $node)
       'venue' => !empty($v['venue']) ? (int) $v['venue'] : NULL,
       'not_on' => !empty($v['not_on']),
       'new_venue' => !empty($v['new_venue']) ? (int) $v['new_venue'] : NULL,
+      'online' => !empty($v['online']),
       'start' => $seconds($v['start'] ?? NULL),
       'end' => $seconds($v['end'] ?? NULL),
       'note' => trim((string) ($v['note'] ?? '')),
@@ -643,7 +644,7 @@ function customsolent_helpers_event_exceptions(\Drupal\node\NodeInterface $node)
  * What an event changes on the day an instance falls, or NULL when
  * nothing. {date, not_on (the whole date is off), venues_off (names of
  * the venues it is not at that day, for an event at several), new_venue
- * (the Location term, or NULL), start, end (seconds from midnight, or
+ * (the Location term, or NULL), online, start, end (seconds from midnight, or
  * NULL), note}. A "not on" row naming a venue only changes the wording:
  * the date still runs at the others.
  */
@@ -658,7 +659,7 @@ function customsolent_helpers_exception_for(\Drupal\node\NodeInterface $node, in
     return NULL;
   }
   $terms = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
-  $x = ['date' => $day, 'not_on' => FALSE, 'venues_off' => [], 'new_venue' => NULL, 'start' => NULL, 'end' => NULL, 'note' => ''];
+  $x = ['date' => $day, 'not_on' => FALSE, 'venues_off' => [], 'new_venue' => NULL, 'online' => FALSE, 'start' => NULL, 'end' => NULL, 'note' => ''];
   foreach ($all[$day] as $row) {
     if ($row['not_on']) {
       if ($row['venue'] === NULL) {
@@ -671,6 +672,7 @@ function customsolent_helpers_exception_for(\Drupal\node\NodeInterface $node, in
     if ($x['new_venue'] === NULL && $row['new_venue'] !== NULL) {
       $x['new_venue'] = $terms->load($row['new_venue']);
     }
+    $x['online'] = $x['online'] || $row['online'];
     $x['start'] ??= $row['start'];
     $x['end'] ??= $row['end'];
     if ($x['note'] === '') {
@@ -711,7 +713,7 @@ function customsolent_helpers_apply_exception(array $instance, ?array $x, bool $
 
 /**
  * The line by a date for its exception: "At The Saints Pub, 7:30 - 10pm
- * (One week only)", "Not at WEA", "" when nothing worth saying (a "not
+ * (One week only)", "Online (Zoom)", "Not at WEA", "" when nothing worth saying (a "not
  * on" date has no instance to put a line by). $instance has had
  * customsolent_helpers_apply_exception() applied.
  */
@@ -722,6 +724,9 @@ function customsolent_helpers_exception_notice(array $x, array $instance): strin
   }
   if ($x['new_venue']) {
     $parts[] = t('At @venue', ['@venue' => $x['new_venue']->getName()]);
+  }
+  if ($x['online']) {
+    $parts[] = t('Online');
   }
   if ($x['start'] !== NULL || $x['end'] !== NULL) {
     $times = customsolent_helpers_times_text($instance['start'], $instance['end_entered'], $instance['tz']);

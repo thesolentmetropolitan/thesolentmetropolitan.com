@@ -1133,10 +1133,10 @@ summary.slnt-subtopics__group::-webkit-details-marker {
    placed in the grid separately: the contents take a whole line of their
    own under the button's line, and `dense` lets the buttons after it keep
    their places beside it. So a button is always where it was, and a second
-   click closes what the first one opened. (For the same reason opening one
-   drawer closes only its neighbours in the line, js/topic-groups.js: one
-   closing above would pull the page up.) A browser without ::details-content opens the drawer inside its
-   own box instead. */
+   click closes what the first one opened. One drawer is open at a time, as in
+   the menu; when the one that closes is above, js/topic-groups.js scrolls
+   the page to match. A browser without ::details-content opens the drawer
+   inside its own box instead. */
 @supports selector(::details-content) {
   .slnt-subtopics__groups {
     grid-auto-flow: dense;

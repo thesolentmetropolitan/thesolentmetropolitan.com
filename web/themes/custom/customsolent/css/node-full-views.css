@@ -513,6 +513,10 @@
 }
 
 .slnt-station-today__earlier > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  list-style: none;
   width: fit-content;
   padding: 0.3rem 0;
   font-family: 'Atkinson Hyperlegible Next', sans-serif;
@@ -520,6 +524,29 @@
   font-weight: 700;
   color: var(--solent-blue, #2c4f6e);
   cursor: pointer;
+}
+
+.slnt-station-today__earlier > summary::-webkit-details-marker {
+  display: none;
+}
+
+.slnt-station-today__chevron {
+  flex: none;
+  width: 0.9em;
+  height: 1em;
+  overflow: visible;
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+.slnt-station-today__earlier[open] > summary > .slnt-station-today__chevron {
+  transform: rotate(-180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slnt-station-today__chevron {
+    transition: transform 0.4s ease;
+  }
 }
 
 .slnt-station-today__earlier > summary:hover {

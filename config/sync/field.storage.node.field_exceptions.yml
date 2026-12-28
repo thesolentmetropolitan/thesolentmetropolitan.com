@@ -37,6 +37,10 @@ settings:
       name: note
       type: string
       length: 255
+    online:
+      name: online
+      type: boolean
+      size: tiny
 module: custom_field
 locked: false
 cardinality: -1

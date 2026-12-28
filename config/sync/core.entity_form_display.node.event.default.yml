@@ -86,14 +86,18 @@ content:
           weight: 3
           type: entity_reference_autocomplete
           settings: {  }
-        start:
+        online:
           weight: 4
-          type: time_widget
-        end:
+          type: checkbox
+          settings: {  }
+        start:
           weight: 5
           type: time_widget
-        note:
+        end:
           weight: 6
+          type: time_widget
+        note:
+          weight: 7
           type: text
     third_party_settings: {  }
   field_format:

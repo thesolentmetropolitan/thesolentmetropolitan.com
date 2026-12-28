@@ -161,7 +161,10 @@
         <h3 class="slnt-station-today__day">{{ _day.date }}</h3>
         {% if _day.earlier %}
           <details class="slnt-station-today__earlier">
-            <summary>{{ 'Earlier today'|t }} ({% trans %}1 show{% plural _day.earlier|length %}{{ count }} shows{% endtrans %})</summary>
+            <summary>{{ 'Earlier today'|t }} ({% trans %}1 show{% plural _day.earlier|length %}{{ count }} shows{% endtrans %})
+              {# The main menu's chevron: down when closed, up when open. #}
+              <svg class="slnt-station-today__chevron" aria-hidden="true" focusable="false"><use href="#tvip-down-triangle"></use></svg>
+            </summary>
             {{ _self.programmes(_day.earlier, station) }}
           </details>
         {% endif %}

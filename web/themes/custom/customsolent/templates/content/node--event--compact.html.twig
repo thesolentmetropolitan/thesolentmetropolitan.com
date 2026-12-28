@@ -151,7 +151,7 @@
         </div>
       {% endif %}
 
-      {% if where_list is not empty %}
+      {% if where_list is not empty and not event_next_online|default(false) %}
         <div class="slnt-event-compact__row slnt-event-compact__where">
           <span class="slnt-event-compact__icon" aria-hidden="true">
             {# Phosphor map-pin — matches the event teaser. #}
