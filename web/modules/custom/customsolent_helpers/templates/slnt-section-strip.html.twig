@@ -20,7 +20,8 @@
  *     other a drawer that opens to its items, the buttons staying where
  *     they are. The same block in the same place on the topic's page, its sub-topics' pages and
  *     all their listings, so a choice lights a button rather than moving the
- *     reader somewhere new. Links and <details>: nothing here needs a script.
+ *     reader somewhere new. Links and <details>, which need no script; js/topic-groups.js only
+ *     closes the neighbour in the same line.
  */
 #}
 <div class="slnt-section-strip"{% if section_key %} data-section="{{ section_key }}"{% endif %}>
@@ -37,6 +38,7 @@
   </nav>
   {% endif %}
   {% if subtopics %}
+    {{ attach_library('customsolent/topic-groups') }}
     <nav class="slnt-subtopics" aria-labelledby="slnt-subtopics-heading">
       <h2 class="slnt-subtopics__heading" id="slnt-subtopics-heading">{{ subtopics.heading }}</h2>
       <div class="slnt-subtopics__groups">
@@ -47,7 +49,6 @@
             <details class="slnt-subtopics__drawer"{% if group.current %} open{% endif %}>
               <summary class="slnt-subtopics__group"><span>{{ group.label }}</span> <span class="slnt-subtopics__count">{{ group.items|length }}<span class="visually-hidden"> {{ 'topics'|t }}</span></span></summary>
               <div class="slnt-subtopics__panel"><div class="slnt-subtopics__box"><ul class="slnt-subtopics__list">
-                <li class="slnt-subtopics__of" aria-hidden="true">{{ group.label }}</li>
                 {% for option in group.items %}
                   <li><a class="slnt-subtopics__item" href="{{ option.url }}"{% if option.current %} aria-current="page"{% endif %}>{{ option.label }}</a></li>
                 {% endfor %}

@@ -50,6 +50,15 @@ global:
     - core/drupal
     - core/jquery
 
+# Topic groups under the section strip (Music): one open per line. Attached by
+# slnt-section-strip.html.twig when a topic has groups.
+topic-groups:
+  js:
+    js/topic-groups.js: { defer: true }
+  dependencies:
+    - core/drupal
+    - core/once
+
 # Explore / Locations: Leaflet 1.9.4 (BSD-2-Clause, in leaflet/) over
 # OpenStreetMap tiles, and the places map behaviour. Attached by the
 # Location map paragraph only.

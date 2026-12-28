@@ -1059,9 +1059,26 @@ summary.slnt-subtopics__group::-webkit-details-marker {
   transform: translateY(0.12em) rotate(225deg);
 }
 
+/* Open: the button and its topics are one shape in the sub-menu's colour for
+   the page you are on. */
 .slnt-subtopics__drawer[open] > .slnt-subtopics__group {
-  background: var(--solent-blue, #2c4f6e);
+  position: relative;
+  border-color: var(--magenta-dark, #a30065);
+  border-radius: 4px 4px 0 0;
+  background: var(--magenta-dark, #a30065);
   color: #fff;
+}
+
+/* The join: over the space between the button and its topics, and a corner's
+   depth into them. */
+.slnt-subtopics__drawer[open] > .slnt-subtopics__group::before {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: -1px;
+  right: -1px;
+  height: calc(0.45rem + 4px);
+  background: var(--magenta-dark, #a30065);
 }
 
 .slnt-subtopics__drawer[open] .slnt-subtopics__count {
@@ -1071,9 +1088,9 @@ summary.slnt-subtopics__group::-webkit-details-marker {
 /* A heavier edge, not the open drawer's fill: one just closed is still
    under the pointer and must look closed. */
 @media (hover: hover) {
-  .slnt-subtopics__group:hover,
+  .slnt-subtopics__drawer:not([open]) > .slnt-subtopics__group:hover,
   .layout-content a.slnt-subtopics__group:hover {
-    box-shadow: inset 0 0 0 1px var(--solent-blue, #2c4f6e);
+    box-shadow: inset 0 0 0 1px currentColor;
     text-decoration: none;
   }
 }
@@ -1091,20 +1108,9 @@ summary.slnt-subtopics__group::-webkit-details-marker {
 
 .slnt-subtopics__box {
   margin-bottom: 0.45rem;
-  padding: 0.7rem;
-  border: 1px solid var(--solent-blue, #2c4f6e);
+  padding: 0.75rem;
   border-radius: 4px;
-  background: #fff;
-}
-
-/* Whose drawer it is, at the head of its topics: two in one line can be
-   open together. */
-.slnt-subtopics__of {
-  align-self: center;
-  margin-right: 0.3rem;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--solent-blue, #2c4f6e);
+  background: var(--magenta-dark, #a30065);
 }
 
 /* Nothing moves under the pointer. The drawer's button and its contents are
@@ -1112,8 +1118,8 @@ summary.slnt-subtopics__group::-webkit-details-marker {
    own under the button's line, and `dense` lets the buttons after it keep
    their places beside it. So a button is always where it was, and a second
    click closes what the first one opened. (For the same reason opening one
-   drawer does not close another: a drawer closing above would pull the
-   page up.) A browser without ::details-content opens the drawer inside its
+   drawer closes only its neighbours in the line, js/topic-groups.js: one
+   closing above would pull the page up.) A browser without ::details-content opens the drawer inside its
    own box instead. */
 @supports selector(::details-content) {
   .slnt-subtopics__groups {
@@ -1171,6 +1177,7 @@ a.slnt-subtopics__item {
   padding: 0.4em 0.9em;
   border: 1px solid var(--solent-blue, #2c4f6e);
   border-radius: 4px;
+  background: #fff;
   font-size: 0.82rem;
   font-weight: 500;
   line-height: 1.3;
@@ -1179,9 +1186,11 @@ a.slnt-subtopics__item {
   transition: background-color 0.15s, color 0.15s;
 }
 
+/* The one you are on: the box's own colour inside a white edge. */
 .layout-content a.slnt-subtopics__item[aria-current] {
   background: var(--magenta-dark, #a30065);
-  border-color: var(--magenta-dark, #a30065);
+  border-color: #fff;
+  box-shadow: inset 0 0 0 1px #fff;
   color: #fff;
   font-weight: 600;
 }
@@ -1191,6 +1200,12 @@ a.slnt-subtopics__item {
   background: var(--solent-blue, #2c4f6e);
   color: #f5b0d8;
   text-decoration: none;
+}
+
+/* On the box's colour a dark ring would not show. */
+.layout-content a.slnt-subtopics__item:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
 }
 
 .layout-content a.slnt-subtopics__item[aria-current]:hover {
