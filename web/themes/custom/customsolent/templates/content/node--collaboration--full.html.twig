@@ -35,7 +35,7 @@
 
     <h1 class="slnt-node-full__title">{{ label }}</h1>
     <div class="slnt-node-full__kind-line">
-      {% include '@customsolent/components/kind-label.html.twig' with { label: 'Collaboration'|t, icon: 'users', after: '' } only %}
+      {% include '@customsolent/components/kind-label.html.twig' with { label: 'Collaboration'|t, icon: 'users', after: '', url: type_home_url, topic: primary_topic_chain|default(null) } only %}
     </div>
 
   </div>

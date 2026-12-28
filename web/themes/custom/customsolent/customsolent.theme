@@ -111,6 +111,12 @@ function customsolent_preprocess_slnt_topic_listing(array &$variables): void {
     }
   }
   $variables['strip'] = $node ? _customsolent_build_section_strip($node, (string) $variables['listing_type']) : NULL;
+  // A listing with nothing in it says so: the strip names the kinds that
+  // have something, so this page's kind is current in it or is empty.
+  $variables['nothing_note'] = NULL;
+  if ($node && $variables['strip'] && !array_filter($variables['strip']['#items'], fn(array $item) => $item['current'])) {
+    $variables['nothing_note'] = t('Nothing under @topic here at the moment.', ['@topic' => $node->label()]);
+  }
   $variables['back_url'] = $node ? $node->toUrl()->toString() : NULL;
   $variables['back_label'] = $node ? $node->label() : NULL;
   // A topic's Local radio page lists the shows tagged with the topic, a
@@ -3453,8 +3459,12 @@ function _customsolent_build_section_strip($node, string $current): ?array {
       $items[] = ['key' => $key, 'label' => $kind['label'], 'url' => $base . '/' . $key, 'count' => $stats[$kind['stat']]];
     }
   }
+  $subtopics = _customsolent_subtopic_buttons($context['term']);
   if (count($items) < 2) {
-    return NULL;
+    if (!$subtopics) {
+      return NULL;
+    }
+    $items = [];
   }
   foreach ($items as &$item) {
     $item['current'] = ($item['key'] === $current);
@@ -3468,10 +3478,100 @@ function _customsolent_build_section_strip($node, string $current): ?array {
     '#items' => $items,
     '#label' => t('@topic section', ['@topic' => $node->label()]),
     '#section_key' => $context['section_key'],
+    '#subtopics' => $subtopics,
     '#cache' => [
-      'tags' => $tags,
+      'tags' => array_merge($tags, ['taxonomy_term_list:topic']),
+      // The buttons keep the address's other choices (dates, format).
+      'contexts' => $subtopics ? ['url.path', 'url.query_args'] : ['url.path'],
       'max-age' => max(60, $midnight - \Drupal::time()->getRequestTime()),
     ],
+  ];
+}
+
+/**
+ * How many sub-topics the sidebar's list can carry. A topic with more (Music
+ * and its fifty genres) shows them as buttons under the section strip
+ * instead, and the sidebar stays a list of the section's topics.
+ */
+const CUSTOMSOLENT_SUBTOPICS_IN_SIDEBAR = 12;
+
+/**
+ * Whether a topic below its section root has too many sub-topics for the
+ * sidebar's list.
+ */
+function _customsolent_topic_has_subtopic_buttons($term): bool {
+  $storage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+  return $term && $storage->loadParents($term->id())
+    && count($storage->loadChildren($term->id())) > CUSTOMSOLENT_SUBTOPICS_IN_SIDEBAR;
+}
+
+/**
+ * The sub-topic buttons for a topic's page, or for the page of one of its
+ * sub-topics: "All Music", then the dozen with the most on the site, and the
+ * rest under "More in Music", both in alphabetical order. The one the reader
+ * is on is always among the first. NULL when the sidebar's list will do.
+ */
+function _customsolent_subtopic_buttons($term): ?array {
+  if (!$term) {
+    return NULL;
+  }
+  $parent = $term;
+  if (!_customsolent_topic_has_subtopic_buttons($parent)) {
+    $parents = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadParents($term->id());
+    $parent = reset($parents) ?: NULL;
+    if (!_customsolent_topic_has_subtopic_buttons($parent)) {
+      return NULL;
+    }
+  }
+  $current = (int) $term->id();
+  $children = _customsolent_load_topic_children_sorted($parent->id());
+  $tids = array_map(fn($child) => (int) $child->id(), $children);
+
+  // How much is published under each, as its primary or a related topic.
+  $nids = [];
+  foreach (['field_primary_topic', 'field_related_topics'] as $field) {
+    $query = \Drupal::database()->select('node__' . $field, 'f');
+    $query->join('node_field_data', 'n', 'n.nid = f.entity_id AND n.status = 1');
+    $query->condition('f.' . $field . '_target_id', $tids, 'IN');
+    $query->addField('f', $field . '_target_id', 'tid');
+    $query->addField('f', 'entity_id', 'nid');
+    foreach ($query->execute() as $row) {
+      $nids[(int) $row->tid][(int) $row->nid] = TRUE;
+    }
+  }
+  $counts = [];
+  foreach ($tids as $tid) {
+    $counts[$tid] = count($nids[$tid] ?? []);
+  }
+  arsort($counts);
+  $first = array_slice($counts, 0, CUSTOMSOLENT_SUBTOPICS_IN_SIDEBAR, TRUE) + [$current => 0];
+
+  $label = _customsolent_strip_term_prefix($parent->getName());
+  $main = [[
+    'label' => t('All @topic', ['@topic' => $label]),
+    'url' => _customsolent_topic_option_url((int) $parent->id(), TRUE),
+    'current' => $current === (int) $parent->id(),
+  ]];
+  $more = [];
+  foreach ($children as $child) {
+    $tid = (int) $child->id();
+    $button = [
+      'label' => _customsolent_strip_term_prefix($child->getName()),
+      'url' => _customsolent_topic_option_url($tid, TRUE),
+      'current' => $tid === $current,
+    ];
+    if (isset($first[$tid])) {
+      $main[] = $button;
+    }
+    else {
+      $more[] = $button;
+    }
+  }
+  return [
+    'heading' => t('Topics in @topic', ['@topic' => $label]),
+    'main' => $main,
+    'more' => $more,
+    'more_label' => t('@count more in @topic', ['@count' => count($more), '@topic' => $label]),
   ];
 }
 
@@ -4178,6 +4278,15 @@ function _customsolent_apply_filter_options_to_variables(array &$variables, arra
     $context = _customsolent_topic_context_for_term($root, TRUE) + ['page_term' => $context['term']];
     $active_filter_tid ??= (int) $context['page_term']->id();
     $all_url = _customsolent_topic_nav_url((int) $root->id());
+    // A topic with a great many sub-topics shows them as buttons under the
+    // section strip (_customsolent_subtopic_buttons()), not in this list.
+    $term_storage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+    foreach ($context['filter_options'] as &$option) {
+      if (!empty($option['children']) && _customsolent_topic_has_subtopic_buttons($term_storage->load($option['tid']))) {
+        $option['children'] = [];
+      }
+    }
+    unset($option);
   }
   $filter_options = $context['filter_options'];
   foreach ($filter_options as &$option) {
@@ -4864,6 +4973,9 @@ function _customsolent_preprocess_format_extras($node, array &$variables): void 
   $variables['format_labels'] = [];
   $variables['setting_label'] = NULL;
   $variables['setting_key'] = NULL;
+  // A programme (EPG) says "Programme on Voice FM" on its card, so
+  // "Broadcast · Online" would only repeat it; any other format still prints.
+  $is_programme = \Drupal::moduleHandler()->moduleExists('epg') && epg_is_programme($node);
   if ($node->hasField('field_format') && !$node->get('field_format')->isEmpty()) {
     $terms = $node->get('field_format')->referencedEntities();
     usort($terms, static fn($a, $b) => [(int) $a->getWeight(), $a->label()] <=> [(int) $b->getWeight(), $b->label()]);
@@ -4875,7 +4987,8 @@ function _customsolent_preprocess_format_extras($node, array &$variables): void 
     $page_format = \Drupal::routeMatch()->getRouteName() === 'customsolent_helpers.format_listing'
       ? customsolent_helpers_active_format_tid() : NULL;
     foreach ($terms as $term) {
-      if ($page_format && (int) $term->id() === $page_format) {
+      if (($page_format && (int) $term->id() === $page_format)
+        || ($is_programme && (int) $term->id() === epg_programme_format_tid())) {
         $variables['#cache']['tags'][] = 'taxonomy_term:' . $term->id();
         continue;
       }
@@ -4902,7 +5015,8 @@ function _customsolent_preprocess_format_extras($node, array &$variables): void 
       $variables['#cache']['tags'][] = 'taxonomy_term:' . $term->id();
     }
   }
-  if ($node->hasField('field_setting') && !$node->get('field_setting')->isEmpty()) {
+  if ($node->hasField('field_setting') && !$node->get('field_setting')->isEmpty()
+    && !($is_programme && $node->get('field_setting')->value === 'online')) {
     $item = $node->get('field_setting')->first();
     $allowed = $item->getFieldDefinition()->getFieldStorageDefinition()->getSetting('allowed_values') ?? [];
     $variables['setting_key'] = (string) $item->value;
@@ -4920,9 +5034,12 @@ function _customsolent_preprocess_format_extras($node, array &$variables): void 
  * Sets:
  *   - related_topic_chains — list of {chain: [{label, url, color}], primary,
  *     color} where color is the section colour of the chain's top term.
+ *   - primary_topic_chain — the primary's entry of that list, or NULL, for
+ *     the line under the title (components/kind-label.html.twig).
  */
 function _customsolent_preprocess_related_topics($node, array &$variables): void {
   $variables['related_topic_chains'] = [];
+  $variables['primary_topic_chain'] = NULL;
   $seen = [];
   // A programme (EPG) does not repeat its station's own topic (Media &
   // Publishing): the kicker says what it is. Topics the editor gives the
@@ -4952,6 +5069,7 @@ function _customsolent_preprocess_related_topics($node, array &$variables): void
   };
   if ($node->hasField('field_primary_topic') && !$node->get('field_primary_topic')->isEmpty()) {
     $add($node->get('field_primary_topic')->entity, TRUE);
+    $variables['primary_topic_chain'] = $variables['related_topic_chains'][0] ?? NULL;
   }
   if ($node->hasField('field_related_topics')) {
     foreach ($node->get('field_related_topics')->referencedEntities() as $term) {

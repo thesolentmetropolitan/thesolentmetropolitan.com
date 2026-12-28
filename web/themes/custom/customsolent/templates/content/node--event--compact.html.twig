@@ -175,9 +175,16 @@
         </div>
       {% endif %}
 
+      {# A programme (EPG): one line that says it is one, "Programme on
+         Voice FM", after a radio set, in place of the organiser. #}
+      {% if organiser_label and is_programme %}
+        <div class="slnt-event-compact__row slnt-event-compact__programme">
+          <span class="slnt-event-compact__icon" aria-hidden="true">{% include '@customsolent/components/radio-icon.html.twig' only %}</span>
+          <span class="slnt-event-compact__value">{{ 'Programme on @station'|t({'@station': organiser_label}) }}</span>
+        </div>
       {# Organiser — plain text inside the card link (the organisation is
          linked on the event page). #}
-      {% if organiser_label %}
+      {% elseif organiser_label %}
         <div class="slnt-event-compact__row slnt-event-compact__organiser">
           <span class="slnt-event-compact__icon" aria-hidden="true">
             {# Feather "users" (MIT) — matches the teaser's organiser row. #}

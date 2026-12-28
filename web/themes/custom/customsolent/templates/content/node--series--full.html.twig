@@ -48,7 +48,7 @@
 
     {# "SERIES", close under the title. #}
     <div class="slnt-node-full__kind-line">
-      {% include '@customsolent/components/kind-label.html.twig' with { label: 'Series'|t, icon: 'layers', after: '' } only %}
+      {% include '@customsolent/components/kind-label.html.twig' with { label: 'Series'|t, icon: 'layers', after: '', url: type_home_url, topic: primary_topic_chain|default(null) } only %}
     </div>
 
     {# Format and setting, above the date range as on the cards (issue 485). #}

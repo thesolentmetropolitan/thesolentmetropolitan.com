@@ -61,12 +61,12 @@
        an organiser. #}
     {% if not station %}
       <div class="slnt-node-full__kind-line">
-        {% include '@customsolent/components/kind-label.html.twig' with { label: 'Organisation'|t, icon: 'users', after: '' } only %}
+        {% include '@customsolent/components/kind-label.html.twig' with { label: 'Organisation'|t, icon: 'users', after: '', url: listing_url|default(''), topic: primary_topic_chain|default(null) } only %}
       </div>
     {% endif %}
     {% if station %}
         <div class="slnt-node-full__kind-line">
-          {% include '@customsolent/components/kind-label.html.twig' with { label: station.kind_label, icon: 'radio', after: '' } only %}
+          {% include '@customsolent/components/kind-label.html.twig' with { label: station.kind_label, icon: 'radio', after: '', url: station.guide_url, topic: primary_topic_chain|default(null) } only %}
         </div>
         {% if station.tune_in %}
         <div class="slnt-node-full__station">

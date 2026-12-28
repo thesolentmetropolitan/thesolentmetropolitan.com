@@ -73,18 +73,20 @@
     {# Title #}
     <h1 class="slnt-node-full__title">{{ label }}</h1>
 
-    {# A programme (EPG) says what it is close under its title. #}
-    {% if is_programme %}
-      <div class="slnt-node-full__kind-line">
-        {% include '@customsolent/components/kind-label.html.twig' with { label: 'Programme'|t, icon: 'radio', after: '' } only %}
-      </div>
-    {% endif %}
+    {# "EVENT in CULTURE / DANCE": what it is and where it belongs, close
+       under the title, both links. A programme (EPG) leads to the guide. #}
+    <div class="slnt-node-full__kind-line">
+      {% if is_programme %}
+        {% include '@customsolent/components/kind-label.html.twig' with { label: 'Programme'|t, icon: 'radio', after: '', url: guide_url, topic: primary_topic_chain|default(null) } only %}
+      {% else %}
+        {% include '@customsolent/components/kind-label.html.twig' with { label: 'Event'|t, icon: '', after: '', url: events_url, topic: primary_topic_chain|default(null) } only %}
+      {% endif %}
+    </div>
 
-    {# "EVENT: Workshop · Online": the kind of page, then the format and
-       setting, above the date as on the cards (issue 485). A programme's
-       kicker already says what it is: no format line. #}
+    {# "Workshop · Online": the format and setting, plain, above the date as
+       on the cards (issue 485). A programme has said what it is: none. #}
     {% if not is_programme %}
-      {% include '@customsolent/components/format-line.html.twig' with { kind: 'Event'|t, format_labels: format_labels, setting_label: setting_label, setting_key: setting_key, extra_labels: facet_labels|default([]), variant: 'full', show_indoor: true } only %}
+      {% include '@customsolent/components/format-line.html.twig' with { format_labels: format_labels, setting_label: setting_label, setting_key: setting_key, extra_labels: facet_labels|default([]), variant: 'full', show_indoor: true } only %}
     {% endif %}
 
     {# A programme's station, read on from its date: " on Unity 101". #}

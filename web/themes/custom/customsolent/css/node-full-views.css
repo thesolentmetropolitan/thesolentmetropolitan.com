@@ -727,7 +727,9 @@
    is reached from the foot). */
 .slnt-node-full__kind {
   display: inline-flex;
-  align-items: center;
+  /* On the words' baseline, so what follows ("in CULTURE / MUSIC") sits
+     level with them; the icon centres itself. */
+  align-items: baseline;
   gap: 0.35em;
   font-family: 'Atkinson Hyperlegible Next', sans-serif;
   font-size: 0.8rem;
@@ -739,6 +741,7 @@
 
 .slnt-node-full__kind-icon {
   display: inline-flex;
+  align-self: center;
 }
 
 .slnt-node-full__kind-icon svg {
@@ -752,20 +755,48 @@
   color: var(--text-mid, #444);
 }
 
-/* "EVENT:" opening the format line. */
-.slnt-format-line__kind {
-  color: var(--solent-blue, #2c4f6e);
-  font-weight: 800;
-  letter-spacing: 0.04em;
+/* The kind and the topics are the only links near the title: a hairline at
+   rest says so, beside the plain line beneath them; it thickens on hover.
+   Doubled selectors beat `.layout-content a`. */
+.layout-content a.slnt-node-full__kind-link {
+  color: inherit;
+}
+.layout-content a.slnt-node-full__kind-link,
+.layout-content .slnt-node-full__kind-topic a.slnt-topic-chain__term {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.layout-content a.slnt-node-full__kind-link:hover,
+.layout-content a.slnt-node-full__kind-link:focus-visible,
+.layout-content .slnt-node-full__kind-topic a.slnt-topic-chain__term:hover,
+.layout-content .slnt-node-full__kind-topic a.slnt-topic-chain__term:focus-visible {
+  text-decoration-thickness: 2px;
+}
+.slnt-node-full__kind-in {
+  font-size: 0.85rem;
+  color: var(--text-mid, #444);
+}
+.slnt-node-full__kind-topic {
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
 }
 
 /* The kind on a line of its own tight under the title (a station, a
-   programme, a series, a collaboration; an event's "EVENT: Workshop"
-   format line the same), so it is read with the name; what follows (how
+   programme, an event, a series, a collaboration), so it is read with the name; what follows (how
    to tune in, the dates) starts further down (Rob, 30 Nov 2026). */
-.slnt-node-full__kind-line,
-.slnt-format-line--full.slnt-format-line--kind {
+.slnt-node-full__kind-line {
   margin: -0.3rem 0 1.1rem;
+  font-family: 'Atkinson Hyperlegible Next', sans-serif;
+}
+
+/* What it is like ("Class · Drop-in") belongs with what it is. */
+.slnt-node-full__kind-line:has(+ .slnt-format-line) {
+  margin-bottom: 0.35rem;
+}
+.slnt-node-full__kind-line + .slnt-format-line--full {
+  margin-bottom: 1.1rem;
 }
 
 /* ── The ways on at the foot (components/more-links) ──

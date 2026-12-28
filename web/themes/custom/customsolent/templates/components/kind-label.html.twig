@@ -1,18 +1,25 @@
 {#
 /**
  * @file
- * What kind of page this is, under its title: "SERIES", "COLLABORATION",
- * "RADIO STATION", "EVENT", "ARTICLE". Plain text, not a link (Rob, 30 Nov
- * 2026: once a reader is on the page there are enough things to click; the
- * way to the listing is a link at the foot, components/more-links). The
- * kicker's voice (small capitals in the site blue), with the kind's icon
- * where it has one.
+ * What kind of page this is and where it belongs, under its title: "EVENT
+ * in CULTURE / DANCE", "PROGRAMME in CULTURE / MUSIC", "ORGANISATION in
+ * LIVING / COMMUNITY". The reader's bearings: the kind is the way to all of
+ * that kind, the topics the way to more on the subject, and nothing else
+ * near the title is a link (Rob, 28 Dec 2026). What the thing is like
+ * (Class · Drop-in · Indoor) is the line beneath, plain.
+ *
+ * The kind keeps the kicker's voice (small capitals in the site blue), with
+ * its icon where it has one; the topics are drawn as at the foot of the
+ * page (components/topics-list), in their section's colour.
  *
  * Variables:
  *   - label: the kind, as words ("Radio station")
- *   - icon:  'layers' (series), 'users' (collaboration), 'radio' (station),
- *            or empty for none
+ *   - icon:  'layers' (series), 'users' (organisation, collaboration),
+ *            'radio' (station, programme), or empty for none
  *   - after: what follows on the line, ':' or '·' or empty
+ *   - url:   optional, the listing of this kind; without it the kind is text
+ *   - topic: optional, the primary topic {chain: [{label, url}], color}
+ *            (primary_topic_chain from _customsolent_preprocess_related_topics())
  */
 #}
 <span class="slnt-node-full__kind">
@@ -21,8 +28,21 @@
   {%- elseif icon == 'users' -%}
     <span class="slnt-node-full__kind-icon" aria-hidden="true">{# Feather "users" (MIT), the collaboration icon on cards. #}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
   {%- elseif icon == 'radio' -%}
-    <span class="slnt-node-full__kind-icon" aria-hidden="true">{# Phosphor radio. #}<svg viewBox="0 0 256 256" fill="currentColor"><path d="M216,76H77.17L201.46,38.26a12,12,0,1,0-6.92-23l-152,46A12,12,0,0,0,40,76H40A20,20,0,0,0,20,96V200a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V96A20,20,0,0,0,216,76Zm-4,120H44V100H212ZM88,120a32,32,0,1,0,32,32A32,32,0,0,0,88,120Zm0,40a8,8,0,1,1,8-8A8,8,0,0,1,88,160Zm56-24a12,12,0,0,1,12-12h24a12,12,0,0,1,0,24H156A12,12,0,0,1,144,136Zm0,40a12,12,0,0,1,12-12h24a12,12,0,0,1,0,24H156A12,12,0,0,1,144,176Z"/></svg></span>
+    <span class="slnt-node-full__kind-icon" aria-hidden="true">{% include '@customsolent/components/radio-icon.html.twig' only %}</span>
   {%- endif -%}
-  <span class="slnt-node-full__kind-text">{{ label }}{% if after == ':' %}:{% endif %}</span>
+  {%- if url|default('') -%}
+    <a class="slnt-node-full__kind-text slnt-node-full__kind-link" href="{{ url }}">{{ label }}</a>
+  {%- else -%}
+    <span class="slnt-node-full__kind-text">{{ label }}{% if after == ':' %}:{% endif %}</span>
+  {%- endif %}
   {%- if after == '·' %}<span class="slnt-node-full__kind-sep" aria-hidden="true"> · </span>{% endif -%}
 </span>
+{%- if topic|default(null) %}
+  <span class="slnt-node-full__kind-in"> {{ 'in'|t }} </span>
+  <span class="slnt-topic-chain slnt-node-full__kind-topic"{% if topic.color %} style="--slnt-chain-color: {{ topic.color }}"{% endif %}>
+    {%- for term in topic.chain -%}
+      <a href="{{ term.url }}" class="slnt-topic-chain__term">{{ term.label }}</a>
+      {%- if not loop.last %}<span class="slnt-topic-chain__sep" aria-hidden="true"> / </span>{% endif -%}
+    {%- endfor -%}
+  </span>
+{%- endif %}

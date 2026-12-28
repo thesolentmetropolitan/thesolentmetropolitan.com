@@ -67,6 +67,8 @@ function customsolent_helpers_theme($existing, $type, $theme, $path) {
         'items' => [],
         'label' => NULL,
         'section_key' => NULL,
+        // The topic's sub-topics as buttons, where it has a great many.
+        'subtopics' => NULL,
       ],
     ],
     'in_kicker' => [

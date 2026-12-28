@@ -10,6 +10,7 @@
  *   - heading: "Events" / "Organisations & links" — the page's one h1
  *   - listing: the View Display paragraph in listing_page mode (full list,
  *     topic filter, one pager)
+ *   - nothing_note: a sentence when the topic has nothing of this kind
  *   - trail_ancestors: fallback breadcrumb, used only when the section
  *     page has no banner
  *   - section_key: culture / sectors / living / …
@@ -27,6 +28,7 @@
       } only %}
     {% endif %}
     <h1 class="slnt-topic-listing__title">{{ heading }}</h1>
+    {% if nothing_note %}<p class="slnt-topic-listing__intro">{{ nothing_note }}</p>{% endif %}
     {% if intro %}<p class="slnt-topic-listing__intro">{{ intro }}</p>{% endif %}
   </header>
   {{ listing }}

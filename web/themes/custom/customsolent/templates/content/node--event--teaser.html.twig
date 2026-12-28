@@ -130,8 +130,15 @@
       </div>
     {% endif %}
 
+    {# A programme (EPG): one line that says it is one, "Programme on
+       Voice FM", after a radio set, in place of the organiser. #}
+    {% if organiser_label and is_programme %}
+      <div class="slnt-event-teaser__row slnt-event-teaser__programme">
+        <span class="slnt-event-teaser__icon" aria-hidden="true">{% include '@customsolent/components/radio-icon.html.twig' only %}</span>
+        <span class="slnt-event-teaser__value">{{ 'Programme on'|t }} {% for org in organisers %}<a href="{{ org.url }}" class="slnt-event-teaser__organiser-link">{{ org.label }}</a>{% if not loop.last %}{{ loop.index == organisers|length - 1 ? ' ' ~ 'and'|t ~ ' ' : ', ' }}{% endif %}{% endfor %}</span>
+      </div>
     {# Organiser — the organisation running it, linked. #}
-    {% if organiser_label %}
+    {% elseif organiser_label %}
       <div class="slnt-event-teaser__row slnt-event-teaser__organiser">
         <span class="slnt-event-teaser__icon" aria-hidden="true">
           {# Feather "users" (MIT). #}

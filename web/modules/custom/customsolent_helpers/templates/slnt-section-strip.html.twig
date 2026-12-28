@@ -14,9 +14,16 @@
  *   - items: [{ key, label, url, count|null, current }]
  *   - label: accessible name for the nav, e.g. "Music section"
  *   - section_key: culture / sectors / living
+ *   - subtopics: NULL, or, for a topic with too many sub-topics for the
+ *     sidebar (Music has fifty), {heading, main: [{label, url, current}],
+ *     more: [the same], more_label}. The same buttons in the same place on
+ *     the topic's page, its sub-topics' pages and all their listings, so a
+ *     choice lights a button rather than moving the reader somewhere new.
+ *     Links and a <details>: nothing here needs a script.
  */
 #}
 <div class="slnt-section-strip"{% if section_key %} data-section="{{ section_key }}"{% endif %}>
+  {% if items %}
   <nav class="slnt-section-strip__nav" aria-label="{{ label }}">
     {% for item in items %}
       <a class="slnt-section-strip__item" href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>
@@ -27,4 +34,24 @@
       </a>
     {% endfor %}
   </nav>
+  {% endif %}
+  {% if subtopics %}
+    <nav class="slnt-subtopics" aria-label="{{ subtopics.heading }}">
+      <ul class="slnt-subtopics__list">
+        {% for option in subtopics.main %}
+          <li><a class="slnt-subtopics__item" href="{{ option.url }}"{% if option.current %} aria-current="page"{% endif %}>{{ option.label }}</a></li>
+        {% endfor %}
+      </ul>
+      {% if subtopics.more %}
+        <details class="slnt-subtopics__more">
+          <summary class="slnt-subtopics__summary">{{ subtopics.more_label }}</summary>
+          <ul class="slnt-subtopics__list">
+            {% for option in subtopics.more %}
+              <li><a class="slnt-subtopics__item" href="{{ option.url }}">{{ option.label }}</a></li>
+            {% endfor %}
+          </ul>
+        </details>
+      {% endif %}
+    </nav>
+  {% endif %}
 </div>
