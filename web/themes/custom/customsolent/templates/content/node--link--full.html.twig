@@ -6,7 +6,7 @@
  * Minimal, shareable and indexable destination page. Visually identical to the
  * Organisation full view; shares the .slnt-node-full structure.
  *
-  * Stacking order: topic trail, title, where (the place the link is about,
+ * Stacking order: title, kind and primary topic, where (the place the link is about,
  * issue 209, as on the organisation page), standfirst, link CTA.
  *
  * Field display (full view mode): hide the built-in node title (rendered here
@@ -29,17 +29,14 @@
 <article{{ attributes.addClass(classes) }}{% if primary_topic_menu_path is defined and primary_topic_menu_path %} data-primary-topic-path="{{ primary_topic_menu_path }}"{% endif %}>
   <div class="slnt-node-full__header">
 
-    {# Topic trail kicker. #}
-    {% if topic_trail_ancestors is not empty %}
-      {% include '@customsolent/components/topic-trail.html.twig' with {
-        ancestors: topic_trail_ancestors,
-        current_label: null,
-        current_as_heading: false,
-      } only %}
-    {% endif %}
-
-        {# Title #}
+    {# Title #}
     <h1 class="slnt-node-full__title">{{ label }}</h1>
+
+    {# "LINK in LIVING / HOUSING": the topic is a link; the kind is not, as
+       there is no listing of every Link to go to. #}
+    <div class="slnt-node-full__kind-line">
+      {% include '@customsolent/components/kind-label.html.twig' with { label: 'Link'|t, icon: '', after: '', topic: primary_topic_chain|default(null) } only %}
+    </div>
 
     {# Where — the Location term(s) the link is about, each a link to its
        place page, after the map pin (issue 209; the organisation page's
@@ -88,6 +85,9 @@
   {# The organisation(s) that count this link among what they include. #}
   {% include '@customsolent/components/part-of-block.html.twig' with { parent_organisations: parent_organisations|default([]) } only %}
   {{ organisation_links_cache }}
+
+  {# Every topic, the primary first, as on every other page. #}
+  {% include '@customsolent/components/topics-list.html.twig' with { related_topic_chains: related_topic_chains|default([]) } only %}
 
   {# Collaborations this link is part of (reverse lookup). #}
   {% include '@customsolent/components/collaborations-block.html.twig' with {

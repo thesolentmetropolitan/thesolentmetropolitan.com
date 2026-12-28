@@ -118,20 +118,6 @@
   outline-offset: 2px;
 }
 
-.slnt-directory-card__external-icon {
-  display: inline-block;
-  width: 0.8em;
-  height: 0.8em;
-  vertical-align: baseline;
-  margin-left: 0.3em;
-  opacity: 0.6;
-  transition: opacity 0.15s;
-}
-
-.slnt-directory-card:hover .slnt-directory-card__external-icon {
-  opacity: 1;
-}
-
 /* ── Standfirst — three lines, then an ellipsis ── */
 .slnt-directory-card__standfirst {
   font-family: 'Atkinson Hyperlegible Next', sans-serif;

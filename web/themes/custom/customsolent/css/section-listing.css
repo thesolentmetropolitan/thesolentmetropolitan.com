@@ -979,8 +979,8 @@ a.slnt-section-strip__item {
    For a topic with too many for the sidebar (Music). Separate boxes with
    air between them and a heading of their own, so they do not read as more
    of the strip above: a group is a drawer (a chevron down, how many are
-   inside), or a plain link when it holds one. Opening one gives it the
-   whole width; its sub-topics are the site's pills. Doubled selectors beat
+   inside), or a plain link when it holds one. Its sub-topics are the site's
+   pills, in a line of their own under it. Doubled selectors beat
    `.layout-content a`. */
 .slnt-subtopics {
   margin: 1.1rem 0 0;
@@ -997,21 +997,12 @@ a.slnt-section-strip__item {
   color: var(--solent-blue, #2c4f6e);
 }
 
+/* No row gap: each box carries its own space below, so that a drawer can
+   open and close smoothly from nothing. */
 .slnt-subtopics__groups {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  /* The boxes after an open drawer close the gap it leaves in its row. */
-  grid-auto-flow: dense;
-  align-items: stretch;
-  gap: 0.45rem;
-}
-
-.slnt-subtopics__drawer[open] {
-  grid-column: 1 / -1;
-}
-
-.slnt-subtopics__drawer {
-  display: grid;
+  gap: 0 0.45rem;
 }
 
 .layout-content a.slnt-subtopics__group,
@@ -1021,6 +1012,7 @@ a.slnt-section-strip__item {
   gap: 0.4rem;
   box-sizing: border-box;
   min-height: 44px;
+  margin-bottom: 0.45rem;
   padding: 0.35rem 0.75rem;
   border: 1px solid var(--solent-blue, #2c4f6e);
   border-radius: 4px;
@@ -1063,30 +1055,27 @@ summary.slnt-subtopics__group::-webkit-details-marker {
   transform: rotate(-45deg);
 }
 
-/* Closed, a drawer's button fills its line's height, as its neighbour does. */
-.slnt-subtopics__drawer:not([open]) {
-  grid-template-rows: 1fr auto;
-}
-
-.slnt-subtopics__drawer[open] > .slnt-subtopics__group {
-  border-radius: 4px 4px 0 0;
-}
-
 .slnt-subtopics__drawer[open] > .slnt-subtopics__group::after {
   transform: translateY(0.12em) rotate(225deg);
 }
 
-.slnt-subtopics__drawer[open] > .slnt-subtopics__group,
-.slnt-subtopics__group:hover,
-.layout-content a.slnt-subtopics__group:hover {
+.slnt-subtopics__drawer[open] > .slnt-subtopics__group {
   background: var(--solent-blue, #2c4f6e);
   color: #fff;
-  text-decoration: none;
 }
 
-.slnt-subtopics__drawer[open] .slnt-subtopics__count,
-.slnt-subtopics__group:hover .slnt-subtopics__count {
+.slnt-subtopics__drawer[open] .slnt-subtopics__count {
   color: inherit;
+}
+
+/* A heavier edge, not the open drawer's fill: one just closed is still
+   under the pointer and must look closed. */
+@media (hover: hover) {
+  .slnt-subtopics__group:hover,
+  .layout-content a.slnt-subtopics__group:hover {
+    box-shadow: inset 0 0 0 1px var(--solent-blue, #2c4f6e);
+    text-decoration: none;
+  }
 }
 
 .layout-content a.slnt-subtopics__group[aria-current] {
@@ -1100,12 +1089,66 @@ summary.slnt-subtopics__group::-webkit-details-marker {
   outline-offset: 2px;
 }
 
-.slnt-subtopics__drawer > .slnt-subtopics__list {
+.slnt-subtopics__box {
+  margin-bottom: 0.45rem;
   padding: 0.7rem;
   border: 1px solid var(--solent-blue, #2c4f6e);
-  border-top: 0;
-  border-radius: 0 0 4px 4px;
+  border-radius: 4px;
   background: #fff;
+}
+
+/* Whose drawer it is, at the head of its topics: two in one line can be
+   open together. */
+.slnt-subtopics__of {
+  align-self: center;
+  margin-right: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--solent-blue, #2c4f6e);
+}
+
+/* Nothing moves under the pointer. The drawer's button and its contents are
+   placed in the grid separately: the contents take a whole line of their
+   own under the button's line, and `dense` lets the buttons after it keep
+   their places beside it. So a button is always where it was, and a second
+   click closes what the first one opened. (For the same reason opening one
+   drawer does not close another: a drawer closing above would pull the
+   page up.) A browser without ::details-content opens the drawer inside its
+   own box instead. */
+@supports selector(::details-content) {
+  .slnt-subtopics__groups {
+    grid-auto-flow: dense;
+  }
+
+  .slnt-subtopics__drawer {
+    display: contents;
+  }
+
+  .slnt-subtopics__drawer::details-content {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-rows: 0fr;
+  }
+
+  .slnt-subtopics__drawer[open]::details-content {
+    grid-template-rows: 1fr;
+  }
+
+  .slnt-subtopics__panel {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Only for readers whose device does not ask for less motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .slnt-subtopics__drawer::details-content {
+      transition: grid-template-rows 0.25s ease-out, content-visibility 0.25s allow-discrete;
+    }
+
+    summary.slnt-subtopics__group::after {
+      transition: transform 0.25s ease-out;
+    }
+  }
 }
 
 .slnt-subtopics__list {

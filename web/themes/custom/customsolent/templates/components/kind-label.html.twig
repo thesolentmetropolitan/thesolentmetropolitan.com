@@ -16,7 +16,7 @@
  *   - label: the kind, as words ("Radio station")
  *   - icon:  'layers' (series), 'users' (organisation, collaboration),
  *            'radio' (station, programme), or empty for none
- *   - after: what follows on the line, ':' or '·' or empty
+ *   - after: what follows on the line, ':' or empty
  *   - url:   optional, the listing of this kind; without it the kind is text
  *   - topic: optional, the primary topic {chain: [{label, url}], color}
  *            (primary_topic_chain from _customsolent_preprocess_related_topics())
@@ -35,7 +35,6 @@
   {%- else -%}
     <span class="slnt-node-full__kind-text">{{ label }}{% if after == ':' %}:{% endif %}</span>
   {%- endif %}
-  {%- if after == '·' %}<span class="slnt-node-full__kind-sep" aria-hidden="true"> · </span>{% endif -%}
 </span>
 {%- if topic|default(null) %}
   <span class="slnt-node-full__kind-in"> {{ 'in'|t }} </span>

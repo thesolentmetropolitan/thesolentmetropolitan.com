@@ -256,7 +256,7 @@ function customsolent_preprocess_node(array &$variables): void {
 
   // Every topic, the primary first, each as its full chain, at the foot of
   // a page: on a long page the kicker is far above by then.
-  if (in_array($node->bundle(), ['event', 'organisation', 'article', 'series', 'collaboration'], TRUE)
+  if (in_array($node->bundle(), ['event', 'organisation', 'article', 'link', 'series', 'collaboration'], TRUE)
     && ($variables['view_mode'] ?? '') === 'full') {
     _customsolent_preprocess_related_topics($node, $variables);
   }
@@ -571,20 +571,18 @@ function customsolent_preprocess_node(array &$variables): void {
     _customsolent_preprocess_series_membership($node, $variables);
   }
 
-  // Link / Organisation teaser — both render field_url as a primary
-  // link with a trailing arrow-square-out icon for external URLs.
-  // Same field_url meta extraction works for both.
-  if (in_array($node->bundle(), ['link', 'organisation'], TRUE)
+  // Organisation teaser — renders its main address as a primary link with a
+  // trailing arrow-square-out icon for external URLs.
+  if ($node->bundle() === 'organisation'
     && ($variables['view_mode'] ?? '') === 'teaser') {
     _customsolent_extract_field_url_meta($node, $variables);
   }
 
-  // Link / Organisation compact card — one shared card design. Same
-  // field_url extraction, plus a type label so the two content types can
+  // Link / Organisation compact card — one shared card design, to the
+  // item's own page, with a type label so the two content types can
   // share one list and still be told apart.
   if (in_array($node->bundle(), ['link', 'organisation'], TRUE)
     && ($variables['view_mode'] ?? '') === 'compact') {
-    _customsolent_extract_field_url_meta($node, $variables);
     $variables['card_type_label'] = $node->bundle() === 'link' ? t('Link') : t('Organisation');
   }
 

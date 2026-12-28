@@ -3,7 +3,8 @@
  * @file
  * Theme override for an Article node in the full view mode.
  *
- * Layout: expansive 1200px header (title, standfirst, date, hero image)
+ * Layout: expansive 1200px header (title, kind and primary
+ * topic, standfirst, date, hero image)
  * with a narrower 740px reading column for the body, flush left so the
  * body starts on the same vertical as every field above it.
  *
@@ -35,15 +36,19 @@
     {# Title #}
     <h1 class="slnt-article__title">{{ label }}</h1>
 
+    {# "ARTICLE in CULTURE / MUSIC": the kind and the primary topic, links. #}
+    <div class="slnt-node-full__kind-line">
+      {% include '@customsolent/components/kind-label.html.twig' with { label: 'Article'|t, icon: '', after: '', url: listing_url|default(''), topic: primary_topic_chain|default(null) } only %}
+    </div>
+
     {# Standfirst — only if populated #}
     {% if content.field_standfirst|render|striptags|trim %}
       <p class="slnt-article__standfirst">{{ content.field_standfirst }}</p>
     {% endif %}
 
-    {# "ARTICLE · By … · date". Authors render as Person chips (compact
+    {# "By … · date". Authors render as Person chips (compact
        view mode: portrait thumb + name, linking to /people/…) when set. #}
     <div class="slnt-article__byline">
-      {% include '@customsolent/components/kind-label.html.twig' with { label: 'Article'|t, icon: '', after: '·' } only %}
       {% if content.field_author|render|striptags|trim %}
         <span class="slnt-article__byline-label">{{ 'By'|t }}</span>
         {{ content.field_author }}

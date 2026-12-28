@@ -753,9 +753,8 @@
 
 /* ── The kind of page, under its title (components/kind-label) ──
    "SERIES", "COLLABORATION", "RADIO STATION", "PROGRAMME", "ARTICLE": the
-   kicker's capitals in the site blue, with the kind's icon, but plain
-   text (Rob, 30 Nov 2026: fewer things to click at the top; the listing
-   is reached from the foot). */
+   kicker's capitals in the site blue, with the kind's icon. A
+   link to the listing of its kind, where there is one. */
 .slnt-node-full__kind {
   display: inline-flex;
   /* On the words' baseline, so what follows ("in CULTURE / MUSIC") sits
@@ -779,11 +778,6 @@
   display: block;
   width: 1.15em;
   height: 1.15em;
-}
-
-.slnt-node-full__kind-sep {
-  font-weight: 400;
-  color: var(--text-mid, #444);
 }
 
 /* The kind and the topics are the only links near the title: a hairline at
