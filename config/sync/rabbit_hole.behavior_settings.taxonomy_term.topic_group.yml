@@ -1,0 +1,13 @@
+uuid: 766cf019-68b5-4377-a131-f3ce6b86a846
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.topic_group
+id: taxonomy_term.topic_group
+targetEntityType: taxonomy_term
+bundle: topic_group
+action: page_not_found
+no_bypass: false
+bypass_message: false
+configuration: {  }

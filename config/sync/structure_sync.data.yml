@@ -10282,6 +10282,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Afrobeats, amapiano and Afro-fusion nights, DJs and artists across the Solent.'
+      field_topic_group:
+        -
+          name: 'Dance & Electronic'
+          vid: topic_group
     -
       vid: topic
       tid: '433'
@@ -10295,6 +10299,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Alternative music of every kind around the Solent: the bands, nights and scenes off the mainstream.'
+      field_topic_group:
+        -
+          name: 'Rock & Indie'
+          vid: topic_group
     -
       vid: topic
       tid: '349'
@@ -10308,6 +10316,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Ambient, drone, sound art and experimental electronics: listening music and the people making it around the Solent.'
+      field_topic_group:
+        -
+          name: 'Dance & Electronic'
+          vid: topic_group
     -
       vid: topic
       tid: '445'
@@ -10321,6 +10333,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Americana: the roots blend of country, folk and blues, on the radio and on stage around the Solent.'
+      field_topic_group:
+        -
+          name: 'Country, Folk & Roots'
+          vid: topic_group
     -
       vid: topic
       tid: '350'
@@ -10334,6 +10350,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Bassline and 4x4 garage nights and DJs across the Solent.'
+      field_topic_group:
+        -
+          name: 'Dance & Electronic'
+          vid: topic_group
     -
       vid: topic
       tid: '447'
@@ -10347,6 +10367,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Big band and swing: the dance bands of the 20s to the 40s and the bands that keep the sound alive, on the radio and at the dance.'
+      field_topic_group:
+        -
+          name: 'Soul, Funk, Jazz, Blues & R&B'
+          vid: topic_group
     -
       vid: topic
       tid: '351'
@@ -10360,6 +10384,27 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Blues gigs, jam nights and clubs around the Solent.'
+      field_topic_group:
+        -
+          name: 'Soul, Funk, Jazz, Blues & R&B'
+          vid: topic_group
+    -
+      vid: topic
+      tid: '518'
+      langcode: en
+      name: 'Culture / Music / Britpop'
+      description__value: '<p>Britpop: the British guitar pop of the mid 1990s, its bands and tribute acts, Britpop nights, and the radio shows that say they play it. Indie as a wider scene is Indie; a 90s show or night that ranges across styles is Retro &amp; Decades, with Britpop related when it says so.</p>'
+      description__format: basic_html
+      weight: '0'
+      parent: '44'
+      uuid: b6ef97e1-9299-44e9-bc3c-25c20e1f1204
+      field_reader_summary:
+        -
+          value: 'Britpop: the British guitar bands of the 90s, and the nights, tributes and radio shows that keep them playing.'
+      field_topic_group:
+        -
+          name: 'Rock & Indie'
+          vid: topic_group
     -
       vid: topic
       tid: '439'
@@ -10373,6 +10418,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Chillout, downtempo and lounge electronica: the late-night and wind-down shows and sessions around the Solent.'
+      field_topic_group:
+        -
+          name: 'Dance & Electronic'
+          vid: topic_group
     -
       vid: topic
       tid: '352'
@@ -10386,6 +10435,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Orchestras, choirs, chamber music, opera and classical concerts across the Solent.'
+      field_topic_group:
+        -
+          name: 'Classical, Stage & Screen'
+          vid: topic_group
     -
       vid: topic
       tid: '428'
@@ -10399,6 +10452,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Club nights of every kind across the Solent: whatever is played after dark.'
+      field_topic_group:
+        -
+          name: 'Dance & Electronic'
+          vid: topic_group
     -
       vid: topic
       tid: '353'
@@ -10412,6 +10469,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Country, Americana, bluegrass and roots-rock nights around the Solent.'
+      field_topic_group:
+        -
+          name: 'Country, Folk & Roots'
+          vid: topic_group
     -
       vid: topic
       tid: '427'
@@ -10425,6 +10486,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Dance music in the broad sense: dance nights, DJs and parties across the Solent that name no one style.'
+      field_topic_group:
+        -
+          name: 'Dance & Electronic'
+          vid: topic_group
     -
       vid: topic
       tid: '432'
@@ -10438,6 +10503,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Dancehall, ragga and bashment nights, sound systems and DJs across the Solent.'
+      field_topic_group:
+        -
+          name: 'Reggae & Caribbean'
+          vid: topic_group
     -
       vid: topic
       tid: '354'
@@ -10451,6 +10520,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Disco, boogie and nu-disco parties and all-dayers around the Solent.'
+      field_topic_group:
+        -
+          name: 'Dance & Electronic'
+          vid: topic_group
     -
       vid: topic
       tid: '355'
@@ -10464,6 +10537,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Drum & bass nights, crews, producers and DJs across the Solent.'
+      field_topic_group:
+        -
+          name: 'Dance & Electronic'
+          vid: topic_group
     -
       vid: topic
       tid: '356'
@@ -10477,6 +10554,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Dubstep, 140 and bass-music nights and producers around the Solent.'
+      field_topic_group:
+        -
+          name: 'Dance & Electronic'
+          vid: topic_group
     -
       vid: topic
       tid: '437'
@@ -10490,6 +10571,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Easy listening, lounge, crooners and the great American songbook around the Solent, on air and on stage.'
+      field_topic_group:
+        -
+          name: 'Pop & Retro'
+          vid: topic_group
     -
       vid: topic
       tid: '357'
@@ -10503,6 +10588,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Electronic and dance music of every kind across the Solent: nights, collectives, producers and the scene around them.'
+      field_topic_group:
+        -
+          name: 'Dance & Electronic'
+          vid: topic_group
     -
       vid: topic
       tid: '358'
@@ -10516,6 +10605,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Folk clubs, sessions, shanty crews and singer-songwriters across the Solent.'
+      field_topic_group:
+        -
+          name: 'Country, Folk & Roots'
+          vid: topic_group
     -
       vid: topic
       tid: '425'
@@ -10529,6 +10622,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Funk bands, funk and rare-groove nights and jams around the Solent.'
+      field_topic_group:
+        -
+          name: 'Soul, Funk, Jazz, Blues & R&B'
+          vid: topic_group
     -
       vid: topic
       tid: '431'
@@ -10542,6 +10639,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Gospel choirs, services with music and gospel concerts across the Solent.'
+      field_topic_group:
+        -
+          name: 'Soul, Funk, Jazz, Blues & R&B'
+          vid: topic_group
     -
       vid: topic
       tid: '360'
@@ -10555,6 +10656,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Grime and UK drill MCs, producers, sets and clashes around the Solent.'
+      field_topic_group:
+        -
+          name: 'Dance & Electronic'
+          vid: topic_group
     -
       vid: topic
       tid: '361'
@@ -10568,6 +10673,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Hip hop and rap gigs, cyphers, workshops, crews and labels across the Solent.'
+      field_topic_group:
+        -
+          name: 'Hip Hop & Rap'
+          vid: topic_group
     -
       vid: topic
       tid: '362'
@@ -10581,12 +10690,16 @@ taxonomies:
       field_reader_summary:
         -
           value: 'House music nights, DJs, collectives and labels across the Solent.'
+      field_topic_group:
+        -
+          name: 'Dance & Electronic'
+          vid: topic_group
     -
       vid: topic
       tid: '363'
       langcode: en
       name: 'Culture / Music / Indie'
-      description__value: '<p>Indie and alternative guitar music, Britpop and new wave included: bands, gigs, independent labels, zines and blogs about them. Heavier bands are Metal; punk and post-punk are Punk; classic and heritage rock is Rock. Alternative is the wider modifier for nights and festivals that span styles.</p>'
+      description__value: '<p>Indie and alternative guitar music: bands, gigs, independent labels, zines and blogs about them. Britpop and New Wave have their own terms: add them when a night or show says so. Heavier bands are Metal; punk and post-punk are Punk; classic and heritage rock is Rock. Alternative is the wider modifier for nights and festivals that span styles.</p>'
       description__format: basic_html
       weight: '0'
       parent: '44'
@@ -10594,6 +10707,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Indie and alternative bands, gigs, labels, zines and blogs across the Solent.'
+      field_topic_group:
+        -
+          name: 'Rock & Indie'
+          vid: topic_group
     -
       vid: topic
       tid: '364'
@@ -10607,6 +10724,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Jazz clubs, gigs, jam sessions and big bands across the Solent.'
+      field_topic_group:
+        -
+          name: 'Soul, Funk, Jazz, Blues & R&B'
+          vid: topic_group
     -
       vid: topic
       tid: '365'
@@ -10620,6 +10741,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Jungle nights, crews and sound systems around the Solent.'
+      field_topic_group:
+        -
+          name: 'Dance & Electronic'
+          vid: topic_group
     -
       vid: topic
       tid: '481'
@@ -10631,6 +10756,10 @@ taxonomies:
       parent: '44'
       uuid: 87500c1e-6c25-407c-a8c3-e6c51d0df9a4
       field_reader_summary: {  }
+      field_topic_group:
+        -
+          name: 'Pop & Retro'
+          vid: topic_group
     -
       vid: topic
       tid: '435'
@@ -10644,6 +10773,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Latin music across the Solent: salsa, bachata, cumbia, reggaeton, Latin jazz and the bands and nights that play them.'
+      field_topic_group:
+        -
+          name: Latin
+          vid: topic_group
     -
       vid: topic
       tid: '366'
@@ -10657,6 +10790,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Metal and heavy music gigs, bands, all-dayers and promoters across the Solent.'
+      field_topic_group:
+        -
+          name: 'Rock & Indie'
+          vid: topic_group
     -
       vid: topic
       tid: '426'
@@ -10670,6 +10807,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Motown nights, tribute shows and the Detroit sound around the Solent.'
+      field_topic_group:
+        -
+          name: 'Soul, Funk, Jazz, Blues & R&B'
+          vid: topic_group
     -
       vid: topic
       tid: '438'
@@ -10683,6 +10824,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Show songs and cast recordings: musicals on the radio, in concert and in singalongs around the Solent.'
+      field_topic_group:
+        -
+          name: 'Classical, Stage & Screen'
+          vid: topic_group
     -
       vid: topic
       tid: '441'
@@ -10696,6 +10841,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'New wave and post-punk: the late-70s and 80s sound, on the radio and on stage around the Solent.'
+      field_topic_group:
+        -
+          name: 'Rock & Indie'
+          vid: topic_group
     -
       vid: topic
       tid: '499'
@@ -10709,6 +10858,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Northern soul: the rare, fast soul records of the 60s and the all-nighters, soul nights and radio shows that keep the dance floor going.'
+      field_topic_group:
+        -
+          name: 'Soul, Funk, Jazz, Blues & R&B'
+          vid: topic_group
     -
       vid: topic
       tid: '367'
@@ -10722,6 +10875,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Pop, K-pop and chart music events, acts and party nights around the Solent.'
+      field_topic_group:
+        -
+          name: 'Pop & Retro'
+          vid: topic_group
     -
       vid: topic
       tid: '368'
@@ -10735,6 +10892,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Punk, hardcore and DIY gigs, bands and collectives around the Solent.'
+      field_topic_group:
+        -
+          name: 'Rock & Indie'
+          vid: topic_group
     -
       vid: topic
       tid: '369'
@@ -10748,6 +10909,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'R&B and neo-soul singers, showcases and nights around the Solent.'
+      field_topic_group:
+        -
+          name: 'Soul, Funk, Jazz, Blues & R&B'
+          vid: topic_group
     -
       vid: topic
       tid: '429'
@@ -10761,6 +10926,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Rap and MC-led music: rappers, cyphers, battles and showcases around the Solent.'
+      field_topic_group:
+        -
+          name: 'Hip Hop & Rap'
+          vid: topic_group
     -
       vid: topic
       tid: '370'
@@ -10774,6 +10943,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Reggae, roots, dub and lovers rock dances, bands and sound systems across the Solent.'
+      field_topic_group:
+        -
+          name: 'Reggae & Caribbean'
+          vid: topic_group
     -
       vid: topic
       tid: '434'
@@ -10787,6 +10960,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Decade nights and retro parties around the Solent: the 60s, 70s, 80s, 90s and 00s, played again.'
+      field_topic_group:
+        -
+          name: 'Pop & Retro'
+          vid: topic_group
     -
       vid: topic
       tid: '371'
@@ -10800,6 +10977,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Rock gigs, bands, tribute acts and classic-rock nights across the Solent.'
+      field_topic_group:
+        -
+          name: 'Rock & Indie'
+          vid: topic_group
     -
       vid: topic
       tid: '500'
@@ -10813,6 +10994,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Roots music: shows and nights that range across folk, blues, country and the traditions of the world rather than keeping to one.'
+      field_topic_group:
+        -
+          name: 'Country, Folk & Roots'
+          vid: topic_group
     -
       vid: topic
       tid: '372'
@@ -10826,6 +11011,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Ska, 2 Tone and rocksteady bands and nights around the Solent.'
+      field_topic_group:
+        -
+          name: 'Reggae & Caribbean'
+          vid: topic_group
     -
       vid: topic
       tid: '446'
@@ -10837,6 +11026,10 @@ taxonomies:
       parent: '44'
       uuid: 686fffb6-14b9-4bb3-87ba-0b47e4249dad
       field_reader_summary: {  }
+      field_topic_group:
+        -
+          name: 'Reggae & Caribbean'
+          vid: topic_group
     -
       vid: topic
       tid: '359'
@@ -10850,6 +11043,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Soul, northern soul and neo-soul nights, singers, bands and choirs around the Solent.'
+      field_topic_group:
+        -
+          name: 'Soul, Funk, Jazz, Blues & R&B'
+          vid: topic_group
     -
       vid: topic
       tid: '430'
@@ -10863,6 +11060,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Film scores, soundtracks, Bollywood and TV themes played and screened around the Solent.'
+      field_topic_group:
+        -
+          name: 'Classical, Stage & Screen'
+          vid: topic_group
     -
       vid: topic
       tid: '373'
@@ -10876,6 +11077,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Techno nights, DJs, collectives and labels across the Solent.'
+      field_topic_group:
+        -
+          name: 'Dance & Electronic'
+          vid: topic_group
     -
       vid: topic
       tid: '374'
@@ -10889,6 +11094,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Trance and progressive nights, psytrance parties and classics reunions across the Solent.'
+      field_topic_group:
+        -
+          name: 'Dance & Electronic'
+          vid: topic_group
     -
       vid: topic
       tid: '375'
@@ -10902,6 +11111,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'UK garage and 2-step nights, DJs and MCs across the Solent.'
+      field_topic_group:
+        -
+          name: 'Dance & Electronic'
+          vid: topic_group
     -
       vid: topic
       tid: '376'
@@ -10915,6 +11128,10 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Music from Africa, Asia, the Caribbean and beyond, played and heard across the Solent.'
+      field_topic_group:
+        -
+          name: World
+          vid: topic_group
     -
       vid: topic
       tid: '46'
@@ -12019,3 +12236,104 @@ taxonomies:
       field_reader_summary:
         -
           value: 'Places businesses rent across the Solent: coworking and serviced offices, business parks and innovation centres, halls, rooms and venues for hire.'
+  topic_group:
+    -
+      vid: topic_group
+      tid: '519'
+      langcode: en
+      name: 'Classical, Stage & Screen'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '0'
+      uuid: cdecb1bf-d0b2-4925-8925-240ea7b8dcae
+    -
+      vid: topic_group
+      tid: '520'
+      langcode: en
+      name: 'Country, Folk & Roots'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '0'
+      uuid: 70672fff-142d-4d8b-8dbc-1f9e00852251
+    -
+      vid: topic_group
+      tid: '521'
+      langcode: en
+      name: 'Dance & Electronic'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '0'
+      uuid: 064df5c8-5d3d-4cfd-81ff-86c18886e562
+    -
+      vid: topic_group
+      tid: '522'
+      langcode: en
+      name: 'Hip Hop & Rap'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '0'
+      uuid: ca67f725-4cb6-4ca3-91f5-07221b71aa4c
+    -
+      vid: topic_group
+      tid: '523'
+      langcode: en
+      name: Latin
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '0'
+      uuid: f58fcd33-f1b8-4ad0-810b-7c8cd1685e64
+    -
+      vid: topic_group
+      tid: '524'
+      langcode: en
+      name: 'Pop & Retro'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '0'
+      uuid: a7f5510c-2a59-4387-8aeb-33558869a1ba
+    -
+      vid: topic_group
+      tid: '525'
+      langcode: en
+      name: 'Reggae & Caribbean'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '0'
+      uuid: b90b98a2-2603-4fbf-b355-9e3e6fbca6a9
+    -
+      vid: topic_group
+      tid: '526'
+      langcode: en
+      name: 'Rock & Indie'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '0'
+      uuid: 45f2aad0-ca63-4488-bf3a-a6555090657b
+    -
+      vid: topic_group
+      tid: '527'
+      langcode: en
+      name: 'Soul, Funk, Jazz, Blues & R&B'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '0'
+      uuid: a934ba1f-f816-472c-849e-a17a2aeb2c3f
+    -
+      vid: topic_group
+      tid: '528'
+      langcode: en
+      name: World
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '0'
+      uuid: 831209f4-a796-4d80-b2f3-943ed819fc42

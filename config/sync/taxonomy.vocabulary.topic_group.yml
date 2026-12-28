@@ -1,0 +1,9 @@
+uuid: 30dc87c6-536d-42d1-8873-20f994523d5d
+langcode: en
+status: true
+dependencies: {  }
+name: 'Topic group'
+vid: topic_group
+description: 'Headings that gather the sub-topics of a topic with a great many (Music): each opens to show its own. A group is only a drawer on the page, not a topic: nothing is tagged with it and it has no page.'
+weight: 0
+new_revision: false

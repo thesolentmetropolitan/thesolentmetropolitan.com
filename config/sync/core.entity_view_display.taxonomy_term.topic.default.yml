@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.taxonomy_term.topic.field_reader_summary
+    - field.field.taxonomy_term.topic.field_topic_group
     - taxonomy.vocabulary.topic
   module:
     - text
@@ -27,4 +28,5 @@ content:
     third_party_settings: {  }
     weight: 1
     region: content
-hidden: {  }
+hidden:
+  field_topic_group: true

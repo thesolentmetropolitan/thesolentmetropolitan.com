@@ -3457,7 +3457,7 @@ function _customsolent_build_section_strip($node, string $current): ?array {
       $items[] = ['key' => $key, 'label' => $kind['label'], 'url' => $base . '/' . $key, 'count' => $stats[$kind['stat']]];
     }
   }
-  $subtopics = _customsolent_subtopic_buttons($context['term'], $current === 'overview');
+  $subtopics = _customsolent_subtopic_groups($context['term']);
   if (count($items) < 2) {
     if (!$subtopics) {
       return NULL;
@@ -3478,7 +3478,7 @@ function _customsolent_build_section_strip($node, string $current): ?array {
     '#section_key' => $context['section_key'],
     '#subtopics' => $subtopics,
     '#cache' => [
-      'tags' => array_merge($tags, ['taxonomy_term_list:topic']),
+      'tags' => array_merge($tags, ['taxonomy_term_list:topic', 'taxonomy_term_list:topic_group']),
       // The buttons keep the address's other choices (dates, format).
       'contexts' => $subtopics ? ['url.path', 'url.query_args'] : ['url.path'],
       'max-age' => max(60, $midnight - \Drupal::time()->getRequestTime()),
@@ -3488,7 +3488,7 @@ function _customsolent_build_section_strip($node, string $current): ?array {
 
 /**
  * How many sub-topics the sidebar's list can carry. A topic with more (Music
- * and its fifty genres) shows them as buttons under the section strip
+ * and its fifty genres) shows them in groups under the section strip
  * instead, and the sidebar stays a list of the section's topics.
  */
 const CUSTOMSOLENT_SUBTOPICS_IN_SIDEBAR = 12;
@@ -3497,83 +3497,69 @@ const CUSTOMSOLENT_SUBTOPICS_IN_SIDEBAR = 12;
  * Whether a topic below its section root has too many sub-topics for the
  * sidebar's list.
  */
-function _customsolent_topic_has_subtopic_buttons($term): bool {
+function _customsolent_topic_has_subtopic_groups($term): bool {
   $storage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
   return $term && $storage->loadParents($term->id())
     && count($storage->loadChildren($term->id())) > CUSTOMSOLENT_SUBTOPICS_IN_SIDEBAR;
 }
 
 /**
- * The sub-topic buttons for a topic's page, or for the page of one of its
- * sub-topics. The topic's own page ($overview) shows every one, A to Z: it
- * is where readers come to see what there is (Rob, 28 Dec 2026). On a
- * listing or a sub-topic's page, where the content matters more: "All
- * Music", the dozen with the most on the site and the one the reader is on,
- * and the rest folded away, each in alphabetical order. NULL when the
- * sidebar's list will do.
+ * The sub-topics of a topic that has a great many, in groups, for its own
+ * page, its sub-topics' pages and all their listings.
+ *
+ * A group (field_topic_group on the sub-topic) is a drawer on the page, not
+ * a level of the topics: it has no page and no part in an address. One with
+ * a single sub-topic of the same name (Latin) is that sub-topic's link; a
+ * sub-topic with no group has a button of its own after them, so a new one
+ * is never lost. The drawer with the current sub-topic comes open. NULL
+ * when the sidebar's list will do.
+ *
+ * @return array{heading: \Drupal\Core\StringTranslation\TranslatableMarkup, groups: array}|null
+ *   Each group {label, current, items: [{label, url, current}]}, with 'url'
+ *   when it is a link rather than a drawer.
  */
-function _customsolent_subtopic_buttons($term, bool $overview): ?array {
+function _customsolent_subtopic_groups($term): ?array {
   if (!$term) {
     return NULL;
   }
   $parent = $term;
-  if (!_customsolent_topic_has_subtopic_buttons($parent)) {
+  if (!_customsolent_topic_has_subtopic_groups($parent)) {
     $parents = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadParents($term->id());
     $parent = reset($parents) ?: NULL;
-    if (!_customsolent_topic_has_subtopic_buttons($parent)) {
+    if (!_customsolent_topic_has_subtopic_groups($parent)) {
       return NULL;
     }
   }
-  $current = (int) $term->id();
-  $children = _customsolent_load_topic_children_sorted($parent->id());
-  $tids = array_map(fn($child) => (int) $child->id(), $children);
-
-  // How much is published under each, as its primary or a related topic.
-  $nids = [];
-  foreach (['field_primary_topic', 'field_related_topics'] as $field) {
-    $query = \Drupal::database()->select('node__' . $field, 'f');
-    $query->join('node_field_data', 'n', 'n.nid = f.entity_id AND n.status = 1');
-    $query->condition('f.' . $field . '_target_id', $tids, 'IN');
-    $query->addField('f', $field . '_target_id', 'tid');
-    $query->addField('f', 'entity_id', 'nid');
-    foreach ($query->execute() as $row) {
-      $nids[(int) $row->tid][(int) $row->nid] = TRUE;
-    }
-  }
-  $counts = [];
-  foreach ($tids as $tid) {
-    $counts[$tid] = count($nids[$tid] ?? []);
-  }
-  arsort($counts);
-  $show_all = $overview && $current === (int) $parent->id();
-  $first = $show_all ? $counts : array_slice($counts, 0, CUSTOMSOLENT_SUBTOPICS_IN_SIDEBAR, TRUE) + [$current => 0];
-
-  $label = _customsolent_strip_term_prefix($parent->getName());
-  $main = [[
-    'label' => t('All @topic', ['@topic' => $label]),
-    'url' => _customsolent_topic_option_url((int) $parent->id(), TRUE),
-    'current' => $current === (int) $parent->id(),
-  ]];
-  $more = [];
-  foreach ($children as $child) {
-    $tid = (int) $child->id();
-    $button = [
+  $groups = [];
+  $alone = [];
+  foreach (_customsolent_load_topic_children_sorted($parent->id()) as $child) {
+    $item = [
       'label' => _customsolent_strip_term_prefix($child->getName()),
-      'url' => _customsolent_topic_option_url($tid, TRUE),
-      'current' => $tid === $current,
+      'url' => _customsolent_topic_option_url((int) $child->id(), TRUE),
+      'current' => (int) $child->id() === (int) $term->id(),
     ];
-    if (isset($first[$tid])) {
-      $main[] = $button;
+    $group = $child->hasField('field_topic_group') ? $child->get('field_topic_group')->entity : NULL;
+    if (!$group) {
+      $alone[] = $item;
+      continue;
     }
-    else {
-      $more[] = $button;
+    $groups[$group->id()] ??= ['label' => $group->label(), 'weight' => (int) $group->getWeight(), 'current' => FALSE, 'items' => []];
+    $groups[$group->id()]['items'][] = $item;
+    $groups[$group->id()]['current'] = $groups[$group->id()]['current'] || $item['current'];
+  }
+  usort($groups, static fn(array $a, array $b) => [$a['weight'], $a['label']] <=> [$b['weight'], $b['label']]);
+  foreach ($groups as &$group) {
+    if (count($group['items']) === 1 && $group['items'][0]['label'] === $group['label']) {
+      $group['url'] = $group['items'][0]['url'];
     }
+  }
+  unset($group);
+  foreach ($alone as $item) {
+    $groups[] = $item + ['items' => []];
   }
   return [
-    'heading' => t('Topics in @topic', ['@topic' => $label]),
-    'main' => $main,
-    'more' => $more,
-    'more_label' => t('@count more in @topic', ['@count' => count($more), '@topic' => $label]),
+    'heading' => t('Topics in @topic', ['@topic' => _customsolent_strip_term_prefix($parent->getName())]),
+    'groups' => $groups,
   ];
 }
 
@@ -4280,11 +4266,11 @@ function _customsolent_apply_filter_options_to_variables(array &$variables, arra
     $context = _customsolent_topic_context_for_term($root, TRUE) + ['page_term' => $context['term']];
     $active_filter_tid ??= (int) $context['page_term']->id();
     $all_url = _customsolent_topic_nav_url((int) $root->id());
-    // A topic with a great many sub-topics shows them as buttons under the
-    // section strip (_customsolent_subtopic_buttons()), not in this list.
+    // A topic with a great many sub-topics shows them in groups under the
+    // section strip (_customsolent_subtopic_groups()), not in this list.
     $term_storage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
     foreach ($context['filter_options'] as &$option) {
-      if (!empty($option['children']) && _customsolent_topic_has_subtopic_buttons($term_storage->load($option['tid']))) {
+      if (!empty($option['children']) && _customsolent_topic_has_subtopic_groups($term_storage->load($option['tid']))) {
         $option['children'] = [];
       }
     }

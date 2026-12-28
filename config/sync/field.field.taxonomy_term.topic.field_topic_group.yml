@@ -1,0 +1,29 @@
+uuid: f355adab-5a2b-4be1-a6cc-0d9b0a66e663
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_topic_group
+    - taxonomy.vocabulary.topic
+    - taxonomy.vocabulary.topic_group
+id: taxonomy_term.topic.field_topic_group
+field_name: field_topic_group
+entity_type: taxonomy_term
+bundle: topic
+label: group
+description: 'For a sub-topic of a topic with more than twelve (a genre of Music): the heading it sits under on the page. Changing it moves the button only; the address and the tagging stay as they are. Left empty, the sub-topic has a button of its own after the groups.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      topic_group: topic_group
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference
