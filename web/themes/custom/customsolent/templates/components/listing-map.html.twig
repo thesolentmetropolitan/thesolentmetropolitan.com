@@ -33,13 +33,8 @@
 {% if empty %}
   <p class="slnt-listing-map__empty">{{ 'Nothing here has a place on the map yet.'|t }}</p>
 {% else %}
-<div{{ attributes.addClass('slnt-location-map', 'slnt-location-map--listing') }} data-base="{{ base_url }}" data-show="busy" data-mode="listing">
-  <div class="slnt-location-map__map">
-    <div class="slnt-location-map__canvas" role="region" aria-label="{{ 'Map of places'|t }}">
-      <noscript><p class="slnt-location-map__noscript">{{ 'The map needs JavaScript. Every place is in the list below.'|t }}</p></noscript>
-    </div>
-  </div>
-  <aside class="slnt-location-map__panel" aria-live="polite">
+{# Kept beside the map as well, for when a choice is let go. #}
+{% set nothing_chosen %}
     <div class="slnt-place-panel slnt-place-panel--none">
       <h2 class="slnt-place-panel__name">{{ 'Choose a place'|t }}</h2>
             <p class="slnt-place-panel__empty">{{ '@items at @places. Pick a venue on the map or a place in the list to see what is there.'|t({'@items': count_items, '@places': count_places}) }}</p>
@@ -47,6 +42,15 @@
         <p class="slnt-place-panel__empty">{{ 'What covers a whole area has no pin (@areas): pick the area in the list.'|t({'@areas': area_names|join(', ') ~ (area_more ? ' ' ~ 'and others'|t : '')}) }}</p>
       {% endif %}
     </div>
+{% endset %}
+<div{{ attributes.addClass('slnt-location-map', 'slnt-location-map--listing') }} data-base="{{ base_url }}" data-show="busy" data-mode="listing">
+  <div class="slnt-location-map__map">
+    <div class="slnt-location-map__canvas" role="region" aria-label="{{ 'Map of places'|t }}">
+      <noscript><p class="slnt-location-map__noscript">{{ 'The map needs JavaScript. Every place is in the list below.'|t }}</p></noscript>
+    </div>
+  </div>
+  <aside class="slnt-location-map__panel" aria-live="polite">
+    {{ nothing_chosen }}
   </aside>
   <nav class="slnt-location-map__places" aria-label="{{ 'Places'|t }}">
     <div class="slnt-location-map__places-header">
@@ -56,6 +60,7 @@
       {{ _self.branch(tree, 0) }}
     </div>
   </nav>
+  <template class="slnt-location-map__none">{{ nothing_chosen }}</template>
   <script type="application/json" class="slnt-location-map__data">{{ places_json|raw }}</script>
 </div>
 {% endif %}

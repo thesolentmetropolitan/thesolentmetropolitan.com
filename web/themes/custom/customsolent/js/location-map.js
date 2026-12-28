@@ -11,6 +11,9 @@
  * map and pushes the address, so the back button and a bookmark both
   * work. Without this script every link is a full page.
  *
+ * "Show all places", on the map, lets go of the chosen place and goes back
+ * to the whole map; one finger scrolls the page past it (map-common.js).
+ *
  * Listing mode (data-mode="listing", issue 451): a listing page shown as
  * a map. The places carry their items in the data, so the panel is built
  * here, nothing is fetched and the address bar is left alone; a place in
@@ -73,6 +76,8 @@
           maxZoom: 19,
           attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         }).addTo(map);
+
+        Drupal.slntMap.guard(map);
 
         // The chosen place's peg is in the Explore colour; the rest are
         // Leaflet's blue. Same image, a class the stylesheet recolours.
@@ -253,6 +258,7 @@
           mark(slug);
           highlight(slug);
           moveTo(slug);
+          home.update();
           if (listing) {
             localPanel(p);
             return;
@@ -273,9 +279,73 @@
             });
           if (push && window.history && window.history.pushState) {
             window.history.pushState({ slnt_place: slug }, '', p.url);
-            document.title = p.name + document.title.substring(document.title.indexOf(' | ') >= 0 ? document.title.indexOf(' | ') : document.title.length);
+            setTitle(p.name);
           }
         }
+
+        // The whole map: where it begins, and where "Show all places" goes.
+        function goHome() {
+          // Every peg and, on a listing, the middle of each area that has
+          // items of its own (an area has no peg). Never closer than a
+          // town: a listing with one peg opened on the roof of its
+          // building (Rob, 27 Dec 2026).
+          var all = L.latLngBounds([]);
+          if (group.getLayers().length) {
+            all.extend(group.getBounds());
+          }
+          if (listing) {
+            data.forEach(function (p) {
+              if ((p.items || []).length && p.lat !== null && p.lon !== null) {
+                all.extend([p.lat, p.lon]);
+              }
+            });
+          }
+          if (all.isValid()) {
+            map.fitBounds(all.pad(0.05), { maxZoom: 13, animate: false });
+          }
+          else {
+            map.setView([50.85, -1.25], 10, { animate: false });
+          }
+        }
+
+        // Letting go of the chosen place: the panel, the list and, on
+        // Explore / Locations, the address are as before any was chosen.
+        var nonePanel = root.querySelector('.slnt-location-map__none');
+        function clear(push) {
+          var had = markers[current];
+          current = '';
+          highlight('');
+          if (had) {
+            had.closeTooltip();
+          }
+          root.querySelectorAll('.slnt-location-map__places a[aria-current]').forEach(function (a) {
+            a.removeAttribute('aria-current');
+          });
+          root.removeAttribute('data-selected');
+          applyShow();
+          if (nonePanel) {
+            panel.innerHTML = nonePanel.innerHTML;
+          }
+          panel.removeAttribute('aria-busy');
+          if (!listing && push && window.history && window.history.pushState) {
+            window.history.pushState({}, '', base);
+            setTitle(root.getAttribute('data-title'));
+          }
+        }
+        function setTitle(name) {
+          var rest = document.title.indexOf(' | ');
+          document.title = name + (rest >= 0 ? document.title.substring(rest) : '');
+        }
+        var home = Drupal.slntMap.home(map, {
+          label: Drupal.t('Show all places'),
+          go: goHome,
+          chosen: function () { return current !== ''; },
+          reset: function () {
+            if (current) {
+              clear(true);
+            }
+          }
+        });
 
         // Links in the list and in the panel ("In Southampton", "Includes
         // …") select in place.
@@ -292,6 +362,12 @@
             var m = window.location.pathname.match(new RegExp('^' + base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '/([a-z0-9-]+)/?$'));
             if (m && bySlug[m[1]]) {
               select(m[1], false);
+              setTitle(bySlug[m[1]].name);
+            }
+            else if (current && window.location.pathname.replace(/\/$/, '') === base) {
+              clear(false);
+              setTitle(root.getAttribute('data-title'));
+              home.start();
             }
           });
         }
@@ -326,27 +402,7 @@
           }
         }
         else {
-          // Every peg and, on a listing, the middle of each area that has
-          // items of its own (an area has no peg). Never closer than a
-          // town: a listing with one peg opened on the roof of its
-          // building (Rob, 27 Dec 2026).
-          var all = L.latLngBounds([]);
-          if (group.getLayers().length) {
-            all.extend(group.getBounds());
-          }
-          if (listing) {
-            data.forEach(function (p) {
-              if ((p.items || []).length && p.lat !== null && p.lon !== null) {
-                all.extend([p.lat, p.lon]);
-              }
-            });
-          }
-          if (all.isValid()) {
-            map.fitBounds(all.pad(0.05), { maxZoom: 13 });
-          }
-          else {
-            map.setView([50.85, -1.25], 10);
-          }
+          home.start();
         }
       });
     }

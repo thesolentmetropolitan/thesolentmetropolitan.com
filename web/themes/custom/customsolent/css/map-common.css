@@ -1,0 +1,73 @@
+/* What every map on the site shares (js/map-common.js). */
+
+/* One finger scrolls the page past the map; two fingers move the map.
+   Doubled up to beat Leaflet's own rule for a map that takes every touch. */
+.leaflet-container.slnt-map-guarded.leaflet-touch-zoom,
+.leaflet-container.slnt-map-guarded.leaflet-touch-drag.leaflet-touch-zoom {
+  touch-action: pan-x pan-y;
+}
+
+.slnt-map-hint {
+  position: absolute;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slnt-map-hint.is-shown {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slnt-map-hint {
+    transition: opacity 0.25s;
+  }
+}
+
+/* Back to where the map began. The site's button, in the map's corner. */
+.leaflet-container .slnt-map-home {
+  min-height: 40px;
+  padding: 0.4em 0.9em;
+  border: 1px solid var(--solent-blue, #2c4f6e);
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  font-family: 'Atkinson Hyperlegible Next', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--solent-blue, #2c4f6e);
+  cursor: pointer;
+}
+
+.leaflet-container .slnt-map-home[hidden] {
+  display: none;
+}
+
+.leaflet-container .slnt-map-home:focus-visible {
+  outline: 3px solid var(--text, #1a1a1a);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .leaflet-container .slnt-map-home:hover {
+    background: var(--solent-blue, #2c4f6e);
+    color: #f5b0d8;
+  }
+}
+
+@media (max-width: 599px) {
+  .leaflet-container .slnt-map-home {
+    min-height: 44px;
+  }
+}

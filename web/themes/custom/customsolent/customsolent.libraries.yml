@@ -67,9 +67,11 @@ location-map:
   css:
     component:
       leaflet/leaflet.css: {}
+      css/map-common.css: {}
       css/location-map.css: {}
   js:
     leaflet/leaflet.js: { minified: true }
+    js/map-common.js: {}
     js/location-map.js: {}
   dependencies:
     - core/drupal
@@ -82,9 +84,11 @@ venue-map:
   css:
     component:
       leaflet/leaflet.css: {}
+      css/map-common.css: {}
       css/venue-map.css: {}
   js:
     leaflet/leaflet.js: { minified: true }
+    js/map-common.js: {}
     js/venue-map.js: {}
   dependencies:
     - core/drupal

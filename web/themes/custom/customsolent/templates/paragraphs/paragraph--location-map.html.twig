@@ -29,7 +29,15 @@
     {% endfor %}
   </ul>
 {% endmacro %}
-<div{{ attributes.addClass('slnt-location-map') }} data-base="{{ base_url }}" data-show="busy"{% if selected %} data-selected="{{ selected.slug }}"{% endif %}>
+{# The panel before a place is chosen; kept beside the map as well, for the
+   script to put back when the choice is let go. #}
+{% set nothing_chosen %}
+  <div class="slnt-place-panel slnt-place-panel--none">
+    <h2 class="slnt-place-panel__name">{{ 'Choose a place'|t }}</h2>
+    <p class="slnt-place-panel__empty">{{ 'Pick a venue on the map or an area in the list to see what is on there, who is based there and what we have written about it.'|t }}</p>
+  </div>
+{% endset %}
+<div{{ attributes.addClass('slnt-location-map') }} data-base="{{ base_url }}" data-title="{{ 'Locations'|t }}" data-show="busy"{% if selected %} data-selected="{{ selected.slug }}"{% endif %}>
     <nav class="slnt-location-map__places" aria-label="{{ 'Places'|t }}">
     {# The heading and the choice of places stay put; only the tree
        beneath them scrolls (slnt-location-map__tree). #}
@@ -56,11 +64,9 @@
     {% if panel %}
       {{ panel }}
     {% else %}
-      <div class="slnt-place-panel slnt-place-panel--none">
-        <h2 class="slnt-place-panel__name">{{ 'Choose a place'|t }}</h2>
-        <p class="slnt-place-panel__empty">{{ 'Pick a venue on the map or an area in the list to see what is on there, who is based there and what we have written about it.'|t }}</p>
-      </div>
+      {{ nothing_chosen }}
     {% endif %}
   </aside>
+  <template class="slnt-location-map__none">{{ nothing_chosen }}</template>
   <script type="application/json" class="slnt-location-map__data">{{ places_json|raw }}</script>
 </div>
