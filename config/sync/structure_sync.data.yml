@@ -3001,6 +3001,48 @@ taxonomies:
           latlon: '50.931179,-1.399701'
     -
       vid: location
+      tid: '527'
+      langcode: en
+      name: 'Broad Oak Sports & Social Club'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '245'
+      uuid: 09bb9380-4c59-4d6d-87bc-6d13bffc7de8
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: Portsmouth
+          dependent_locality: null
+          postal_code: 'PO3 5PB'
+          sorting_code: null
+          address_line1: 'Airport Service Road'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.0576239 50.8290608)'
+          geo_type: Point
+          lat: 50.8290608
+          lon: -1.0576239
+          left: -1.0576239
+          top: 50.8290608
+          right: -1.0576239
+          bottom: 50.8290608
+          geohash: gcp1pvjuexdqn
+          latlon: '50.8290608,-1.0576239'
+    -
+      vid: location
       tid: '327'
       langcode: en
       name: 'Building 34, Room 4005'
@@ -8252,6 +8294,48 @@ taxonomies:
           latlon: '50.932847,-1.383409'
     -
       vid: location
+      tid: '528'
+      langcode: en
+      name: 'The Concorde Club'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '220'
+      uuid: 4b172b0e-a204-4071-8f85-b76aecdc3ecf
+      field_address:
+        -
+          langcode: null
+          country_code: GB
+          administrative_area: null
+          locality: 'Eastleigh, Hampshire'
+          dependent_locality: null
+          postal_code: 'SO50 9HQ'
+          sorting_code: null
+          address_line1: 'Stoneham Lane'
+          address_line2: ''
+          address_line3: null
+          organization: null
+          given_name: null
+          additional_name: null
+          family_name: null
+      field_area:
+        -
+          value: '0'
+      field_extent: {  }
+      field_point:
+        -
+          value: 'POINT (-1.371467 50.956203)'
+          geo_type: Point
+          lat: 50.956203
+          lon: -1.371467
+          left: -1.371467
+          top: 50.956203
+          right: -1.371467
+          bottom: 50.956203
+          geohash: gcp1bu336s8n
+          latlon: '50.956203,-1.371467'
+    -
+      vid: location
       tid: '215'
       langcode: en
       name: 'The Gaiety, Southsea'
@@ -10284,7 +10368,7 @@ taxonomies:
           value: 'Afrobeats, amapiano and Afro-fusion nights, DJs and artists across the Solent.'
       field_topic_group:
         -
-          name: 'Dance & Electronic'
+          name: 'Dance, Club & Electronic'
           vid: topic_group
     -
       vid: topic
@@ -10318,7 +10402,7 @@ taxonomies:
           value: 'Ambient, drone, sound art and experimental electronics: listening music and the people making it around the Solent.'
       field_topic_group:
         -
-          name: 'Dance & Electronic'
+          name: 'Dance, Club & Electronic'
           vid: topic_group
     -
       vid: topic
@@ -10352,7 +10436,7 @@ taxonomies:
           value: 'Bassline and 4x4 garage nights and DJs across the Solent.'
       field_topic_group:
         -
-          name: 'Dance & Electronic'
+          name: 'Dance, Club & Electronic'
           vid: topic_group
     -
       vid: topic
@@ -10420,7 +10504,7 @@ taxonomies:
           value: 'Chillout, downtempo and lounge electronica: the late-night and wind-down shows and sessions around the Solent.'
       field_topic_group:
         -
-          name: 'Dance & Electronic'
+          name: 'Dance, Club & Electronic'
           vid: topic_group
     -
       vid: topic
@@ -10454,7 +10538,7 @@ taxonomies:
           value: 'Club nights of every kind across the Solent: whatever is played after dark.'
       field_topic_group:
         -
-          name: 'Dance & Electronic'
+          name: 'Dance, Club & Electronic'
           vid: topic_group
     -
       vid: topic
@@ -10488,7 +10572,7 @@ taxonomies:
           value: 'Dance music in the broad sense: dance nights, DJs and parties across the Solent that name no one style.'
       field_topic_group:
         -
-          name: 'Dance & Electronic'
+          name: 'Dance, Club & Electronic'
           vid: topic_group
     -
       vid: topic
@@ -10522,7 +10606,7 @@ taxonomies:
           value: 'Disco, boogie and nu-disco parties and all-dayers around the Solent.'
       field_topic_group:
         -
-          name: 'Dance & Electronic'
+          name: 'Dance, Club & Electronic'
           vid: topic_group
     -
       vid: topic
@@ -10539,7 +10623,7 @@ taxonomies:
           value: 'Drum & bass nights, crews, producers and DJs across the Solent.'
       field_topic_group:
         -
-          name: 'Dance & Electronic'
+          name: 'Dance, Club & Electronic'
           vid: topic_group
     -
       vid: topic
@@ -10556,7 +10640,7 @@ taxonomies:
           value: 'Dubstep, 140 and bass-music nights and producers around the Solent.'
       field_topic_group:
         -
-          name: 'Dance & Electronic'
+          name: 'Dance, Club & Electronic'
           vid: topic_group
     -
       vid: topic
@@ -10590,7 +10674,7 @@ taxonomies:
           value: 'Electronic and dance music of every kind across the Solent: nights, collectives, producers and the scene around them.'
       field_topic_group:
         -
-          name: 'Dance & Electronic'
+          name: 'Dance, Club & Electronic'
           vid: topic_group
     -
       vid: topic
@@ -10658,7 +10742,7 @@ taxonomies:
           value: 'Grime and UK drill MCs, producers, sets and clashes around the Solent.'
       field_topic_group:
         -
-          name: 'Dance & Electronic'
+          name: 'Dance, Club & Electronic'
           vid: topic_group
     -
       vid: topic
@@ -10692,7 +10776,7 @@ taxonomies:
           value: 'House music nights, DJs, collectives and labels across the Solent.'
       field_topic_group:
         -
-          name: 'Dance & Electronic'
+          name: 'Dance, Club & Electronic'
           vid: topic_group
     -
       vid: topic
@@ -10743,7 +10827,7 @@ taxonomies:
           value: 'Jungle nights, crews and sound systems around the Solent.'
       field_topic_group:
         -
-          name: 'Dance & Electronic'
+          name: 'Dance, Club & Electronic'
           vid: topic_group
     -
       vid: topic
@@ -11079,7 +11163,7 @@ taxonomies:
           value: 'Techno nights, DJs, collectives and labels across the Solent.'
       field_topic_group:
         -
-          name: 'Dance & Electronic'
+          name: 'Dance, Club & Electronic'
           vid: topic_group
     -
       vid: topic
@@ -11096,7 +11180,7 @@ taxonomies:
           value: 'Trance and progressive nights, psytrance parties and classics reunions across the Solent.'
       field_topic_group:
         -
-          name: 'Dance & Electronic'
+          name: 'Dance, Club & Electronic'
           vid: topic_group
     -
       vid: topic
@@ -11113,7 +11197,7 @@ taxonomies:
           value: 'UK garage and 2-step nights, DJs and MCs across the Solent.'
       field_topic_group:
         -
-          name: 'Dance & Electronic'
+          name: 'Dance, Club & Electronic'
           vid: topic_group
     -
       vid: topic
@@ -12261,7 +12345,7 @@ taxonomies:
       vid: topic_group
       tid: '519'
       langcode: en
-      name: 'Dance & Electronic'
+      name: 'Dance, Club & Electronic'
       description__value: null
       description__format: null
       weight: '0'
