@@ -23,11 +23,12 @@ use Drupal\views\Views;
  * heading over boxes. The boxes are events from a listing display, or
  * links to organisations entered on the hero itself.
  *
- * Two listing displays split the coming events between two heroes by
- * PRIMARY topic alone, so that no event is in both and every event is in
- * one: Culture and everything beneath it, and everything else (which
- * includes an event with no primary topic). Which topics those are is
- * worked out here from the topic tree, not written into the view.
+ * Three listing displays split the coming events between heroes by
+ * PRIMARY topic alone, so that no event is in two and every event is in
+ * one: science and technology (in Culture and in Sectors), the rest of
+ * Culture, and everything else (which includes an event with no primary
+ * topic). Which topics those are is worked out here from the topic tree,
+ * not written into the view.
  *
  * Everything about what these components show lives in this class; the
  * theme prints it.
@@ -40,7 +41,7 @@ final class FrontPage implements TrustedCallbackInterface {
    * The boxes are the site's compact cards, whose own cached copies are
    * left as they are; the days are taken out of the hero's copy.
    */
-  const BRIEF_DESIGNS = ['culture'];
+  const BRIEF_DESIGNS = ['culture', 'formula'];
 
   /**
    * {@inheritdoc}
@@ -61,14 +62,26 @@ final class FrontPage implements TrustedCallbackInterface {
   /**
    * The events displays made for a hero, and the rule each one follows.
    *
-   * - section: the top-level topic whose tree the display takes (in) or
-   *   leaves out (not in).
+   * - topics: the topics, by full name, whose trees the display takes (in)
+   *   or leaves out (not in).
+   * - except: topics whose trees are left out of it as well.
    * - min: with fewer boxes than this the hero is not shown at all.
    * - empty: what the hero says when it is shown with no boxes.
    */
   private const HERO_DISPLAYS = [
-    'view_display_hero_culture' => ['section' => 'Culture', 'in' => TRUE, 'min' => 0, 'empty' => 'No culture events listed yet'],
-    'view_display_hero_everything' => ['section' => 'Culture', 'in' => FALSE, 'min' => 4, 'empty' => ''],
+    'view_display_hero_science_tech' => ['topics' => self::SCIENCE_TECHNOLOGY, 'in' => TRUE, 'min' => 0, 'empty' => 'No science and technology events listed yet'],
+    'view_display_hero_culture' => ['topics' => ['Culture'], 'except' => self::SCIENCE_TECHNOLOGY, 'in' => TRUE, 'min' => 0, 'empty' => 'No culture events listed yet'],
+    'view_display_hero_everything' => ['topics' => ['Culture', ...self::SCIENCE_TECHNOLOGY], 'in' => FALSE, 'min' => 4, 'empty' => ''],
+  ];
+
+  /**
+   * The topics of the science and technology hero.
+   */
+  private const SCIENCE_TECHNOLOGY = [
+    'Culture / Science & Nature',
+    'Culture / Technology',
+    'Sectors / Science',
+    'Sectors / Technology',
   ];
 
   /**
@@ -79,6 +92,7 @@ final class FrontPage implements TrustedCallbackInterface {
    */
   public const UNFILTERED_DISPLAYS = [
     'view_display_front_page',
+    'view_display_hero_science_tech',
     'view_display_hero_culture',
     'view_display_hero_everything',
     'view_display_highlights',
@@ -105,9 +119,9 @@ final class FrontPage implements TrustedCallbackInterface {
     if (!$rule) {
       return;
     }
-    $tids = $this->sectionTids($rule['section']);
+    $tids = array_values(array_diff($this->treeTids($rule['topics']), $this->treeTids($rule['except'] ?? [])));
     if (!$tids) {
-      // No such section: the "in" display has nothing, the other all.
+      // No such topics: the "in" display has nothing, the other all.
       if ($rule['in']) {
         $query->setWhereGroup('AND', 'slnt_hero');
         $query->addWhereExpression('slnt_hero', '1 = 0');
@@ -123,22 +137,26 @@ final class FrontPage implements TrustedCallbackInterface {
   }
 
   /**
-   * A top-level topic and everything beneath it, by the topic's name.
+   * Topics, by full name, and everything beneath them.
+   *
+   * @param string[] $names
    *
    * @return int[]
    */
-  public function sectionTids(string $name): array {
-    $storage = $this->entityTypeManager->getStorage('taxonomy_term');
-    $roots = $storage->getQuery()->accessCheck(FALSE)->condition('vid', 'topic')->condition('name', $name)->condition('parent', 0)->range(0, 1)->execute();
-    if (!$roots) {
+  public function treeTids(array $names): array {
+    if (!$names) {
       return [];
     }
-    $root = (int) reset($roots);
-    $tids = [$root];
-    foreach ($storage->loadTree('topic', $root, NULL, FALSE) as $child) {
-      $tids[] = (int) $child->tid;
+    $storage = $this->entityTypeManager->getStorage('taxonomy_term');
+    $roots = $storage->getQuery()->accessCheck(FALSE)->condition('vid', 'topic')->condition('name', $names, 'IN')->execute();
+    $tids = [];
+    foreach ($roots as $root) {
+      $tids[] = (int) $root;
+      foreach ($storage->loadTree('topic', (int) $root, NULL, FALSE) as $child) {
+        $tids[] = (int) $child->tid;
+      }
     }
-    return $tids;
+    return array_values(array_unique($tids));
   }
 
   /**

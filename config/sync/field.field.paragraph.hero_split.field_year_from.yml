@@ -10,7 +10,7 @@ field_name: field_year_from
 entity_type: paragraph
 bundle: hero_split
 label: 'Year from'
-description: 'Culture design only: the year the arrow leaves, top left of the artwork.'
+description: 'Culture design only: the year the arrow leaves, top left of the artwork. Leave both years empty for the dancing feet alone, with no dividing line and no caption.'
 required: false
 translatable: true
 default_value: {  }

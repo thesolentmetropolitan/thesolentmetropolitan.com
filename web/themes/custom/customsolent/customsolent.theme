@@ -2200,10 +2200,15 @@ function customsolent_preprocess_paragraph__hero_split(array &$variables): void 
     }
   }
   $variables['hero'] = $hero;
-  $art = ['culture' => 'feet', 'wellbeing' => 'talk', 'everything' => 'everything'][$hero['design']] ?? 'feet';
+  // Culture without its two years is the feet alone: no night, no words.
+  $variables['hero_plain'] = $hero['design'] === 'culture' && !($hero['year_from'] && $hero['year_to']);
+  $art = ['culture' => 'feet', 'wellbeing' => 'talk', 'everything' => 'everything', 'formula' => 'formula'][$hero['design']] ?? 'feet';
+  if ($variables['hero_plain']) {
+    $art = 'feet-plain';
+  }
   $path = \Drupal::service('extension.list.theme')->getPath('customsolent') . '/images/hero-split/' . $art;
   // Images are kept by browsers for years: a changed drawing needs a new address.
-  foreach (['desktop', 'tablet', 'mobile'] as $shape) {
+  foreach (array_merge(['desktop', 'tablet', 'mobile'], $hero['design'] === 'formula' ? ['corner'] : []) as $shape) {
     $file = $path . '-' . $shape . '.svg';
     $variables['hero_art'][$shape] = \Drupal::service('file_url_generator')->generateString($file) . '?v=' . substr((string) @md5_file(DRUPAL_ROOT . '/' . $file), 0, 8);
   }

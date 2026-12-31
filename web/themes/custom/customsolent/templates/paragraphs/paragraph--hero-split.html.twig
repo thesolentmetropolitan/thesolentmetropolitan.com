@@ -4,7 +4,8 @@
  * Hero: artwork beside boxes (paragraph type hero_split). A full-width
  * band: artwork with a caption on one side and, on the other, a heading
  * over boxes, which are events from a listing or links to organisations.
- * Three designs (culture, wellbeing, everything): css/hero-split.css.
+ * Four designs (culture, wellbeing, everything, formula): css/hero-split.css.
+ * Culture without its two years is the drawing alone (hero_plain).
  *
  * What it shows is decided in the module (the customsolent_helpers
  * front_page service); customsolent_preprocess_paragraph__hero_split()
@@ -15,7 +16,9 @@
  *     link, link_below ({title, url, external}), events (render array),
  *     empty (words in place of the boxes), boxes ({title, url, external,
  *     area, icon}), page_title
- *   - hero_art: {desktop, tablet, mobile} artwork addresses
+ *   - hero_art: {desktop, tablet, mobile} artwork addresses, and for the
+ *     formula design {corner}
+ *   - hero_plain: the culture design with no years
  *   - hero_cache: cache metadata, printed even when the hero is hidden so
  *     that it comes back when there is something to show
  */
@@ -23,13 +26,14 @@
 {{ hero_cache }}
 {% if not hero.hidden %}
 {% set caption_id = 'hero-split-caption-' ~ paragraph.id() %}
+{% set heading_id = 'hero-split-heading-' ~ paragraph.id() %}
 {% set chevron %}<svg class="hero-split__chevron" role="presentation" focusable="false" aria-hidden="true"><use href="#tvip-down-triangle"></use></svg>{% endset %}
 {# The page's one h1 when this hero opens the front page: there is no
    banner above it to carry one. #}
 {% if hero.page_title %}<h1 class="visually-hidden">{{ hero.page_title }}</h1>{% endif %}
-<section{{ attributes.addClass('hero-split', hero.design != 'culture' ? 'hero-split--' ~ hero.design|clean_class) }} aria-labelledby="{{ caption_id }}">
+<section{{ attributes.addClass('hero-split', hero.design != 'culture' ? 'hero-split--' ~ hero.design|clean_class, hero_plain ? 'hero-split--plain') }} aria-labelledby="{{ hero_plain ? heading_id : caption_id }}">
   <div class="hero-split__art">
-    <div class="hero-split__night" aria-hidden="true"></div>
+    {% if not hero_plain and hero.design != 'formula' %}<div class="hero-split__night" aria-hidden="true"></div>{% endif %}
     {# The poster: the drawing and its words. A wrapper with no box of its
        own, except in the culture design side by side, where it measures
        the hero's height (css/hero-split.css, section 6). #}
@@ -39,7 +43,26 @@
       <source media="(max-width: 799px)" srcset="{{ hero_art.tablet }}">
       <img class="hero-split__feet" src="{{ hero_art.desktop }}" alt="">
     </picture>
-    {% if hero.design == 'culture' %}
+    {% if hero_plain %}
+    {% elseif hero.design == 'formula' %}
+      {# The names beside the cogs and the tagline are live text over the
+         drawing. Words with a multiplication sign between them take the
+         three sections' colours, in order. #}
+      <h2 class="hero-split__sum" id="{{ caption_id }}">
+        <span class="visually-hidden">{{ 'Formula 2027:'|t }} </span>
+        {% for line in hero.caption %}<span class="hero-split__sum-line">
+          {%- for word in line|split('×') -%}
+            {%- if not loop.first %} <span class="hero-split__times">×</span> {% endif -%}
+            <span{% if loop.length > 1 %} class="hero-split__c{{ loop.index }}"{% endif %}>{{ word|trim }}</span>
+          {%- endfor -%}
+        </span>{% if not loop.last %} {% endif %}{% endfor %}
+      </h2>
+      <ul class="hero-split__names">
+        {% for name in ['Culture', 'Sectors', 'Living'] %}
+          <li><a class="hero-split__c{{ loop.index }}" href="{{ path('<front>') }}{{ name|lower }}">{{ name }}</a></li>
+        {% endfor %}
+      </ul>
+    {% elseif hero.design == 'culture' %}
       {# The words are live text over the artwork, placed in container
          units so they never cross the diagonal. #}
       {% if hero.year_from and hero.year_to %}
@@ -62,7 +85,7 @@
   </div>
   <div class="hero-split__events">
     <div class="hero-split__head">
-      <h2 class="hero-split__heading">{{ hero.heading }}</h2>
+      <h2 class="hero-split__heading" id="{{ heading_id }}">{{ hero.heading }}</h2>
       {% if hero.link %}<a class="hero-split__link" href="{{ hero.link.url }}">{{ hero.link.title }} {{ chevron }}</a>{% endif %}
     </div>
     {% if hero.events %}
@@ -88,5 +111,6 @@
       <p class="hero-split__all"><a class="hero-split__link" href="{{ hero.link_below.url }}">{{ hero.link_below.title }} {{ chevron }}</a></p>
     {% endif %}
   </div>
+{% if hero_art.corner %}<img class="hero-split__corner" src="{{ hero_art.corner }}" alt="{{ 'Also powered by tea or coffee'|t }}" width="390" height="150">{% endif %}
 </section>
 {% endif %}

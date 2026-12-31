@@ -239,15 +239,15 @@
    Browsers without the trigonometry keep section 1's drawing. */
 @supports (rotate: atan2(1px, 1px)) and (width: calc(1px * tan(45deg))) {
   @media (min-width: 800px) {
-    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__art { aspect-ratio: auto; align-self: stretch; }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything, .hero-split--formula, .hero-split--plain) .hero-split__art { aspect-ratio: auto; align-self: stretch; }
     /* In place of the box's own ratio: the poster's height is still the least the artwork can be. */
-    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__art::before { content: ""; display: block; aspect-ratio: var(--hs-ratio); }
-    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__night {
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything, .hero-split--formula, .hero-split--plain) .hero-split__art::before { content: ""; display: block; aspect-ratio: var(--hs-ratio); }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything, .hero-split--formula, .hero-split--plain) .hero-split__night {
       top: 0; height: 100%;
       background: radial-gradient(circle 73cqw at 225cqw calc(50% + 27.5cqw), #1d3660, #0a1428);
       clip-path: polygon(0 0, calc(200cqw + var(--hs-split-a) + (var(--hs-split-b) - var(--hs-split-a)) / 4) 0, calc(200cqw + var(--hs-split-b) - (var(--hs-split-b) - var(--hs-split-a)) / 4) 100%, 0 100%);
     }
-    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__poster {
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything, .hero-split--formula, .hero-split--plain) .hero-split__poster {
       display: block; position: absolute; inset: 0; container-type: size;
       --hs-h: calc(100cqw / (var(--hs-ratio)));
       --hs-run: calc((var(--hs-split-b) - var(--hs-split-a)) / 2);
@@ -259,18 +259,18 @@
       --hs-shift-line1: calc((var(--hs-k) - tan(atan2(var(--hs-line1-top) + var(--hs-cap-size) * .6, var(--hs-h)))) * (1 - var(--hs-r)) * var(--hs-run));
       --hs-shift-line2: calc((var(--hs-k) - tan(atan2(var(--hs-line2-top) + var(--hs-cap-size) * .6, var(--hs-h)))) * (1 - var(--hs-r)) * var(--hs-run));
     }
-    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__feet {
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything, .hero-split--formula, .hero-split--plain) .hero-split__feet {
       inset: auto; left: 0; top: var(--hs-off); width: 100%; height: var(--hs-h);
       rotate: calc(atan2(var(--hs-run), var(--hs-h)) - atan2(var(--hs-run), 100cqh));
       /* The point both lines pass through: on the split, at the poster's centre or its top. */
       transform-origin: calc(var(--hs-split-a) + var(--hs-run) / 2 + var(--hs-k) * var(--hs-run)) calc(var(--hs-k) * var(--hs-h));
     }
-    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__from { top: calc(var(--hs-off) + var(--hs-years-top)); right: calc(var(--hs-from-right) - var(--hs-shift-years)); }
-    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__arrow { top: calc(var(--hs-off) + var(--hs-years-top)); left: calc(var(--hs-arrow-left) + var(--hs-shift-years)); }
-    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__to { top: calc(var(--hs-off) + var(--hs-years-top)); left: calc(var(--hs-to-left) + var(--hs-shift-years)); }
-    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__line1 { top: calc(var(--hs-off) + var(--hs-line1-top)); right: calc(var(--hs-line1-right) - var(--hs-shift-line1)); }
-    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__line2 { top: calc(var(--hs-off) + var(--hs-line2-top)); right: calc(var(--hs-line2-right) - var(--hs-shift-line2)); }
-    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__capyear { top: calc(var(--hs-off) + var(--hs-capyear-top)); left: calc(var(--hs-capyear-left) + var(--hs-shift-line2)); }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything, .hero-split--formula, .hero-split--plain) .hero-split__from { top: calc(var(--hs-off) + var(--hs-years-top)); right: calc(var(--hs-from-right) - var(--hs-shift-years)); }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything, .hero-split--formula, .hero-split--plain) .hero-split__arrow { top: calc(var(--hs-off) + var(--hs-years-top)); left: calc(var(--hs-arrow-left) + var(--hs-shift-years)); }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything, .hero-split--formula, .hero-split--plain) .hero-split__to { top: calc(var(--hs-off) + var(--hs-years-top)); left: calc(var(--hs-to-left) + var(--hs-shift-years)); }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything, .hero-split--formula, .hero-split--plain) .hero-split__line1 { top: calc(var(--hs-off) + var(--hs-line1-top)); right: calc(var(--hs-line1-right) - var(--hs-shift-line1)); }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything, .hero-split--formula, .hero-split--plain) .hero-split__line2 { top: calc(var(--hs-off) + var(--hs-line2-top)); right: calc(var(--hs-line2-right) - var(--hs-shift-line2)); }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything, .hero-split--formula, .hero-split--plain) .hero-split__capyear { top: calc(var(--hs-off) + var(--hs-capyear-top)); left: calc(var(--hs-capyear-left) + var(--hs-shift-line2)); }
   }
 }
 
@@ -284,10 +284,10 @@
    and the words on the events side grow into it. */
 @supports (rotate: atan2(1px, 1px)) and (width: calc(1px * tan(45deg))) {
   @media (min-width: 1100px) {
-    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__poster { --hs-k: 0; --hs-off: 0px; }
-    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__night { background: radial-gradient(circle 73cqw at 225cqw 73.3cqw, #1d3660, #0a1428); }
-    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__events {
-      --hs-hd: clamp(1.4rem, 2.15vw, 2.15rem);
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__events { --hs-hd: clamp(1.4rem, 2.15vw, 2.15rem); }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything, .hero-split--formula, .hero-split--plain) .hero-split__poster { --hs-k: 0; --hs-off: 0px; }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything, .hero-split--formula, .hero-split--plain) .hero-split__night { background: radial-gradient(circle 73cqw at 225cqw 73.3cqw, #1d3660, #0a1428); }
+    .hero-split:not(.hero-split--wellbeing, .hero-split--everything, .hero-split--formula, .hero-split--plain) .hero-split__events {
       align-self: start;
       padding-top: calc(8.41% - var(--hs-hd) * .6);
     }
@@ -298,3 +298,58 @@
     .hero-split:not(.hero-split--wellbeing, .hero-split--everything) .hero-split__all { margin-top: clamp(1.25rem, 1.8vw, 1.75rem); }
   }
 }
+
+/* ══ 8. The feet alone: culture with its two years left empty ══
+   No night and no words, so the drawing fills its side. */
+.hero-split--plain .hero-split__art { --hs-ratio: 1176 / 500; }
+@media (max-width: 599px) { .hero-split--plain .hero-split__art { --hs-ratio: 750 / 500; } }
+@media (min-width: 800px) { .hero-split--plain .hero-split__art { --hs-ratio: 585 / 550; } }
+
+/* ══ 9. Formula 2027 (Solent blue) ══
+   The names beside the cogs and the tagline are live text, placed in
+   container units on the drawing's own grid: 1600 across on a tablet, 1080
+   on a phone and side by side. --u is one unit of that grid. */
+.hero-split--formula {
+  --hs-ramp: #2c4f6e, #2c4f6e;
+  --hs-ink: #fff;
+  --hs-card: #d3e4ff;
+  --hs-c1: #ff6fbf; --hs-c2: #62c4ff; --hs-c3: #63dc9a;
+  background-color: #2c4f6e;
+}
+.hero-split--formula .slnt-event-compact-card { --hs-ink: #111; }
+.hero-split--formula .hero-split__art { --u: calc(100cqw / 1600); --hs-ratio: 1600 / 900; }
+.hero-split__sum { position: absolute; inset: auto; left: calc(100 * var(--u)); top: calc(803 * var(--u)); margin: 0; font-size: calc(53 * var(--u)); font-weight: 700; line-height: 1.2; color: #fff; white-space: nowrap; }
+.hero-split__times { font-weight: 400; }
+.hero-split__c1 { color: var(--hs-c1); }
+.hero-split__c2 { color: var(--hs-c2); }
+.hero-split__c3 { color: var(--hs-c3); }
+.hero-split .hero-split__names { position: absolute; left: calc(302 * var(--u)); top: calc(475 * var(--u)); list-style: none; margin: 0; padding: 0; font-size: calc(70 * var(--u)); font-weight: 700; }
+.hero-split .hero-split__names li { margin: 0; padding: 0; height: calc(98 * var(--u)); display: flex; align-items: center; }
+.hero-split .hero-split__names a { line-height: 1.2; text-decoration: none; }
+.layout-content .hero-split .hero-split__names .hero-split__c1 { color: var(--hs-c1); }
+.layout-content .hero-split .hero-split__names .hero-split__c2 { color: var(--hs-c2); }
+.layout-content .hero-split .hero-split__names .hero-split__c3 { color: var(--hs-c3); }
+.hero-split .hero-split__names a:hover, .hero-split .hero-split__names a:focus-visible { text-decoration: underline; text-underline-offset: .15em; }
+.hero-split .hero-split__names a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 2px; }
+
+@media (max-width: 599px) {
+  .hero-split--formula .hero-split__art { --u: calc(100cqw / 1080); --hs-ratio: 1080 / 980; }
+  .hero-split__sum { left: calc(56 * var(--u)); top: calc(806 * var(--u)); font-size: calc(70 * var(--u)); }
+  .hero-split__sum-line { display: block; }
+  .hero-split .hero-split__names { left: calc(206 * var(--u)); top: calc(571 * var(--u)); font-size: calc(51 * var(--u)); }
+  .hero-split .hero-split__names li { height: calc(70 * var(--u)); }
+}
+@media (min-width: 800px) {
+  .hero-split--formula .hero-split__art { --u: calc(100cqw / 1080); --hs-ratio: 1080 / 1110; }
+  .hero-split__sum { left: calc(72 * var(--u)); top: calc(937 * var(--u)); font-size: calc(70 * var(--u)); line-height: calc(80 * var(--u)); }
+  .hero-split__sum-line { display: block; }
+  .hero-split .hero-split__names { left: calc(200 * var(--u)); top: calc(716 * var(--u)); font-size: calc(41 * var(--u)); }
+  .hero-split .hero-split__names li { height: calc(60 * var(--u)); }
+}
+/* Small names need lighter colours to be read against the blue (4.5:1). */
+@media (max-width: 1099px) { .hero-split--formula .hero-split__names { --hs-c1: #ffa5d8; --hs-c2: #6ccaff; } }
+
+/* The tea: in the panel's far corner, running behind the last event box. */
+.hero-split__corner { position: absolute; right: 0; bottom: 0; width: 390px; height: 150px; max-width: none; }
+.hero-split--formula .hero-split__events { z-index: 1; }
+@media (max-width: 599px) { .hero-split__corner { display: none; } }

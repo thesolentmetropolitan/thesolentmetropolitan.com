@@ -98,7 +98,7 @@ venue-map:
 # and recolouring of the front page built from it. Attached by the hero's
 # preprocess, so a page without a hero never loads it.
 hero-split:
-  version: 1.1
+  version: 1.2
   css:
     component:
       css/hero-split.css: {}
