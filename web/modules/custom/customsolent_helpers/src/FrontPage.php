@@ -27,7 +27,8 @@ use Drupal\views\Views;
  * PRIMARY topic alone, so that no event is in two and every event is in
  * one: science and technology (in Culture and in Sectors), the rest of
  * Culture, and everything else (which includes an event with no primary
- * topic). Which topics those are is worked out here from the topic tree,
+ * topic). The one exception: a display with too few of its own is made up
+ * with events that have its topics as related ones (fill). Which topics those are is worked out here from the topic tree,
  * not written into the view.
  *
  * Everything about what these components show lives in this class; the
@@ -65,11 +66,13 @@ final class FrontPage implements TrustedCallbackInterface {
    * - topics: the topics, by full name, whose trees the display takes (in)
    *   or leaves out (not in).
    * - except: topics whose trees are left out of it as well.
+   * - fill: when these are too few to fill the hero, the soonest events with
+   *   one of the topics among their related topics make up the number.
    * - min: with fewer boxes than this the hero is not shown at all.
    * - empty: what the hero says when it is shown with no boxes.
    */
   private const HERO_DISPLAYS = [
-    'view_display_hero_science_tech' => ['topics' => self::SCIENCE_TECHNOLOGY, 'in' => TRUE, 'min' => 0, 'empty' => 'No science and technology events listed yet'],
+    'view_display_hero_science_tech' => ['topics' => self::SCIENCE_TECHNOLOGY, 'in' => TRUE, 'fill' => TRUE, 'min' => 0, 'empty' => 'No science and technology events listed yet'],
     'view_display_hero_culture' => ['topics' => ['Culture'], 'except' => self::SCIENCE_TECHNOLOGY, 'in' => TRUE, 'min' => 0, 'empty' => 'No culture events listed yet'],
     'view_display_hero_everything' => ['topics' => ['Culture', ...self::SCIENCE_TECHNOLOGY], 'in' => FALSE, 'min' => 4, 'empty' => ''],
   ];
@@ -117,6 +120,15 @@ final class FrontPage implements TrustedCallbackInterface {
     'view_display_highlights',
   ];
 
+  /**
+   * How alterQuery() widens a display that is being filled: NULL (not at
+   * all), 'related' (the related topics instead of the primary one), or the
+   * ids of the events that make up the number.
+   *
+   * @var 'related'|int[]|null
+   */
+  private string|array|null $fill = NULL;
+
   public function __construct(
     private readonly EntityTypeManagerInterface $entityTypeManager,
     private readonly TimeInterface $time,
@@ -151,8 +163,55 @@ final class FrontPage implements TrustedCallbackInterface {
     // "Not in" a subquery keeps an event that has no primary topic.
     $with = \Drupal::database()->select('node__field_primary_topic', 'slnt_pt')->fields('slnt_pt', ['entity_id'])
       ->condition('slnt_pt.field_primary_topic_target_id', $tids, 'IN');
-    $query->setWhereGroup('AND', 'slnt_hero');
+    if ($this->fill === 'related') {
+      $related = \Drupal::database()->select('node__field_related_topics', 'slnt_rt')->fields('slnt_rt', ['entity_id'])
+        ->condition('slnt_rt.field_related_topics_target_id', $tids, 'IN');
+      $query->setWhereGroup('AND', 'slnt_hero');
+      $query->addWhere('slnt_hero', 'node_field_data.nid', $related, 'IN');
+      $query->addWhere('slnt_hero', 'node_field_data.nid', $with, 'NOT IN');
+      return;
+    }
+    $query->setWhereGroup($this->fill ? 'OR' : 'AND', 'slnt_hero');
     $query->addWhere('slnt_hero', 'node_field_data.nid', $with, $rule['in'] ? 'IN' : 'NOT IN');
+    if ($this->fill) {
+      $query->addWhere('slnt_hero', 'node_field_data.nid', $this->fill, 'IN');
+    }
+  }
+
+  /**
+   * An events display, run; made up to its full number where its rule says.
+   *
+   * The events that make up the number are found first and the display is
+   * then run again with them, so that all of them come in date order.
+   */
+  private function events(string $view_id, string $display_id): ?ViewExecutable {
+    $run = function (string|array|null $fill) use ($view_id, $display_id): ?ViewExecutable {
+      $view = Views::getView($view_id);
+      if (!$view || !$view->access($display_id)) {
+        return NULL;
+      }
+      $this->fill = $fill;
+      try {
+        $view->setDisplay($display_id);
+        $view->preExecute();
+        $view->execute();
+      }
+      finally {
+        $this->fill = NULL;
+      }
+      return $view;
+    };
+    $view = $run(NULL);
+    if ($view && $view_id === 'events_listing' && !empty(self::HERO_DISPLAYS[$display_id]['fill'])) {
+      $missing = (int) $view->getItemsPerPage() - count($view->result);
+      if ($missing > 0) {
+        $nids = array_values(array_unique(array_map(static fn($row): int => (int) $row->nid, $run('related')->result)));
+        if ($nids) {
+          return $run(array_slice($nids, 0, $missing));
+        }
+      }
+    }
+    return $view;
   }
 
   /**
@@ -234,12 +293,9 @@ final class FrontPage implements TrustedCallbackInterface {
       $view_id = (string) $paragraph->get('field_view')->target_id;
       $display_id = (string) $paragraph->get('field_view')->display_id;
       $rule = self::HERO_DISPLAYS[$display_id] ?? ['min' => 0, 'empty' => ''];
-      $view = Views::getView($view_id);
+      $view = $this->events($view_id, $display_id);
       $count = 0;
-      if ($view && $view->access($display_id)) {
-        $view->setDisplay($display_id);
-        $view->preExecute();
-        $view->execute();
+      if ($view) {
         $count = count($view->result);
         $hero['cache']['tags'] = Cache::mergeTags($hero['cache']['tags'], $view->getCacheTags(), ['node_list:event']);
         if ($count && $count >= $rule['min']) {

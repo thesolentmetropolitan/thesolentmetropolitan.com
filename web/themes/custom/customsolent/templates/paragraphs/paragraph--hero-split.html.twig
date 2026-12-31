@@ -84,8 +84,9 @@
     </div>
   </div>
   <div class="hero-split__events">
+    {% if hero_art.molecule %}<img class="hero-split__molecule" src="{{ hero_art.molecule }}" alt="" width="97" height="95">{% endif %}
     <div class="hero-split__head">
-      <h2 class="hero-split__heading" id="{{ heading_id }}">{{ hero.heading }}{% if hero_art.molecule %}<span class="hero-split__molecule"><img src="{{ hero_art.molecule }}" alt="" width="150" height="130"></span>{% endif %}</h2>
+      <h2 class="hero-split__heading" id="{{ heading_id }}">{{ hero.heading }}</h2>
       {% if hero.link %}<a class="hero-split__link" href="{{ hero.link.url }}">{{ hero.link.title }} {{ chevron }}</a>{% endif %}
     </div>
     {% if hero.events %}
@@ -108,9 +109,10 @@
       <p class="hero-split__none">{{ hero.empty }}</p>
     {% endif %}
     {% if hero.link_below %}
-      <p class="hero-split__all"><a class="hero-split__link" href="{{ hero.link_below.url }}">{{ hero.link_below.title }} {{ chevron }}</a></p>
+      <p class="hero-split__all"><a class="hero-split__link" href="{{ hero.link_below.url }}">{{ hero.link_below.title }} {{ chevron }}</a>
+        {%- if hero_art.corner %} <img class="hero-split__corner" src="{{ hero_art.corner }}" alt="{{ 'Also powered by tea or coffee'|t }}" width="176" height="46">{% endif -%}
+      </p>
     {% endif %}
   </div>
-{% if hero_art.corner %}<img class="hero-split__corner" src="{{ hero_art.corner }}" alt="{{ 'Also powered by tea or coffee'|t }}" width="170" height="112">{% endif %}
 </section>
 {% endif %}
