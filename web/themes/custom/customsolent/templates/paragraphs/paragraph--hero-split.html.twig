@@ -84,7 +84,7 @@
     </div>
   </div>
   <div class="hero-split__events">
-    {% if hero_art.molecule %}<img class="hero-split__molecule" src="{{ hero_art.molecule }}" alt="" width="97" height="95">{% endif %}
+    {% if hero_art.molecule %}<img class="hero-split__molecule" src="{{ hero_art.molecule }}" alt="{{ 'Caffeine molecule'|t }}" width="97" height="110">{% endif %}
     <div class="hero-split__head">
       <h2 class="hero-split__heading" id="{{ heading_id }}">{{ hero.heading }}</h2>
       {% if hero.link %}<a class="hero-split__link" href="{{ hero.link.url }}">{{ hero.link.title }} {{ chevron }}</a>{% endif %}

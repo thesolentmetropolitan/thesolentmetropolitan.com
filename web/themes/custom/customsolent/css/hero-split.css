@@ -362,8 +362,8 @@
 @media (max-width: 599px) { .hero-split__corner { display: none; } }
 /* The molecule: in the panel's top right corner, clear of the heading. */
 .hero-split--formula .hero-split__events { z-index: 1; }
-.hero-split__molecule { position: absolute; z-index: -1; right: 6px; top: 2.9rem; width: 76px; height: auto; }
-@media (min-width: 600px) { .hero-split__molecule { top: 8px; width: 84px; } }
+.hero-split__molecule { position: absolute; z-index: -1; right: 6px; top: 2.5rem; width: 64px; height: auto; }
+@media (min-width: 600px) { .hero-split__molecule { top: 6px; width: 72px; } }
 @media (min-width: 600px) and (max-width: 799.98px) {
   .hero-split.hero-split--formula .hero-split__heading.hero-split__heading { font-size: 1.45rem; }
   .hero-split.hero-split--formula .hero-split__all .hero-split__link.hero-split__link { font-size: .95rem; }
@@ -371,11 +371,12 @@
 @media (min-width: 800px) and (max-width: 1099.98px) {
   .hero-split__molecule { top: 5px; width: clamp(58px, 7.4vw, 84px); }
   .hero-split.hero-split--formula .hero-split__heading.hero-split__heading { font-size: clamp(1rem, 2.05vw, 1.4rem); }
+  .hero-split.hero-split--formula .hero-split__head .hero-split__link.hero-split__link { font-size: clamp(.8rem, 1.6vw, .95rem); }
   /* From the events' column (3 parts of 5) back to the panel's left edge. */
   .hero-split__corner { position: absolute; left: calc(-66.667% + 24px); bottom: 1.5rem; margin: 0; }
 }
 @media (min-width: 1100px) {
-  .hero-split__molecule { right: 10px; top: 5px; width: clamp(84px, 7.7vw, 113px); }
+  .hero-split__molecule { right: 10px; top: 5px; width: clamp(78px, 6.5vw, 96px); }
   .hero-split.hero-split--formula .hero-split__all .hero-split__link.hero-split__link { font-size: clamp(.85rem, 1.2vw, 1.1rem); }
   .hero-split--formula .hero-split__all { column-gap: .5rem; }
   .hero-split.hero-split--formula .hero-split__heading.hero-split__heading { font-size: clamp(1.2rem, 1.8vw, 1.65rem); }
