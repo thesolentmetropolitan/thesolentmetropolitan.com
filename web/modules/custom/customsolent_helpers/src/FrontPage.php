@@ -153,8 +153,9 @@ final class FrontPage implements TrustedCallbackInterface {
    *   - empty: the words in place of the boxes, or ''.
    *   - boxes: links to organisations, each {title, url, external, area,
    *     icon}.
-   *   - page_title: the site's name when this hero opens the front page
-   *     (the page's one h1, printed for screen readers), else ''.
+   *   - page_title: the site's name when this hero opens the front page,
+   *     with nothing but a line of text above it (the page's one h1,
+   *     printed for screen readers), else ''.
    *   - cache: tags and max-age for the whole component.
    */
   public function hero(ParagraphInterface $paragraph): array {
@@ -178,7 +179,15 @@ final class FrontPage implements TrustedCallbackInterface {
     if ($host && $host->getEntityTypeId() === 'node') {
       $front = (string) $this->configFactory->get('system.site')->get('page.front');
       $items = $host->get((string) $paragraph->get('parent_field_name')->value);
-      if ($front === '/node/' . $host->id() && !$items->isEmpty() && (int) $items->first()->target_id === (int) $paragraph->id()) {
+      // Words above the hero are fine; a Heading above it is the h1 itself.
+      $opens = FALSE;
+      foreach ($front === '/node/' . $host->id() ? $items->referencedEntities() : [] as $slice) {
+        if ($slice->bundle() !== 'text') {
+          $opens = (int) $slice->id() === (int) $paragraph->id();
+          break;
+        }
+      }
+      if ($opens) {
         $hero['page_title'] = (string) $this->configFactory->get('system.site')->get('name');
         $hero['cache']['tags'][] = 'config:system.site';
       }

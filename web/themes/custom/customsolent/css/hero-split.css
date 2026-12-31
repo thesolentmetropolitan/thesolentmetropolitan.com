@@ -42,13 +42,13 @@
 }
 @media (max-width: 599px) {
   .hero-split__art {
-    --hs-ratio: 390 / 430;
-    --hs-split-a: 20.513cqw; --hs-split-b: 92.308cqw;
-    --hs-years-top: 9.231cqw; --hs-years-size: 9.231cqw; --hs-from-right: 64.205cqw;
-    --hs-arrow-left: 38.872cqw; --hs-arrow-width: 8.205cqw; --hs-to-left: 50.154cqw;
-    --hs-cap-size: 5.385cqw; --hs-line1-top: 90.256cqw; --hs-line1-right: 35.744cqw;
-    --hs-line2-top: 96.718cqw; --hs-line2-right: 33.641cqw;
-    --hs-capyear-top: 96.718cqw; --hs-capyear-left: 75.641cqw;
+    --hs-ratio: 390 / 345;
+    --hs-split-a: 27.615cqw; --hs-split-b: 85.205cqw;
+    --hs-years-top: 5.128cqw; --hs-years-size: 9.231cqw; --hs-from-right: 62.000cqw;
+    --hs-arrow-left: 41.100cqw; --hs-arrow-width: 8.205cqw; --hs-to-left: 52.400cqw;
+    --hs-cap-size: 5.385cqw; --hs-line1-top: 72.051cqw; --hs-line1-right: 38.100cqw;
+    --hs-line2-top: 78.462cqw; --hs-line2-right: 36.030cqw;
+    --hs-capyear-top: 78.462cqw; --hs-capyear-left: 73.260cqw;
   }
 }
 
