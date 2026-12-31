@@ -2208,7 +2208,7 @@ function customsolent_preprocess_paragraph__hero_split(array &$variables): void 
   }
   $path = \Drupal::service('extension.list.theme')->getPath('customsolent') . '/images/hero-split/' . $art;
   // Images are kept by browsers for years: a changed drawing needs a new address.
-  foreach (array_merge(['desktop', 'tablet', 'mobile'], $hero['design'] === 'formula' ? ['corner'] : []) as $shape) {
+  foreach (array_merge(['desktop', 'tablet', 'mobile'], $hero['design'] === 'formula' ? ['corner', 'molecule'] : []) as $shape) {
     $file = $path . '-' . $shape . '.svg';
     $variables['hero_art'][$shape] = \Drupal::service('file_url_generator')->generateString($file) . '?v=' . substr((string) @md5_file(DRUPAL_ROOT . '/' . $file), 0, 8);
   }
@@ -2235,6 +2235,10 @@ function _customsolent_events_listing_count(string $url): int {
   }
   if ($path === '/explore/events') {
     $scope = _customsolent_topic_context_all()['scope_ids'] ?? [];
+    parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
+    if ($group = \Drupal::service('customsolent_helpers.front_page')->topicGroup($query['topic'] ?? NULL)) {
+      $scope = array_values(array_intersect($scope, $group['tids']));
+    }
   }
   else {
     $internal = \Drupal::service('path_alias.manager')->getPathByAlias(substr($path, 0, -strlen('/events')));
@@ -2681,6 +2685,9 @@ function customsolent_preprocess_paragraph__view_display(&$variables) {
       $effective_ids = _customsolent_get_term_with_descendants($candidate_tid);
       $active_filter_tid = $candidate_tid;
     }
+  }
+  elseif ($group = \Drupal::service('customsolent_helpers.front_page')->topicGroup($query_topic)) {
+    $effective_ids = array_values(array_intersect($context['scope_ids'], $group['tids'])) ?: $effective_ids;
   }
 
   $variables['primary_topic_tid'] = implode('+', $effective_ids);
@@ -4021,6 +4028,14 @@ function customsolent_preprocess_paragraph__section_filter(&$variables) {
   $variables['section_color'] = $context['section_color'];
   $variables['has_children']  = $with_children;
   _customsolent_apply_filter_options_to_variables($variables, $context, $active_filter_tid);
+  // A named group of topics (the front page's science and technology link)
+  // is an extra, chosen option while it is in the address.
+  if (($group = \Drupal::service('customsolent_helpers.front_page')->topicGroup($query_topic)) && array_intersect($context['scope_ids'], $group['tids'])) {
+    $variables['filter_options'][] = ['tid' => 0, 'label' => $group['label'], 'url' => _customsolent_build_filter_url(['topic' => $query_topic]), 'active' => TRUE, 'branch_active' => TRUE];
+    $variables['filter_has_options'] = TRUE;
+    $variables['filter_all_active'] = FALSE;
+    $variables['filter_active_label'] = $group['label'];
+  }
   _customsolent_apply_format_options_to_variables($variables, _customsolent_host_lists_only_formattable($host), $context, _customsolent_format_types_for_views(_customsolent_host_listing_views($host)));
   _customsolent_apply_facet_options_to_variables($variables, _customsolent_host_listing_views($host), $context, $host);
   // The Place group, for the first listing on the page that takes one

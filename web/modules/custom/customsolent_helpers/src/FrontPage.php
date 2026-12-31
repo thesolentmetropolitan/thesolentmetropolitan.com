@@ -80,9 +80,28 @@ final class FrontPage implements TrustedCallbackInterface {
   private const SCIENCE_TECHNOLOGY = [
     'Culture / Science & Nature',
     'Culture / Technology',
+    'Sectors / Engineering',
     'Sectors / Science',
     'Sectors / Technology',
   ];
+
+  /**
+   * Topic groups that a listing's address can name in place of one topic's
+   * number: /explore/events?topic=science-technology.
+   */
+  private const TOPIC_GROUPS = [
+    'science-technology' => ['label' => 'Science, technology, engineering and nature', 'topics' => self::SCIENCE_TECHNOLOGY],
+  ];
+
+  /**
+   * A topic group by its name in the address, or NULL.
+   *
+   * @return array{label: string, tids: int[]}|null
+   */
+  public function topicGroup(mixed $name): ?array {
+    $group = is_string($name) ? (self::TOPIC_GROUPS[$name] ?? NULL) : NULL;
+    return $group ? ['label' => $group['label'], 'tids' => $this->treeTids($group['topics'])] : NULL;
+  }
 
   /**
    * Displays that show the same thing whatever the address says.

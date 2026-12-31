@@ -30,7 +30,9 @@
    It sits closer to the menu and to the first slice than the slices do to each
    other. On a phone its size follows the window, so that it stays on one line
    from 360px up. The page's h1 is then the site's name, for screen readers
-   (the FrontPage service, page_title). */
+   (the FrontPage service, page_title). A line break in it counts on phones
+   only: from 600px the sentence runs on. */
+@media (min-width: 600px) { .field--name-field-content-component:has(> .field__item > .hero-split) > .field__item:first-child:has(> .paragraph--type--text) p br { display: none; } }
 .field--name-field-content-component:has(> .field__item > .hero-split) { padding-top: .7rem; }
 .field--name-field-content-component:has(> .field__item > .hero-split) > .field__item:first-child:has(> .paragraph--type--text) { padding: 0 max(var(--align-floor, 1em), calc((100% - var(--container-max, 1200px)) / 2)); }
 .field--name-field-content-component:has(> .field__item > .hero-split) > .field__item:first-child:has(> .paragraph--type--text) :is(.paragraph, .slnt-text) { margin: 0; padding: 0; }

@@ -17,7 +17,7 @@
  *     empty (words in place of the boxes), boxes ({title, url, external,
  *     area, icon}), page_title
  *   - hero_art: {desktop, tablet, mobile} artwork addresses, and for the
- *     formula design {corner}
+ *     formula design {corner, molecule}
  *   - hero_plain: the culture design with no years
  *   - hero_cache: cache metadata, printed even when the hero is hidden so
  *     that it comes back when there is something to show
@@ -85,7 +85,7 @@
   </div>
   <div class="hero-split__events">
     <div class="hero-split__head">
-      <h2 class="hero-split__heading" id="{{ heading_id }}">{{ hero.heading }}</h2>
+      <h2 class="hero-split__heading" id="{{ heading_id }}">{{ hero.heading }}{% if hero_art.molecule %}<span class="hero-split__molecule"><img src="{{ hero_art.molecule }}" alt="" width="150" height="130"></span>{% endif %}</h2>
       {% if hero.link %}<a class="hero-split__link" href="{{ hero.link.url }}">{{ hero.link.title }} {{ chevron }}</a>{% endif %}
     </div>
     {% if hero.events %}
@@ -111,6 +111,6 @@
       <p class="hero-split__all"><a class="hero-split__link" href="{{ hero.link_below.url }}">{{ hero.link_below.title }} {{ chevron }}</a></p>
     {% endif %}
   </div>
-{% if hero_art.corner %}<img class="hero-split__corner" src="{{ hero_art.corner }}" alt="{{ 'Also powered by tea or coffee'|t }}" width="390" height="150">{% endif %}
+{% if hero_art.corner %}<img class="hero-split__corner" src="{{ hero_art.corner }}" alt="{{ 'Also powered by tea or coffee'|t }}" width="170" height="112">{% endif %}
 </section>
 {% endif %}
