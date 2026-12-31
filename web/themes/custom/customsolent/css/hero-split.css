@@ -354,16 +354,26 @@
 /* Small names need lighter colours to be read against the board (4.5:1). */
 @media (max-width: 1099px) { .hero-split--formula .hero-split__names { --hs-c1: #ffa5d8; --hs-c2: #6ccaff; } }
 
-/* The tea: at the foot, across from the last link, or under it where the two
-   do not fit side by side. */
-.hero-split--formula .hero-split__all { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
-.hero-split__corner { width: 176px; height: auto; margin-left: auto; }
+/* The tea: at the foot, across from the last link, which takes two lines
+   where it must. Between 800px and 1100px it sits under the formula instead.
+   It never makes the panel taller. */
+.hero-split--formula .hero-split__all { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+.hero-split__corner { flex: none; width: 176px; height: auto; margin-left: auto; }
 @media (max-width: 599px) { .hero-split__corner { display: none; } }
 /* The molecule: in the panel's top right corner, clear of the heading. */
 .hero-split--formula .hero-split__events { z-index: 1; }
 .hero-split__molecule { position: absolute; z-index: -1; right: 6px; top: 2.9rem; width: 76px; height: auto; }
-@media (min-width: 600px) { .hero-split__molecule { top: 8px; width: 104px; } }
-@media (min-width: 800px) { .hero-split.hero-split--formula .hero-split__heading { max-width: calc(100% - 90px); } }
+@media (min-width: 600px) { .hero-split__molecule { top: 8px; width: 84px; } }
+@media (min-width: 600px) and (max-width: 799.98px) {
+  .hero-split.hero-split--formula .hero-split__heading.hero-split__heading { font-size: 1.45rem; }
+  .hero-split.hero-split--formula .hero-split__all .hero-split__link.hero-split__link { font-size: .95rem; }
+}
+@media (min-width: 800px) and (max-width: 1099.98px) {
+  .hero-split__molecule { top: 5px; width: clamp(58px, 7.4vw, 84px); }
+  .hero-split.hero-split--formula .hero-split__heading.hero-split__heading { font-size: clamp(1rem, 2.05vw, 1.4rem); }
+  /* From the events' column (3 parts of 5) back to the panel's left edge. */
+  .hero-split__corner { position: absolute; left: calc(-66.667% + 24px); bottom: 1.5rem; margin: 0; }
+}
 @media (min-width: 1100px) {
   .hero-split__molecule { right: 10px; top: 5px; width: clamp(84px, 7.7vw, 113px); }
   .hero-split.hero-split--formula .hero-split__all .hero-split__link.hero-split__link { font-size: clamp(.85rem, 1.2vw, 1.1rem); }
