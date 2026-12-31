@@ -300,22 +300,27 @@
 }
 
 /* ══ 8. The feet alone: culture with its two years left empty ══
-   No night and no words, so the drawing fills its side. */
-.hero-split--plain .hero-split__art { --hs-ratio: 1176 / 500; }
-@media (max-width: 599px) { .hero-split--plain .hero-split__art { --hs-ratio: 750 / 500; } }
-@media (min-width: 800px) { .hero-split--plain .hero-split__art { --hs-ratio: 585 / 550; } }
+   No night and no words, so the drawing fills its side; side by side it is a
+   little wider than its side, and the last dotted step runs under the boxes. */
+.hero-split--plain .hero-split__art { --hs-ratio: 894 / 380; }
+@media (max-width: 599px) { .hero-split--plain .hero-split__art { --hs-ratio: 500 / 370; } }
+@media (min-width: 800px) {
+  .hero-split--plain .hero-split__art { --hs-ratio: 403 / 380; }
+  .hero-split--plain .hero-split__feet { width: calc(100% * 450 / 403); max-width: none; }
+}
 
-/* ══ 9. Formula 2027 (Solent blue) ══
+/* ══ 9. Formula 2027 (a blackboard) ══
    The names beside the cogs and the tagline are live text, placed in
    container units on the drawing's own grid: 1600 across on a tablet, 1080
    on a phone and side by side. --u is one unit of that grid. */
 .hero-split--formula {
-  --hs-ramp: #2c4f6e, #2c4f6e;
   --hs-ink: #fff;
-  --hs-card: #d3e4ff;
+  --hs-card: #e9dcff;
   --hs-c1: #ff6fbf; --hs-c2: #62c4ff; --hs-c3: #63dc9a;
-  background-color: #2c4f6e;
+  background-color: #363b42;
 }
+.hero-split--formula::before { background: radial-gradient(ellipse at 45% 45%, #424850, #363b42 55%, #2b2f35); }
+.hero-split--formula .hero-split__heading { color: #ff8dcc; }
 .hero-split--formula .slnt-event-compact-card { --hs-ink: #111; }
 .hero-split--formula .hero-split__art { --u: calc(100cqw / 1600); --hs-ratio: 1600 / 900; }
 .hero-split__sum { position: absolute; inset: auto; left: calc(100 * var(--u)); top: calc(803 * var(--u)); margin: 0; font-size: calc(53 * var(--u)); font-weight: 700; line-height: 1.2; color: #fff; white-space: nowrap; }
@@ -346,7 +351,7 @@
   .hero-split .hero-split__names { left: calc(200 * var(--u)); top: calc(716 * var(--u)); font-size: calc(41 * var(--u)); }
   .hero-split .hero-split__names li { height: calc(60 * var(--u)); }
 }
-/* Small names need lighter colours to be read against the blue (4.5:1). */
+/* Small names need lighter colours to be read against the board (4.5:1). */
 @media (max-width: 1099px) { .hero-split--formula .hero-split__names { --hs-c1: #ffa5d8; --hs-c2: #6ccaff; } }
 
 /* The tea: in the panel's far corner, running behind the last event box. */

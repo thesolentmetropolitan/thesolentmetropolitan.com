@@ -22,7 +22,7 @@ settings:
       label: 'Everything else (blue, orbit)'
     -
       value: formula
-      label: 'Formula 2027 (Solent blue, cube)'
+      label: 'Formula 2027 (blackboard, cube)'
   allowed_values_function: ''
 module: options
 locked: false
